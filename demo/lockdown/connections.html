@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Analyze connections – lockDown</title>
+  <link rel="stylesheet" href="vendor/xp.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="window app">
+  <!-- Its own title bar, as in the main window: drag to move, double-click to maximize -->
+  <div class="title-bar" data-tauri-drag-region>
+    <div class="title-bar-text" data-tauri-drag-region>Analyze connections – lockDown</div>
+    <div class="title-bar-controls">
+      <button aria-label="Minimize" id="winMin"></button>
+      <button aria-label="Maximize" id="winMax"></button>
+      <button aria-label="Close" id="winClose"></button>
+    </div>
+  </div>
+  <div class="webWindow webRoot" id="content"><p class="empty">Analyzing…</p></div>
+</div>
+<script src="shim.js"></script>
+<script src="siteicons.js"></script>
+<script src="icons.js"></script>
+<script src="web.js"></script>
+<script src="connections.js"></script>
+</body>
+</html>

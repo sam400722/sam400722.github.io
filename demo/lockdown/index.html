@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>lockDown demo vault</title>
+  <link rel="stylesheet" href="vendor/xp.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="window app" id="app">
+  <!-- The window's own title bar (the app draws its frame): drag to move, double-click to maximize -->
+  <div class="title-bar" data-tauri-drag-region>
+    <div class="title-bar-text" id="winTitle" data-tauri-drag-region>lockDown</div>
+    <div class="title-bar-controls">
+      <button aria-label="Minimize" id="winMin"></button>
+      <button aria-label="Maximize" id="winMax"></button>
+      <button aria-label="Close" id="winClose"></button>
+    </div>
+  </div>
+
+  <div class="screens">
+    <!-- Start-up -->
+    <section id="boot" class="boot">
+      <div class="bootMark">
+        <span class="bootLogo" data-icon="lock" data-size="72"></span>
+        <div class="wordmark">lock<b>Down</b></div>
+      </div>
+      <div class="bootBar" role="progressbar" aria-label="Starting"><i></i><i></i><i></i></div>
+      <div class="bootFoot"><span>Quantum-resistant password vault</span><span>Argon2id + scrypt · AES-256 · XChaCha20 · Serpent · Threefish-1024</span></div>
+    </section>
+
+    <!-- Create / unlock: the welcome screen -->
+    <section id="lockScreen" class="welcome hidden">
+      <div class="wTop" data-tauri-drag-region></div>
+      <div class="wMid">
+        <div class="wLeft">
+          <span class="wLogo" data-icon="lock" data-size="64"></span>
+          <div class="wordmark">lock<b>Down</b></div>
+          <p id="lockHint"></p>
+        </div>
+        <div class="wDivider"></div>
+        <div class="wRight">
+          <form id="lockForm" class="tile" autocomplete="off">
+            <span class="tilePic" data-icon="lock" data-size="44"></span>
+            <div class="tileBody">
+              <div class="tileName" id="tileName">My vault</div>
+              <label class="tileLabel" for="pw1" id="pw1Label">Type your master password</label>
+              <div class="tileRow">
+                <input id="pw1" type="password" autocomplete="off" spellcheck="false">
+                <button id="lockBtn" type="submit" class="go" title="Unlock"><span data-icon="go" data-size="26"></span><span class="sr" id="lockBtnText">Unlock</span></button>
+              </div>
+              <div id="kfRow" class="kfRow hidden">
+                <span data-icon="keyfile" data-size="16"></span>
+                <span id="kfText"></span>
+                <span class="kfLinks"><a href="#" id="kfBrowse">Browse</a><a href="#" id="kfAgain">Look again</a><a href="#" id="kfWords">Use recovery words</a></span>
+              </div>
+              <div id="strength" class="strength hidden"><progress max="100" value="0"></progress><span></span></div>
+              <div id="pw2Row" class="hidden">
+                <label class="tileLabel" for="pw2">Type it again to confirm</label>
+                <div class="tileRow" id="pw2Line"><input id="pw2" type="password" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <p id="lockErr" class="balloon" role="alert"></p>
+            </div>
+          </form>
+          <a href="#" id="forgot" class="forgot hidden">Forgot your password or lost the key file?</a>
+          <div class="lockWarns">
+          <div id="baitWarn" class="x11Warn hidden" role="alert"></div>
+          <p id="injectWarn" class="x11Warn hidden" role="alert"><b>Another program put its code into lockDown.</b>
+            A library set with LD_PRELOAD was still loaded after lockDown restarted without it, and it can read your
+            master password as you type. Don't unlock here: look for LD_PRELOAD in ~/.profile,
+            ~/.config/environment.d and the lockDown launcher first.</p>
+          <p id="x11Warn" class="x11Warn hidden" role="note"><b>Your keystrokes can be read by other programs here.</b>
+            This desktop runs on X11, which lets any program record what you type, your master password included.
+            A Wayland session doesn't: choose it on the login screen if your desktop offers one.
+            <a href="#" id="x11Hide" class="x11Hide">Don't show this again</a></p>
+          <p id="ptraceWarn" class="x11Warn hidden" role="note"><b>Other programs can read lockDown's page.</b>
+            This system lets any program running as you read lockDown's web process, which holds your titles,
+            usernames and notes. To stop that, run <code>sudo sysctl kernel.yama.ptrace_scope=1</code>, and add the
+            same setting to a file in /etc/sysctl.d/ so it stays after a restart.
+            <a href="#" id="ptraceHide" class="x11Hide">Don't show this again</a></p>
+          <p id="readersWarn" class="x11Warn hidden" role="note"><b>These apps can read your screen and what you type:</b>
+            <span id="readersApps"></span>. Their accessibility service is on, and on this version of Android nothing
+            can keep it out of lockDown. If you didn't turn it on yourself, turn it off in Settings &gt; Accessibility
+            before you unlock.
+            <a href="#" id="readersHide" class="x11Hide">Don't show this again</a></p>
+          </div>
+          <div id="unlocking" class="unlocking hidden">welcome</div>
+        </div>
+      </div>
+      <div class="wBottom">
+        <button id="turnOff" class="turnOff" type="button"><span data-icon="power" data-size="24"></span>Turn off lockDown</button>
+        <p>Locks itself after 5 minutes idle.<br>Nothing you store leaves this device.</p>
+      </div>
+    </section>
+
+    <!-- The vault -->
+    <section id="vaultScreen" class="vault hidden">
+      <div class="toolbar">
+        <button id="newBtn" class="tb" title="New item"><span data-icon="plus" data-size="20"></span><span class="tbLabel">New</span></button>
+        <span class="tbSep"></span>
+        <label class="tbSearch"><span data-icon="search" data-size="16"></span><input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+        <span class="tbSep"></span>
+        <button id="settingsBtn" class="tb" title="Tools"><span data-icon="tools" data-size="20"></span><span class="tbLabel">Tools</span></button>
+        <button id="lockNow" class="tb" title="Lock"><span data-icon="lock" data-size="20"></span><span class="tbLabel">Lock</span></button>
+      </div>
+      <div class="explorer">
+        <aside class="taskpane">
+          <div class="tp">
+            <div class="tpHead">Vault tasks</div>
+            <div class="tpBody">
+              <a href="#" data-new="login"><span data-icon="key"></span>New login</a>
+              <a href="#" data-new="note"><span data-icon="note"></span>New note</a>
+              <a href="#" data-new="identity"><span data-icon="identity"></span>New identity</a>
+            </div>
+          </div>
+          <div class="tp">
+            <div class="tpHead">Show</div>
+            <nav class="tpBody" id="tabs">
+              <a href="#" data-tab="all" class="on"><span data-icon="all"></span>All items</a>
+              <a href="#" data-tab="login"><span data-icon="key"></span>Logins</a>
+              <a href="#" data-tab="note"><span data-icon="note"></span>Notes</a>
+              <a href="#" data-tab="identity"><span data-icon="identity"></span>Identities</a>
+              <a href="#" data-tab="fav"><span data-icon="star"></span>Favourites</a>
+            </nav>
+          </div>
+          <div class="tp">
+            <div class="tpHead">Import and export</div>
+            <div class="tpBody">
+              <a href="#" id="tpExport"><span data-icon="export"></span>Export to a file</a>
+              <a href="#" id="tpImport"><span data-icon="import"></span>Import a file</a>
+              <a href="#" id="tpProton"><span data-icon="import"></span>From Proton Pass</a>
+              <a href="#" id="tpBrowser"><span data-icon="import"></span>From a browser</a>
+            </div>
+          </div>
+          <div class="tp">
+            <div class="tpHead">Security</div>
+            <div class="tpBody">
+              <a href="#" id="tpPassword"><span data-icon="key"></span>Change master password</a>
+              <a href="#" id="tpDecoy"><span data-icon="lock"></span>Decoy password</a>
+              <a href="#" id="tpBait"><span data-icon="warning"></span>Bait files</a>
+              <a href="#" id="tpLinks"><span data-icon="identity"></span>Analyze connections</a>
+              <a href="#" id="tpKeyCopy"><span data-icon="keyfile"></span>Save a copy of the key file</a>
+              <a href="#" id="tpWords"><span data-icon="note"></span>Recovery words</a>
+              <a href="#" id="tpShots"><span data-icon="eye"></span><span id="tpShotsText">Allow screenshots</span></a>
+              <a href="#" id="tpLock"><span data-icon="lock"></span>Lock now</a>
+            </div>
+          </div>
+        </aside>
+        <div class="panes">
+          <ul id="list" class="list"></ul>
+          <article id="detail" class="detail"></article>
+        </div>
+      </div>
+      <div class="status-bar">
+        <p class="status-bar-field" id="stCount"></p>
+        <p class="status-bar-field" id="stLock"></p>
+        <p class="status-bar-field">Encrypted on this device</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Dialogs and balloons -->
+<div id="modal" class="modalBack hidden">
+  <div class="window dialog">
+    <div class="title-bar"><div class="title-bar-text" id="modalTitle"></div>
+      <div class="title-bar-controls"><button aria-label="Close" id="modalClose"></button></div></div>
+    <div class="window-body" id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"><span data-icon="info" data-size="16"></span><div><b>lockDown</b><span id="toastText"></span></div></div>
+
+<script src="demo-data.js"></script>
+<script src="shim.js"></script>
+<script src="siteicons.js"></script>
+<script src="icons.js"></script>
+<script src="web.js"></script>
+<script src="app.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

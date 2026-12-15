@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Geraskin</title>
+<meta name="claude:search" content="A personal portfolio styled as a Windows XP desktop, with blue title-bar windows, a green hill and a taskbar. The main projects open one at a time as you scroll: a heart-monitor strip for a hackathon winner, a spinning cipher wheel for a password vault and a green terminal for a security agent, with a notched dial to jump between sections.">
+<style>
+:root{color-scheme:light dark;
+  --sky1:light-dark(#2f7de1,#0b1f4a);--sky2:light-dark(#9fd0f7,#24467f);
+  --hill:light-dark(#4f9e2c,#1f4d1c);--hill2:light-dark(#79c043,#2e6a26);
+  --win:light-dark(#ece9d8,#22262e);--pane:light-dark(#fff,#1a1d24);--ink:light-dark(#1b1b1b,#e9ecf2);--soft:light-dark(#555,#b4bccb);
+  --line:light-dark(#b9b4a2,#3a4150);--frame:light-dark(#0b4fc4,#1c3f8c);--accent:#f3a51c;--link:light-dark(#0b4fc4,#8fb8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:16px/1.55 Tahoma,Verdana,"Segoe UI",sans-serif;overflow-x:clip;
+  background:linear-gradient(var(--sky1),var(--sky2) 50%,var(--sky2));min-height:100vh;padding-bottom:60px}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.08;margin:0}
+
+/* The desktop: sky, clouds and a rolling hill behind the first window. */
+.desk{position:relative;min-height:min(94vh,780px);display:grid;place-items:center;padding:32px 16px 130px;overflow:hidden}
+.land{position:absolute;inset:auto 0 0 0;width:100%;height:58%;z-index:0;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.cloud{position:absolute;background:light-dark(#fff,#c9d6f0);opacity:light-dark(.85,.1);border-radius:999px;filter:blur(2px)}
+.icons{position:absolute;left:16px;top:20px;display:grid;gap:16px;z-index:1}
+.icons a{display:grid;justify-items:center;width:84px;color:#fff;text-decoration:none;font-size:13px;text-shadow:1px 1px 2px #000;text-align:center;line-height:1.25}
+.ic{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;margin-bottom:4px;box-shadow:1px 2px 4px rgba(0,0,0,.35)}
+.icons a:hover .ic{filter:brightness(1.15)}
+
+/* An XP-style window: blue title bar, beige body. */
+.win{background:var(--win);border:3px solid var(--frame);border-top:0;border-radius:9px 9px 4px 4px;box-shadow:4px 6px 18px rgba(0,0,0,.35);overflow:hidden;position:relative;z-index:1}
+.bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;color:#fff;font-weight:700;font-size:14px;
+  background:linear-gradient(#3a8af7,#0a58d6 18%,#0846b8 85%,#0a3a9a);text-shadow:1px 1px #0a2a6e}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar i{flex:none;width:21px;height:21px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#5a9bff,#2a6ce8);display:grid;place-items:center;font-style:normal;font-size:12px;line-height:1}
+.bar i.x{background:linear-gradient(#f08a6a,#d4401c)}
+.body{padding:18px 20px 20px}
+.win p{margin:0 0 10px}
+.win img{display:block;width:100%;height:auto;border:2px solid light-dark(#7f9db9,#445);border-radius:4px;background:#fff}
+
+.hero{width:min(820px,100%)}
+/* a scroll cue that stays on screen until flatline opens: in the empty margin right of the content on wide screens,
+   at the bottom centre above the taskbar on the rest */
+.scrollCue{position:fixed;z-index:19;left:50%;bottom:58px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font:600 15px/1.2 Tahoma,sans-serif;letter-spacing:.5px;text-align:center;text-shadow:1px 1px 3px rgba(0,0,0,.6);transition:opacity .3s;max-width:150px}
+.scrollCue svg{filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4))}
+.scrollCue.gone{opacity:0;pointer-events:none}
+@media(min-width:1500px){.scrollCue{left:auto;bottom:auto;top:44%;right:calc((100vw - 1240px) / 4);transform:translateX(50%)}}
+@media(max-width:1499px){.scrollCue{background:rgba(0,30,80,.72);border-radius:12px;padding:8px 14px 6px}.scrollCue svg{width:22px;height:28px}}
+@media(prefers-reduced-motion:no-preference){.scrollCue svg{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(8px)}}}
+.hero .body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,52px);color:light-dark(#0b3a91,#cfe0ff);margin-bottom:8px}
+.hero .sub{font-size:17px;margin-bottom:14px}
+.facts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:baseline;background:var(--pane);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.facts b{flex:none;color:#fff;background:var(--frame);border-radius:3px;font-size:13px;padding:1px 7px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #003c74;border-radius:4px;
+  background:linear-gradient(#fff,#ecebe5 85%,#d6d0c5);color:#1b1b1b;text-decoration:none;font-size:15px;margin:4px 8px 0 0}
+.btn:hover{box-shadow:inset 0 0 0 2px #f8b636}
+
+.heroShot{margin:0}.heroShot figcaption{font-size:14px;color:var(--soft);padding-top:6px}
+main{width:min(1240px,100%);margin:-90px auto 0;padding:0 16px;position:relative;z-index:2}
+h2{font-size:clamp(28px,3.6vw,38px);color:#fff;text-shadow:1px 2px 4px rgba(0,0,0,.45);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:22px;margin-bottom:38px;align-items:start}
+.wide{grid-column:1/-1}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.win h3{font-size:23px;margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;color:var(--soft);font-size:14px;margin-bottom:10px}
+.meta em{font-style:normal;font-weight:700;color:var(--ink)}
+ul.pts{margin:6px 0 10px;padding-left:20px}
+ul.pts li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#dfe8f7,#2f3a52);color:light-dark(#173c7a,#cfdcf5)}
+.status{font-size:13px;color:var(--soft);margin:0}
+
+/* The hackathon win: a gold ribbon and the two numbers that changed. */
+.prize{display:inline-block;background:var(--accent);color:#2b1a00;font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+.num{background:var(--pane);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.num .v{font-size:28px;font-weight:700;line-height:1.1;color:light-dark(#0b3a91,#cfe0ff)}
+.num .l{font-size:14px;color:var(--soft)}
+.range{position:relative;height:14px;background:light-dark(#e3dfcf,#2c313b);border-radius:3px;margin:8px 0 4px}
+
+/* The cipher stack: four layers, one inside the other. */
+.layers{display:grid;gap:6px;margin:12px 0}
+.layers div{border-radius:4px;padding:6px 10px;color:#fff;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.layers small{font-weight:400;opacity:.9}
+
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:18px}
+.feats section{background:var(--pane);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.feats h4{margin:0 0 6px;font-size:16px;color:light-dark(#0b3a91,#cfe0ff)}
+.feats ul{margin:0;padding-left:18px;font-size:15px}
+.feats li{margin:4px 0}
+
+.pane{background:var(--pane);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.pane h4,.toolsHead{margin:0 0 6px;font-size:16px;color:light-dark(#0b3a91,#cfe0ff)}
+.toolsHead{margin:20px 0 8px;font-size:18px}
+.chips.small li{font-size:14px;padding:3px 9px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:start}
+.tools section{background:var(--pane);border:1px solid var(--line);border-radius:4px;padding:10px 14px}
+.tools h4{margin:0 0 6px;font-size:15px;color:light-dark(#0b3a91,#cfe0ff);display:flex;justify-content:space-between}
+.tools h4 small{font-weight:400;color:var(--soft)}
+.tools dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:14px}
+.tools dt{font-family:Consolas,"Lucida Console",monospace;font-size:13px;color:light-dark(#173c7a,#cfdcf5);padding-top:1px}
+.tools dd{margin:0;color:var(--soft)}
+@media(max-width:420px){.tools dl{grid-template-columns:minmax(0,1fr)}.tools dd{margin-bottom:4px}}
+
+.gallery{background:var(--pane);border:1px solid var(--line);border-radius:4px;padding:8px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;gap:8px}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.track img{border:1px solid var(--line)!important;border-radius:3px;aspect-ratio:10/7;object-fit:contain;background:light-dark(#f4f2e8,#1a1d24)!important}
+.track figcaption{font-size:14px;color:var(--soft);padding:6px 2px 0}
+.track figcaption b{color:var(--ink)}
+.gnav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;font-size:14px;color:var(--soft)}
+.gnav button{font:inherit;min-height:44px;padding:0 16px;border:1px solid #003c74;border-radius:4px;background:linear-gradient(#fff,#ecebe5 85%,#d6d0c5);color:#1b1b1b;cursor:pointer}
+.gnav button:hover{box-shadow:inset 0 0 0 2px #f8b636}
+
+/* Motion. All of it is off under prefers-reduced-motion, and nothing is hidden unless the script runs. */
+.bar .wb{flex:none;width:21px;height:21px;padding:0;border:1px solid #fff;border-radius:3px;background:linear-gradient(#5a9bff,#2a6ce8);color:#fff;font:700 12px/1 Tahoma,sans-serif;display:grid;place-items:center;cursor:pointer;position:relative}
+.bar .wb::after{content:"";position:absolute;inset:-12px -2px}
+.bar .wb.x{background:linear-gradient(#f08a6a,#d4401c)}
+.bar .wb:hover{filter:brightness(1.18)}
+.bar .wb:active{filter:brightness(.9)}
+.win.rolled > :not(.bar){display:none}
+.win.rolled{border-bottom-width:3px}
+.range span{position:absolute;top:0;bottom:0;border-radius:3px;left:var(--l);width:var(--w)}
+.task nav a.on{background:rgba(0,0,0,.25);box-shadow:inset 1px 1px 3px rgba(0,0,0,.45);border-color:rgba(0,0,0,.2)}
+.scrim{position:fixed;inset:0;z-index:19;background:rgba(10,30,80,.35)}
+.win.max{position:fixed;inset:16px 16px 60px;z-index:20;overflow:auto;margin:0}
+.win.lift{overflow:visible;z-index:15}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.gnav button,.tabs button{transition:transform .12s ease-out,box-shadow .15s ease-out}
+  .btn:active,.gnav button:active,.tabs button:active{transform:scale(.97)}
+  .bar .wb{transition:filter .12s ease-out,transform .12s ease-out}
+  .bar .wb:active{transform:scale(.9)}
+  .task nav a{transition:background .2s ease-out,box-shadow .2s ease-out}
+  .tags li,.chips li,.facts li{transition:transform .15s ease-out,box-shadow .15s ease-out}
+  .chips li:hover,.facts li:hover{transform:translateY(-2px);box-shadow:0 3px 6px rgba(0,0,0,.12)}
+  /* Windows open like XP windows as they scroll into view: a small zoom and fade, staggered across a row. */
+  .anim .rv{opacity:0;transform:translateY(22px) scale(.96);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+  .anim .rv.in{opacity:1;transform:none}
+  .anim .hero{animation:open .5s cubic-bezier(.2,.8,.2,1) both}
+  .anim .hero .facts li{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+  .anim .hero .facts li:nth-child(1){animation-delay:.25s}.anim .hero .facts li:nth-child(2){animation-delay:.32s}.anim .hero .facts li:nth-child(3){animation-delay:.39s}
+  .anim .icons a{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+  .anim .icons a:nth-child(2){animation-delay:.06s}.anim .icons a:nth-child(3){animation-delay:.12s}.anim .icons a:nth-child(4){animation-delay:.18s}
+  @keyframes open{from{opacity:0;transform:scale(.9)}}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  /* The cipher layers drop in one inside the next. */
+  .anim .layers div{opacity:0;transform:translateX(-24px);transition:opacity .4s ease-out,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .anim .layers.in div{opacity:1;transform:none}
+  .anim .layers div:nth-child(2){transition-delay:.12s}.anim .layers div:nth-child(3){transition-delay:.24s}.anim .layers div:nth-child(4){transition-delay:.36s}
+  /* flatline: the "before" swing draws out, then the filter squeezes it into the "after" band. */
+  .anim .range .grow{width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .anim .range.in .grow{width:var(--w)}
+  .anim .range .shrink{left:5%;width:91.25%;opacity:.35;transition:left 1.1s cubic-bezier(.65,0,.35,1) .9s,width 1.1s cubic-bezier(.65,0,.35,1) .9s,opacity .6s ease-out .9s}
+  .anim .range.in .shrink{left:var(--l);width:var(--w);opacity:1}
+  .anim .panel{animation:fadeIn .2s ease-out}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}}
+  .win.max{animation:open .25s cubic-bezier(.2,.8,.2,1)}
+  .scrim{animation:fadeIn .2s ease-out}
+}
+.video{position:relative;aspect-ratio:16/9;border:2px solid light-dark(#7f9db9,#445);border-radius:4px;overflow:hidden;background:#000;margin-bottom:12px}
+.video video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.video.on video{object-fit:contain}
+.video .play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid #003c74;border-radius:6px;
+  background:linear-gradient(#57b95a,#2f8f33 40%,#2a7d2c);color:#fff;font:700 16px Tahoma,sans-serif;text-shadow:1px 1px 2px #133d14;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.video .play span{font-size:14px}
+@media(prefers-reduced-motion:no-preference){.video .play{transition:transform .15s ease-out}.video .play:hover{transform:scale(1.05)}.video .play:active{transform:scale(.97)}}
+.jbHead{display:flex;align-items:flex-end;gap:14px;margin-bottom:8px}
+.jbHead img{width:110px;height:auto;border:0!important;background:#000!important;border-radius:6px!important}
+.jbGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"text clip" "pane clip";grid-template-rows:auto 1fr;column-gap:26px;row-gap:16px;align-items:start}.jbGrid>div:first-child{grid-area:text}.jbGrid>.pane{grid-area:pane}.jbGrid>.clip{grid-area:clip}
+.clip{margin:0}
+.clip img,.clip video{width:100%;height:auto;display:block;background:#000!important;border:0!important;border-radius:0!important}
+.zoom{position:relative;cursor:zoom-in;border:1px solid var(--line);border-radius:4px;background:#000;line-height:0;transform-origin:0 0}
+.clip [hidden]{display:none!important}.clipTabs{display:flex;gap:6px;margin-bottom:8px}.clipTabs button{font:inherit;font-size:14px;padding:6px 12px;min-height:36px;border:1px solid var(--line);border-radius:4px;background:var(--pane);color:inherit;cursor:pointer}.clipTabs button[aria-pressed=true]{background:#316ac5;border-color:#316ac5;color:#fff}
+.zoom.on{z-index:30;cursor:zoom-out;box-shadow:0 14px 40px rgb(0 0 0/.5)}
+.zoom:focus-visible,.pop:focus-visible{outline:2px solid #3a7bd5;outline-offset:2px}
+.jbHead{position:relative}.jbHead img.pop{position:relative;z-index:1;transform-origin:0 0;cursor:zoom-in}
+.jbHead img.pop.big{transform:scale(var(--z,2.27));z-index:20;box-shadow:0 10px 30px rgb(0 0 0/.45);cursor:zoom-out}
+.anim .zoom,.anim .jbHead img.pop{transition:transform .22s ease-out,box-shadow .22s ease-out}
+.clip figcaption{font-size:14px;color:var(--soft);padding-top:6px}
+
+/* Skills: a "System Properties" style dialog with tabs. */
+.tabs{display:flex;gap:2px;padding:10px 12px 0;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;background:light-dark(#f4f2e8,#2a2f39);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pane);font-weight:700;box-shadow:inset 0 3px 0 var(--accent)}
+.panel{background:var(--pane);border:1px solid var(--line);margin:0 12px 12px;padding:14px 16px}
+.panel[hidden]{display:none}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important}
+.chips li{margin:0;padding:5px 12px;border:1px solid var(--line);border-radius:4px;background:var(--win)}
+
+/* Taskbar. */
+.task{position:fixed;inset:auto 0 0 0;height:44px;display:flex;align-items:center;gap:10px;z-index:5;
+  background:linear-gradient(#3a7ff0,#1f4fbf 15%,#1a46ad 90%,#173c95);border-top:1px solid #5d97ff;color:#fff;font-size:14px}
+.start{height:100%;display:flex;align-items:center;padding:0 20px 0 14px;border-radius:0 14px 14px 0;font-weight:700;font-style:italic;font-size:17px;
+  background:linear-gradient(#57b95a,#2f8f33 30%,#2a7d2c);text-shadow:1px 1px 2px #133d14;color:#fff;text-decoration:none;flex:none}
+.task nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.task nav a{flex:none;color:#fff;text-decoration:none;padding:5px 12px;border-radius:3px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:13px}
+.task nav a:hover{background:rgba(255,255,255,.26)}
+.tray{flex:none;padding:0 12px;height:100%;display:flex;align-items:center;background:linear-gradient(#22a3f2,#1180d4);border-left:1px solid #0b5ca8}
+footer{width:min(1240px,100%);margin:0 auto;padding:4px 16px 24px;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);font-size:14px}
+footer a{color:#fff}
+footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;color:#000;text-shadow:none;text-decoration:none}
+
+@media(max-width:1100px){.jbGrid{grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-areas:"text clip" "pane pane";grid-template-rows:auto auto}}
+@media(max-width:700px){.jbGrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "clip" "pane"}.clip{max-width:380px;margin:0 auto}}
+@media(max-width:760px){.hero .body,.split{grid-template-columns:minmax(0,1fr)}.icons,.tray{display:none}}
+@media(prefers-reduced-motion:no-preference){.cloud{animation:drift 60s linear infinite alternate}@keyframes drift{to{transform:translateX(60px)}}}
+@media print{.desk{min-height:0;padding:0}.land,.cloud,.icons,.task{display:none}body{background:#fff;padding:0}main{margin:0}h2{color:#000;text-shadow:none}.win{box-shadow:none;break-inside:avoid}}
+:root{--bar:60px;--pad:12px;--gap:8px;--side:84px;--ease:cubic-bezier(.2,.8,.2,1);--bg:var(--pane);--dr:0px}
+#stack h2{color:inherit;text-shadow:none}
+#stack a{color:inherit}
+#stack .ld{font-family:"Instrument Sans",system-ui,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stackHint{color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.4);margin:-6px 0 14px;font-size:15px}
+
+
+/* the stack */
+#stack{position:relative}
+#stage{position:relative}
+.proj{border-radius:14px;overflow:hidden;margin:0 var(--pad) var(--gap);position:relative}
+.head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;height:var(--bar);padding:0 20px;cursor:pointer;position:relative;z-index:2}
+.head:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:12px}
+.head b{font-weight:500;font-size:20px;flex:none;white-space:nowrap}
+.head span{opacity:.75;font-size:14px;margin-left:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head .prog{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--c,0)*100%);background:currentColor;opacity:.5}
+.pbody{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,40px)}
+.vis,.txt{position:relative;z-index:1}
+.scene h2{font-weight:500;font-size:clamp(26px,3.2vw,44px);line-height:1.08;margin:0 0 14px}
+.scene p{margin:0 0 12px;max-width:60ch;font-size:17px}
+.scene .note{font-size:14px;opacity:.75}
+.v{position:relative}
+
+/* live mode: one sticky stage, panels clipped open by scroll */
+.live #stage{position:sticky;top:0;height:calc(100vh - 44px);height:calc(100svh - 44px);overflow:hidden}
+.live .pbody{cursor:pointer}.live .proj{position:absolute;left:var(--pad);right:var(--side);top:0;margin:0;height:calc(var(--full) + var(--bar));will-change:transform,clip-path}
+.live .pbody{position:absolute;left:0;right:0;top:var(--bar);height:var(--full)}
+/* motion: exits are quick and ease in, entrances ease out and overlap (heading first, then text) */
+.live .scene,.live .v{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .2s ease-in}
+.live .v{transform:scale(.985);transition:opacity .2s ease-in,transform .2s ease-in}
+.live .scene.on,.live .v.on{opacity:1;pointer-events:auto;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.live .v.on{transform:none}
+.live .scene>*{opacity:0;transform:translateY(14px);transition:opacity .15s ease-in,transform .15s ease-in}
+.live .scene.on>*{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .65s var(--ease)}
+.live .scene.on>:nth-child(2){transition-delay:.07s}.live .scene.on>:nth-child(3){transition-delay:.14s}.live .scene.on>:nth-child(4){transition-delay:.21s}.live .scene.on>:nth-child(n+5){transition-delay:.28s}
+.live .scene{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){
+  :root{--bar:52px;--side:52px}
+  .head b{font-size:18px}.head span{font-size:13px}
+  .pbody{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
+  .live .pbody{grid-template-rows:36% minmax(0,1fr)}
+  .live .scene{justify-content:flex-start}
+  .scene h2{font-size:24px;margin-bottom:8px}.scene p{font-size:15px;line-height:1.45;margin-bottom:8px}.scene p.why{font-size:14px}
+  .fl[data-k="3"] .read{visibility:hidden}.hearts svg{max-width:48px}
+  .keyart{display:none}.kdf{gap:6px;font-size:14px}
+  .jb .scene h2{font-size:22px}.skills li:not(.on){display:none}
+  .layer{padding:8px;border-radius:12px}
+  .scene .note{display:none}
+  .read{gap:16px;padding:6px 0}.read b{font-size:34px}#bigHeart{width:30px;height:30px}
+}
+@media(max-width:760px) and (max-height:700px){
+  .ecg{height:44%}.scene .note{display:none}.scene p{font-size:15px;line-height:1.45}.jb .scene h2{font-size:20px}
+  .live .pbody{grid-template-rows:34% minmax(0,1fr)}.read div:nth-child(2){display:none}.read b{font-size:28px}
+  .scene h2{font-size:22px}.term{font-size:11px}
+  .live .scene{overflow-y:auto;overscroll-behavior:contain}
+}
+
+/* ---------- flatline: ECG paper ---------- */
+.fl{background:#fbe3df;color:#2a0b10;font-family:Archivo,"Instrument Sans",sans-serif}
+.fl .head{background:#f7d3cd}
+.fl .pbody{background-color:#fbe3df;background-image:linear-gradient(#efb3aa 1px,transparent 1px),linear-gradient(90deg,#efb3aa 1px,transparent 1px),linear-gradient(#f6cec7 1px,transparent 1px),linear-gradient(90deg,#f6cec7 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+.heart{fill:#c8102e}
+.fl .head .heart{width:22px;height:22px}
+.ecg{position:relative;height:56%}
+.live .fl .vis{display:flex;flex-direction:column}
+.ecg svg{width:100%;height:100%;display:block;overflow:visible}
+#trace{fill:none;stroke:#b3122e;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#b3122e;box-shadow:0 0 0 4px rgb(179 18 46/.18)}
+.read{display:flex;gap:28px;align-items:flex-end;padding:12px 0;font-family:"Chivo Mono",monospace;flex-wrap:wrap}
+.read div{display:flex;align-items:flex-end;gap:8px}
+.read b{font-weight:500;font-size:clamp(40px,6vw,72px);line-height:.9;color:#b3122e;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;padding-bottom:6px}
+#bigHeart{width:44px;height:44px;transform-origin:50% 60%}
+.flat .read b{color:#8a7a78}.flat #bigHeart .heart{fill:#8a7a78}
+.hearts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.live .fl .v{top:auto;height:auto;bottom:0}
+.hearts figure{margin:0;text-align:center;font-size:14px}
+.hearts svg{width:100%;max-width:72px;height:auto;margin:0 auto;transform:scale(var(--s,1));transform-origin:50% 60%}
+.range{position:relative;height:14px;background:rgb(42 11 16/.08);border-radius:7px;margin:6px 0 4px}
+.range i{position:absolute;top:0;bottom:0;left:var(--l);width:calc(var(--w)*var(--g,1));border-radius:7px}
+.links a{color:#b3122e;font-weight:500}
+.vid{position:relative;border-radius:10px;overflow:hidden;background:#2a0b10;aspect-ratio:16/9;max-height:52%;margin-bottom:12px}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .bigplay{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;background:rgb(251 227 223/.92);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.3);transition:transform .15s var(--ease)}
+.vid .bigplay:hover{transform:scale(1.06)}.vid .bigplay:active{transform:scale(.96)}
+.vid .bigplay svg{width:34px;height:34px;fill:#b3122e;margin-left:4px}
+.vid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vid #flPlay{position:absolute;inset:auto auto 12px 12px;font:500 15px Archivo,sans-serif;padding:10px 16px;border-radius:10px;border:0;background:#fbe3df;color:#2a0b10;cursor:pointer;min-height:44px}
+
+/* ---------- Jackbot: terminal at night ---------- */
+.jb{background:#050a06;color:#b8f5c4;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.jb .head{background:#0a140c;color:#3cff6e}
+.jb .head b::before{content:"> ";opacity:.7}
+.jb .scene h2{font-size:clamp(24px,2.8vw,38px);color:#e6ffe9}
+.jb .scene p{font-size:16px}
+#rain{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.term{margin:0;height:100%;overflow:hidden;padding:16px;border:1px solid #1e4a2a;border-radius:10px;background:rgb(5 10 6/.88);font:14px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;color:#9be8aa}
+.term em{font-style:normal;color:#3cff6e}
+.term img{width:120px;height:auto;border-radius:6px;margin-bottom:8px}
+.skills{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.skills li{padding:8px 12px;border-left:2px solid #1e4a2a;opacity:.55;transition:opacity .2s,border-color .2s}
+.skills li.on{opacity:1;border-color:#3cff6e}
+.skills b{font-weight:500;color:#e6ffe9}
+.skills p{margin:2px 0 0;font-size:14px}
+@media(max-height:1100px),(max-width:1100px){.skills li:not(.on) p{display:none}.skills{gap:4px}.skills li{padding:4px 12px}}
+.live .scene{justify-content:safe center}
+.term.boot{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:20px}
+.term.boot img{width:min(340px,80%,40vh);height:auto;margin:0;border-radius:8px}
+.term.boot span{flex:none;white-space:pre;width:min(38ch,100%);min-height:9.6em}
+@media(max-height:820px) and (min-width:761px){.term.boot{flex-direction:row;flex-wrap:wrap;align-content:safe center;gap:16px 28px}.term.boot img{width:min(250px,40%,30vh)}.term.boot span{flex:0 0 auto;width:auto;white-space:pre}}
+@media(max-width:760px){.term.boot{flex-direction:row;flex-wrap:nowrap;gap:12px}.term.boot span{white-space:pre-wrap;width:auto;min-height:0;flex:1 1 0}.term.boot img{width:min(96px,25%,14vh)}.term.boot span{min-width:0}.read{padding:2px 0}}
+@media(max-height:700px) and (min-width:761px){.skills{grid-template-columns:1fr 1fr;column-gap:12px}.skills li.on{grid-column:1/-1}.scene:has(.skills) h2{font-size:22px;margin-bottom:6px}.scene:has(.skills)>p{font-size:14px;margin-bottom:4px}.ld .scene p.why{font-size:13px}}
+@media(max-height:600px){.live .scene{overflow-y:auto;overscroll-behavior:contain;justify-content:safe center}}
+@media(max-height:700px){.skills li{padding:2px 10px}.skills b{font-size:14px}.skills p{font-size:13px}.keyart{display:none}.scene h2{font-size:clamp(22px,2.6vw,32px)}.scene .note{display:none}.scene p{font-size:15px;margin-bottom:8px}.scene p.why{font-size:14px}}
+@media(max-width:760px){.skills li:not(.on) p{display:none}.skills li{padding:4px 10px}.term{font-size:12px;padding:12px}}
+.chat{height:100%;display:flex;justify-content:center;align-items:center}
+.jb .v:not(.chat){display:flex;flex-direction:column;justify-content:safe center}
+.jb .term{height:min(100%,28em);flex:none}.jb .term.boot{height:auto;max-height:100%}.jb #toolsTerm{height:auto;max-height:100%;line-height:1.45;white-space:pre;overflow:hidden}
+@media(min-width:761px){.jb .term{font-size:clamp(14px,1.75vh,19px);padding:clamp(16px,2.2vh,28px)}}
+.chat video{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border:1px solid #1e4a2a;border-radius:10px}
+.chat .vwrap{position:relative;display:inline-flex;max-width:100%;max-height:100%}
+.chat .vwrap video{display:block}
+.vwrap .scrub{position:absolute;left:10px;right:10px;bottom:10px;height:12px;border-radius:7px;background:rgb(8 16 28/.6);border:1px solid rgb(120 200 160/.4);cursor:pointer;opacity:0;transition:opacity .2s;touch-action:none;z-index:2}
+.vwrap:hover .scrub,.vwrap .scrub.live{opacity:1}
+#vpop{position:fixed;z-index:35;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0/.65);background:#050a06}
+#vpop[hidden]{display:none}
+#vpop .vwrap{position:relative;display:block;width:100%;height:100%}
+#vpop video{display:block;width:100%;height:100%;object-fit:contain;border:1px solid #1e4a2a;border-radius:10px;background:#050a06}
+@media(prefers-reduced-motion:no-preference){#vpop{transition:left .3s var(--ease),top .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}}
+.vwrap .scrub i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1e9e6a,#5ff0c0);border-radius:7px;pointer-events:none}
+.vwrap .scrub b{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#eafff6;box-shadow:0 0 6px #2ee6a6,0 1px 2px #000;pointer-events:none}
+
+/* ---------- lockDown: cipher room ---------- */
+.ld{background:#1238a8;color:#f3f6ff}
+.ld .head{background:#0f2f8f}
+.ld .head b{font-family:"Space Mono",monospace;font-weight:400}
+.ld .scene h2{font-family:"Space Mono",monospace;font-weight:400;font-size:clamp(24px,2.8vw,40px);letter-spacing:0}
+.ld .x{color:#ff8a6b}
+.wheel{width:100%;height:100%}
+.wheel text{font:500 15px "Space Mono",monospace;text-anchor:middle;dominant-baseline:central}
+.shift{position:absolute;left:0;bottom:0;font:14px "Space Mono",monospace;opacity:.8}
+.cstack{height:calc(100% - 28px);display:grid;place-items:stretch}
+.layer{min-height:0;overflow:hidden;border:1px solid rgb(243 246 255/.35);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;background:rgb(255 255 255/.04)}
+.layer>span{font:14px "Space Mono",monospace}
+.layer .layer{flex:1;min-height:0}
+.layer .core{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px;font:500 16px "Space Mono",monospace;border-radius:10px;background:#0a2266;color:#f3f6ff;border:1px solid rgb(243 246 255/.18);overflow:hidden}
+.creds{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));grid-auto-rows:min-content;gap:8px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.cred{border:1px solid rgb(243 246 255/.16);background:rgb(255 255 255/.04);border-radius:8px;padding:8px 10px;font:400 13px/1.35 "Space Mono",monospace;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .2s ease-in,transform .2s ease-in}
+.cred.on{opacity:1;transform:none;transition:opacity .35s var(--ease),transform .5s cubic-bezier(.34,1.56,.64,1)}
+.cred b{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cred span{opacity:.65}
+.keyart{width:100%;height:auto;max-height:46%}
+.kdf{display:grid;gap:10px;margin-top:8px;font-size:15px}
+.kdf .kbar{height:10px;border-radius:5px;background:rgb(243 246 255/.18);overflow:hidden}
+.kdf .kbar i{display:block;height:100%;width:calc(var(--w)*var(--g,1));background:#f3f6ff;border-radius:5px}
+.why{opacity:.95}.why b{font-weight:600}
+.ld .why{border-left:2px solid #ff8a6b;padding-left:12px}
+@media (max-height:820px),(max-width:760px){.ld .scene p.why{font-size:13px;line-height:1.38;margin-bottom:5px}.ld .scene h2{margin-bottom:5px}.ld .scene p{margin-bottom:6px}}
+.alpha{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;font:15px "Space Mono",monospace;text-align:center}
+.alpha div{border-radius:8px;background:rgb(255 255 255/.06);padding:6px 0;line-height:1.3}
+.alpha div b{display:block;font-weight:400;color:#ff8a6b}
+.alpha div.ok b{color:#f3f6ff}
+.f{margin:0}
+.live .f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transform:scale(.97);transition:opacity .2s ease-in,transform .2s ease-in}
+.live .f.on{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.live .f{justify-content:safe center}
+.f img{max-width:100%;max-height:calc(100% - 36px);width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 12px 32px rgb(0 0 0/.35)}
+.f figcaption{font-size:14px;opacity:.85}
+.live .f .alpha{width:100%}
+
+/* ---------- the dial ---------- */
+#dial{position:fixed;right:var(--dr);top:calc(50% - 22px);width:84px;height:340px;margin-top:-170px;z-index:20;opacity:0;pointer-events:none;transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .35s ease;filter:drop-shadow(-4px 2px 6px rgba(0,0,0,.42));touch-action:none;cursor:grab}
+#dial.show{opacity:1;pointer-events:auto;transform:translateX(0);transition:transform .62s cubic-bezier(.34,1.7,.5,1),opacity .3s ease}
+
+#dial.drag{cursor:grabbing}
+#dial .rim{fill:url(#knobg);stroke:var(--line)}
+#dial .s0{stop-color:light-dark(#f5f2ec,#4c4c4c)}
+#dial .s1{stop-color:light-dark(#e8e3da,#363636)}
+#dial .s2{stop-color:light-dark(#cbc5ba,#262626)}
+#dial .s3{stop-color:light-dark(#ada798,#171717)}
+#dial .psi{fill:light-dark(#5f5950,#9a948a);font:italic 700 14px/1 Georgia,"Times New Roman",serif;letter-spacing:.4px;opacity:.74;pointer-events:none}
+#dial .n line.m{stroke:var(--soft);stroke-width:1.5}
+#dial .n line.hit{stroke:transparent;stroke-width:16;cursor:pointer}
+#dial .n:focus-visible line.m{stroke:var(--ink);stroke-width:3}
+#dial .n:focus{outline:none}
+#dial .ptr{fill:var(--ink)}
+#dialLab{position:fixed;right:12px;top:calc(50% - 215px);z-index:21;font-size:13px;line-height:1.3;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:220px}
+#dialLab.show{opacity:1}
+#dialLab small{display:block;color:var(--soft)}
+@media(max-width:760px){#dial{width:52px;height:260px;margin-top:-130px}#dialLab{top:calc(50% - 165px)}}
+
+@media(prefers-reduced-motion:reduce){.live .scene,.live .v,#dial,.skills li{transition:none}}
+/* ---------- floppy shelf and demo window ---------- */
+#shelf{position:absolute;left:var(--pad);right:var(--side);top:calc(var(--pad) + 3 * (var(--bar) + var(--gap)) + 8px);bottom:var(--pad);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;color:#fff}
+#shelf.on{pointer-events:auto}
+#shelf h2{margin:0 0 6px;font-size:clamp(26px,3.4vw,40px);color:#fff;text-shadow:1px 2px 3px rgb(0 0 0/.5)}
+#shelf p{margin:0 0 clamp(18px,4vh,40px);opacity:.85;max-width:52ch}
+.disks{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;justify-content:center}
+.floppy{position:relative;width:clamp(130px,16vw,200px);aspect-ratio:1;border:0;padding:0;cursor:pointer;background:linear-gradient(160deg,#30436b,#1b2742);clip-path:polygon(0 0,91% 0,100% 9%,100% 100%,0 100%);border-radius:3px;box-shadow:0 10px 22px rgb(0 0 0/.45);transition:transform .45s cubic-bezier(.34,1.56,.64,1),filter .2s}
+.floppy .shutter{position:absolute;left:22%;width:54%;top:0;height:33%;background:linear-gradient(90deg,#c9d0da,#eef1f5 40%,#b7bfca);border-radius:0 0 3px 3px}
+.floppy .shutter i{position:absolute;left:58%;top:14%;width:20%;height:62%;background:#1b2742;border-radius:2px}
+.floppy .notch{position:absolute;left:6%;bottom:6%;width:7%;height:7%;background:#0f1729;border-radius:1px}
+.floppy .label{position:absolute;left:10%;right:10%;bottom:0;height:54%;background:repeating-linear-gradient(#fbfaf3 0 17%,#dfe7f5 17% 18%);border-radius:3px 3px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1d2a44}
+.floppy .label svg{width:22%;height:auto}
+.floppy .label b{font:700 clamp(15px,1.8vw,21px)/1.1 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#1b3a8a}
+.floppy .label small{font:clamp(10px,1vw,12px)/1.2 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#555}
+.floppy:not(.blank):hover,.floppy:not(.blank):focus-visible{transform:translateY(-10px) rotate(-3deg)}
+.floppy:focus-visible{outline:3px solid #f8b636;outline-offset:4px}
+.floppy.blank{cursor:default;filter:saturate(.3) brightness(.8)}
+.floppy.blank .label b{color:#666}
+.floppy.go{animation:insert .55s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes insert{0%{transform:translateY(-10px) rotate(-3deg)}25%{transform:translateY(4px) rotate(0)}100%{transform:translateY(-60px) scale(.8);opacity:0}}
+#demoWin{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgb(0 0 0/.45);padding:16px 16px 60px}
+#demoWin[hidden]{display:none}
+.dwin{width:min(1100px,100%);height:min(740px,100%);display:flex;flex-direction:column;background:#ece9d8;border:1px solid #0831d9;border-radius:8px 8px 0 0;box-shadow:0 18px 50px rgb(0 0 0/.5);overflow:hidden;animation:winOpen .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes winOpen{from{transform:scale(.92) translateY(14px);opacity:0}}
+.dbar{display:flex;justify-content:space-between;align-items:center;padding:5px 6px 5px 10px;color:#fff;font:700 13px Tahoma,sans-serif;background:linear-gradient(#0058ee,#3a93ff 9%,#0058ee 90%)}
+.dbar button{width:24px;height:22px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#e47a5c,#c2401f);color:#fff;font:700 15px/1 Tahoma;cursor:pointer;padding:0}
+.dwin iframe{flex:1;border:0;width:100%;background:#ece9d8}
+.dwin.own{border:0;background:transparent}.dwin.own .dbar{display:none}.dwin.full{width:100%;height:100%}
+@media(max-width:760px){#demoWin{padding:0 0 44px}.dwin{height:100%;border-radius:0}}
+@media(prefers-reduced-motion:reduce){.floppy,.dwin{transition:none;animation:none}}
+.live #shelf{position:absolute}
+html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40px 0;color:inherit}/* ---------- the sea below the hills: a Mariana Trench depth gauge ---------- */
+#sea{position:absolute;left:0;right:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:linear-gradient(transparent,light-dark(#2a78c4,#12376e) .8%,light-dark(#1a5597,#0e2c5c) 1.8%,#0a2049 4.5%,#06132f 9%,#030b1e 16%,#02060f 28%,#010309 45%,#000 70%)}
+#sea .tick{position:absolute;left:0;width:12px;border-top:1px solid rgb(255 255 255/.2)}
+#sea .tick span{position:absolute;left:16px;top:-6px;font:10px/1 "Chivo Mono",ui-monospace,monospace;color:rgb(215 232 255/.4);white-space:nowrap}
+#sea .tick.k{width:26px;border-top-color:rgb(255 255 255/.5)}
+#sea .tick.k span{left:30px;top:-7px;font-size:12px;color:rgb(230 242 255/.75)}
+#sea .zone{position:absolute;left:30px;margin-top:10px;font:600 11px/1 Tahoma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgb(160 205 255/.55)}
+#sea .critter{position:absolute;width:var(--w);color:rgb(185 222 255/.62);text-align:center;font:12px/1.3 Tahoma,Verdana,sans-serif}
+#sea .critter svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;margin:0 auto 4px}
+#sea .critter .g{fill:rgb(140 235 255/.85);stroke:none}
+#sea .critter small{display:block;font:10px/1.35 "Chivo Mono",ui-monospace,monospace;opacity:.8}
+#sea .floor{position:absolute;left:0;right:0;height:120px;border-top:1px dashed rgb(255 255 255/.35);text-align:center;padding-top:8px;color:rgb(230 242 255/.8);font:12px/1.4 Tahoma,sans-serif}
+#sea .line{position:absolute;left:40px;right:40px;border-top:1px dashed rgb(160 205 255/.3);text-align:right;padding-top:4px;color:rgb(160 205 255/.6);font:11px/1.3 "Chivo Mono",monospace}
+#depth{position:fixed;left:12px;bottom:56px;z-index:21;font:12px/1.3 "Chivo Mono",ui-monospace,monospace;color:#e6f1ff;background:rgb(2 10 30/.6);border:1px solid rgb(255 255 255/.18);border-radius:6px;padding:5px 9px;opacity:0;transition:opacity .3s;pointer-events:none}
+#depth.show{opacity:1}#depth small{display:block;opacity:.7;font-size:10px}
+@media print{#sea,#depth{display:none}}
+/* phones: the readout would sit on slide text (the depth marks on the left still show it), and the cue shrinks to a corner */
+@media(max-width:760px){#depth{display:none}.scrollCue{left:auto;right:10px;bottom:54px;transform:none;flex-direction:row;gap:6px;font-size:13px;padding:6px 10px;max-width:none;border-radius:999px}.scrollCue svg{width:13px;height:17px}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chivo+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="desk" id="top">
+  <div class="cloud" style="width:220px;height:60px;left:8%;top:9%"></div>
+  <div class="cloud" style="width:300px;height:80px;right:6%;top:14%"></div>
+  <div class="cloud" style="width:160px;height:46px;left:52%;top:5%"></div>
+  <svg class="land" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 C260 90 520 80 820 170 C1040 236 1240 150 1440 120 L1440 400 L0 400 Z" fill="var(--hill2)"/>
+    <path d="M0 290 C300 210 640 230 900 280 C1120 320 1300 270 1440 250 L1440 400 L0 400 Z" fill="var(--hill)"/>
+  </svg>
+
+  <nav class="icons" aria-label="Desktop shortcuts">
+    <a href="#experience"><span class="ic" style="background:#b5651d"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h3V5a2 2 0 0 1 2-2m0 4h6V5H9z"/></svg></span>Experience</a>
+    <a href="#flatline"><span class="ic" style="background:#d2462a"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 2.8 1.4-1.7 3-2.8 5-2.8 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21"/></svg></span>flatline</a>
+    <a href="#lockdown"><span class="ic" style="background:#1d4fbf"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg></span>lockDown</a>
+    <a href="#skills"><span class="ic" style="background:#2f8f33"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H4zm-2 14h20v2H2z"/></svg></span>Skills</a>
+  </nav>
+
+  <section class="win hero" aria-labelledby="name">
+    <div class="bar"><span class="t">Sam Geraskin</span><button class="wb" data-act="min" aria-label="Roll up">_</button><button class="wb" data-act="max" aria-label="Maximise">□</button><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+    <div class="body">
+      <div>
+        <h1 id="name">Sam Geraskin</h1>
+        <p class="sub">Computer science student at UMass Lowell, focusing on cybersecurity. I build security tools, a local AI agent for security work, and hardware projects.</p>
+        <ul class="facts">
+          <li><b>Win</b><span>Grand Prize, HackUMass XIV</span></li>
+          <li><b>Work</b><span>AI GTM Intern, CyberArk, 2025</span></li>
+          <li><b>School</b><span>BS Computer Science, UMass Lowell, 2027</span></li>
+        </ul>
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="https://github.com/sam400722">GitHub</a>
+      </div>
+      <figure class="heroShot"><img src="img/ld-vault.jpg" width="1000" height="700" alt="The lockDown vault on Windows: a task pane, the item list and a login">
+        <figcaption><a href="#lockdown">lockDown</a>, my encrypted password vault for Windows, Linux and Android.</figcaption></figure>
+    </div>
+  </section>
+  <a class="scrollCue" href="#projects" aria-label="Scroll down to the projects"><span>Scroll</span><svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 3v32M5 24l12 13 12-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <script>(() => {
+    // shown from the top until the first project (flatline) opens, so the closed title cards don't read as the end
+    const c = document.querySelector(".scrollCue"), t = c.querySelector("span");
+    const f = () => { const st = document.getElementById("stack"); const opened = st && (st.dataset.cur || st.getBoundingClientRect().top < -innerHeight);
+      c.classList.toggle("gone", !!opened); t.textContent = scrollY > 60 ? "Keep scrolling" : "Scroll"; };
+    addEventListener("scroll", f, { passive: true }); addEventListener("load", f); f();
+  })();</script>
+</div>
+
+<main>
+  <h2 id="experience">Experience</h2>
+  <div class="grid">
+    <article class="win">
+      <div class="bar"><span class="t">CyberArk</span><button class="wb" data-act="min" aria-label="Roll up">_</button><button class="wb" data-act="max" aria-label="Maximise">□</button><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+      <div class="body">
+        <h3>AI GTM Intern</h3>
+        <div class="meta"><em>CyberArk, Newton, MA</em><span>May – Sep 2025</span></div>
+        <ul class="pts">
+          <li>Designed and built a game, based on Minesweeper, that teaches clients and developers about identity security and privilege escalation (HTML, JavaScript).</li>
+          <li>Built an AI agent with Microsoft Copilot that analyses each person's strengths and recommends how a team should work together.</li>
+          <li>Worked with the AI and security teams to turn complex security concepts into interactive learning modules.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="win">
+      <div class="bar"><span class="t">Tufts University</span><button class="wb" data-act="min" aria-label="Roll up">_</button><button class="wb" data-act="max" aria-label="Maximise">□</button><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+      <div class="body">
+        <h3>Laboratory Research Assistant</h3>
+        <div class="meta"><em>Tufts University, Medford, MA</em><span>May – Jul 2021</span></div>
+        <ul class="pts">
+          <li>Worked with graduate researchers to analyse microscope images stored in a custom file format.</li>
+          <li>Wrote C code that processes the image data and calculates how heat is distributed from the colour values.</li>
+          <li>Contributed to research on the minimum number of particles needed for accurate temperature modelling, later part of a Ph.D. dissertation defence.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <h2 id="projects">Projects</h2>
+  <p class="stackHint">Scroll, or click or tap a project to step to its next slide. Each project opens, tells its story and closes; the dial on the right jumps between sections.</p>
+<div id="stack">
+<div id="stage">
+
+<!-- ================= flatline ================= -->
+<section class="proj fl" id="flatline" data-n="5" aria-label="flatline">
+  <button class="head" type="button"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg><b>flatline</b><span>Grand Prize, HackUMass XIV</span><i class="prog"></i></button>
+  <div class="pbody">
+    <div class="vis">
+      <div class="ecg"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="clipT"><rect id="clipR" x="0" y="-50" width="0" height="400"/></clipPath></defs><path id="trace" clip-path="url(#clipT)"/></svg><i id="dot"></i></div>
+      <div class="read" aria-hidden="true">
+        <div><svg id="bigHeart" viewBox="0 0 24 24"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg><b id="bpm">76</b><span>BPM</span></div>
+        <div><b id="hz">50</b><span>Hz per sensor</span></div>
+      </div>
+      <div class="v hearts" data-s="3" aria-hidden="true">
+        <figure><svg viewBox="0 0 24 24"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Drums</figure>
+        <figure><svg viewBox="0 0 24 24"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Bass</figure>
+        <figure><svg viewBox="0 0 24 24"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Lead</figure>
+        <figure><svg viewBox="0 0 24 24"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>Pad</figure>
+      </div>
+    </div>
+    <div class="txt">
+      <div class="scene" data-t="Four heartbeats, one band">
+        <h2>Four heartbeats, one band</h2>
+        <p>Four players each press a finger on one of the four glowing red sensors on our box, and every heartbeat drives a live electronic band in the browser: drums, bass, lead and pad.</p>
+        <p class="note">Grand Prize at HackUMass XIV. Three-person team, 33 hours.</p>
+      </div>
+      <div class="scene" data-t="A true 50 Hz">
+        <h2>A true 50 Hz</h2>
+        <p>A sensor configuration bug sent every reading twice at 25 per second. I fixed it, so the Raspberry Pi samples at a real 50 Hz with no repeats or skips.</p>
+      </div>
+      <div class="scene" data-t="Play your heart out &lt;3">
+        <h2>Play your heart out &lt;3</h2>
+        <p>I added an autocorrelation quality filter to beat detection. On real recordings, heart-rate swings shrank from 34–107 to 72–80 BPM.</p>
+        <div class="range" aria-label="Before: 34 to 107 BPM"><i style="--l:5%;--w:91.25%;background:#b3122e"></i></div><p class="note">Before: 34–107</p>
+        <div class="range" aria-label="After: 72 to 80 BPM"><i style="--l:52.5%;--w:10%;background:#2a0b10"></i></div><p class="note">After: 72–80 (scale 30–110 BPM)</p>
+      </div>
+      <div class="scene" data-t="A voice per player">
+        <h2>A voice per player</h2>
+        <p>I co-built the Tone.js sound engine: one voice for each player, and 18 genre kits to switch between.</p>
+        <p class="note">JavaScript, Tone.js, Python, Raspberry Pi</p>
+      </div>
+      <div class="scene" data-t="See it play">
+        <div class="vid"><video id="flClip" poster="img/flatline-video.jpg" preload="none" playsinline width="1280" height="720" aria-label="flatline demo video"><source src="video/flatline-demo.webm" type='video/webm; codecs="av01.0.08M.08, opus"'><source src="video/flatline-demo.mp4" type="video/mp4"></video><button type="button" class="bigplay" aria-label="Play the flatline demo video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><button type="button" id="flPlay">Watch the demo</button></div>
+        <h2>See it play</h2>
+        <p class="links"><a href="https://devpost.com/software/flatline-wryife">Winning project on Devpost</a> · <a href="https://github.com/sam400722/trackPrint">Code on GitHub</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= lockDown ================= -->
+<section class="proj ld" id="lockdown" data-n="7" aria-label="lockDown">
+  <button class="head" type="button"><b>lockDown</b><span>Encrypted password vault</span><i class="prog"></i></button>
+  <div class="pbody">
+    <div class="vis">
+      <div class="v" data-s="0"><svg class="wheel" viewBox="-160 -160 320 320" aria-hidden="true"><circle r="150" fill="#0f2f8f"/><circle r="118" fill="#1a45c2"/><circle r="84" fill="#0f2f8f"/><g id="outer"></g><g id="inner"></g><path d="M0 -158 l-8 -0 l8 14 l8 -14z" fill="#ff8a6b"/><circle r="40" fill="#f3f6ff"/><text id="shiftNum" y="-6" fill="#1238a8" style="font-size:26px">13</text><text y="18" fill="#1238a8" style="font-size:11px">shift</text></svg><span class="shift">Caesar cipher: every letter moves the same number of places</span></div>
+      <div class="v" data-s="1"><div class="cstack" aria-hidden="true">
+        <div class="layer"><span data-fx="stream" data-a="0" data-b=".2">AES-256-GCM-SIV</span>
+          <div class="layer"><span data-fx="stream" data-a=".15" data-b=".35">XChaCha20-Poly1305</span>
+            <div class="layer"><span data-fx="stream" data-a=".3" data-b=".5">Serpent-256</span>
+              <div class="layer"><span data-fx="stream" data-a=".45" data-b=".65">Threefish-1024</span><div class="core"><span data-fx="stream" data-a=".6" data-b=".75">your vault</span><div class="creds" id="creds"></div></div></div></div></div></div>
+      </div><span class="shift">Each layer opens with its own key</span></div>
+      <div class="v" data-s="2"><svg class="keyart" viewBox="0 0 420 170" aria-hidden="true"><g id="keyG"></g></svg>
+        <div class="kdf">
+          <div>Master password + key file</div>
+          <div>Argon2id, 1 GiB of memory<div class="kbar"><i style="--w:100%"></i></div></div>
+          <div>scrypt, 512 MiB<div class="kbar"><i style="--w:50%"></i></div></div>
+          <div>HMAC-SHA3-512 over the whole file</div>
+        </div><span class="shift">Vigenère cipher on the text, key LOCKDOWN</span></div>
+      <div class="v" data-s="3">
+        <figure class="f" data-a="0" data-b=".5"><div class="alpha" id="alpha" aria-hidden="true"></div><figcaption>Substitution cipher, solved most-common letter first</figcaption></figure>
+        <figure class="f" data-a=".5" data-b="1.01"><img src="img/ld-decoy.jpg" width="1000" height="700" alt="The Decoy password dialog explaining the second vault" loading="lazy"><figcaption>Setting a decoy password</figcaption></figure>
+      </div>
+      <div class="v" data-s="4">
+        <figure class="f" data-a="0" data-b="1.01"><img src="img/ld-bait.jpg" width="1000" height="700" alt="The Bait files dialog explaining fake password files, with the file paths blurred" loading="lazy"><figcaption>Making bait files</figcaption></figure>
+      </div>
+      <div class="v" data-s="5">
+        <figure class="f" data-a="0" data-b=".34"><img src="img/ld-vault.jpg" width="1000" height="700" alt="The lockDown vault: a task pane, the item list with site logos and an unsaved draft, and a GitHub login" loading="lazy"><figcaption>The vault, with site logos and a draft kept at the top</figcaption></figure>
+        <figure class="f" data-a=".34" data-b=".67"><img src="img/ld-identity.jpg" width="1000" height="700" alt="A new identity filled with a made-up name, username and date of birth" loading="lazy"><figcaption>A made-up identity, one click</figcaption></figure>
+        <figure class="f" data-a=".67" data-b="1.01"><img src="img/ld-fill.jpg" width="1000" height="700" alt="A new login with a Fill from identity menu" loading="lazy"><figcaption>A login filled from a saved identity</figcaption></figure>
+      </div>
+      <div class="v" data-s="6">
+        <figure class="f" data-a="0" data-b=".34"><img src="img/ld-proton.jpg" width="1000" height="700" alt="The Import from Proton Pass dialog with three steps" loading="lazy"><figcaption>Importing from Proton Pass</figcaption></figure>
+        <figure class="f" data-a=".34" data-b=".67"><img src="img/ld-connections.jpg" width="1100" height="733" alt="Analyze connections: groups of accounts tied by the same email or username, and what to fix first" loading="lazy"><figcaption>Analyze connections</figcaption></figure>
+        <figure class="f" data-a=".67" data-b="1.01"><img src="img/ld-rings.jpg" width="1100" height="700" alt="The rings view: one account in the middle, linked accounts around it, weighed in bits" loading="lazy"><figcaption>The rings view, weighed in bits</figcaption></figure>
+      </div>
+    </div>
+    <div class="txt">
+      <div class="scene" data-t="Nothing leaves the device">
+        <h2 data-fx="caesar" data-k="65">Nothing leaves the device</h2>
+        <p data-fx="caesar" data-k="65">A password, notes and identity vault for Windows, Linux and Android, with no network code at all.</p>
+        <p class="why"><b>Why:</b> there's no server to breach and no account to phish. To reach a vault, someone needs your device and your file.</p>
+        <p class="note">Rust, Tauri, JavaScript, Kotlin, Win32</p>
+      </div>
+      <div class="scene" data-t="Four layers of ciphers">
+        <h2 data-fx="stream">Four layers of unrelated ciphers</h2>
+        <p data-fx="stream" data-b=".7">Every vault is sealed in AES-256-GCM-SIV, then XChaCha20-Poly1305, Serpent-256 and Threefish-1024, one inside the next.</p>
+        <p class="why"><b>Why:</b> the four are built in different ways, so a flaw found in one of them, even years from now, still leaves three between an attacker and your passwords.</p>
+      </div>
+      <div class="scene" data-t="Expensive to guess">
+        <h2 data-fx="vig">Expensive to guess</h2>
+        <p data-fx="vig" data-b=".7">The key comes from the master password plus a key file, through Argon2id and scrypt, so every guess costs 1.5 GiB of memory. You pay that once when you unlock; an attacker pays it on every single guess.</p>
+        <p class="why"><b>Why:</b> a stolen vault file gets attacked offline, with graphics cards trying guess after guess. Needing that much memory per guess slows them to a crawl, and without the key file the password alone isn't enough.</p>
+        <p class="note">The key file can be written down as 24 recovery words.</p>
+      </div>
+      <div class="scene" data-t="A decoy vault" data-w="1.6">
+        <h2 data-fx="sub">A decoy for when you're forced</h2>
+        <p data-fx="sub">A second password opens a second, believable vault hidden in the same file. The file looks the same whether a decoy exists or not.</p>
+        <p class="why"><b>How:</b> every file has two spaces of fixed size. Your vault goes in one, picked at random; the other holds the decoy or random bytes, and sealed data looks like random bytes too.</p>
+        <p class="why"><b>Why:</b> if someone forces you to unlock, you give them the decoy, and nothing shows there's anything more.</p>
+      </div>
+      <div class="scene" data-t="Bait files" data-w="1.6">
+        <h2>Bait files that catch stealers</h2>
+        <p>Fake password files, left where password stealers look: a browser export, a wallet seed, a KeePass database. The logins inside are made up, and lockDown never opens them itself.</p>
+        <p class="why"><b>How:</b> each file's last-access time is set three days back, so any read moves it, and while lockDown runs a watch on each file fires the moment another program opens it.</p>
+        <p class="why"><b>Why:</b> stealer malware grabs files like these the moment it runs. If any program reads one, lockDown locks the vault and its lock screen names the program and what it's connected to.</p>
+      </div>
+      <div class="scene" data-t="Inside the vault" data-w="2.4">
+        <h2>Inside the vault</h2>
+        <p>Logins with built-in site logos, drafts that survive a lock, made-up identities with realistic names, and logins filled from a saved identity.</p>
+        <p class="why"><b>How:</b> the Rust side draws each password as pixels and the page only gets the picture, and Windows is told to leave the window out of screen captures.</p>
+        <p class="why"><b>Why:</b> a script reading the page or a screen recorder can't pick the passwords up.</p>
+      </div>
+      <div class="scene" data-t="Moving in, staying unlinkable" data-w="2.4">
+        <h2>Moving in, staying unlinkable</h2>
+        <p>It imports Proton Pass through its PGP-encrypted export, plus Chrome and Firefox. Analyze connections shows which accounts could be tied to the same person, weighed in bits, and what to change first.</p>
+        <p class="why"><b>How:</b> a detail one person in 2<sup>n</sup> shares is worth n bits. Each pair of accounts adds up its strongest detail of each kind: 20 bits narrows it to a few hundred people, 33 to one in 8 billion.</p>
+        <p class="why"><b>Why:</b> one email or username reused across sites lets breach dumps and data brokers tie your accounts to one person. The map shows which details give you away.</p>
+        <p class="note">Code private, available on request</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Jackbot ================= -->
+<section class="proj jb" id="jackbot" data-n="8" aria-label="Jackbot">
+  <button class="head" type="button"><b>jackbot</b><span>Local AI agent for security work</span><i class="prog"></i></button>
+  <div class="pbody">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="vis">
+      <div class="v" data-s="0"><pre class="term boot"><img src="img/jackbot-flame.gif" width="250" height="318" alt="" loading="lazy">
+<span data-fx="type">$ jackbot
+  model    open-weight, local
+  gpu      16 GB
+  skills   85, loaded on demand
+  tools    40
+  ready</span></pre></div>
+      <div class="v" data-s="1"><pre class="term" data-fx="type">&gt; finding: possible bug
+  reproduce it with a test or command
+  re-check it on the latest code
+  check it against the threat model
+  verdict: kept, with its proof
+
+&gt; finding: looks bad, won't reproduce
+  verdict: dropped</pre></div>
+      <div class="v" data-s="2"><pre class="term" id="toolsTerm" data-fx="type"></pre></div>
+      <div class="v" data-s="3"><pre class="term" data-dyn="skills"></pre></div>
+      <div class="v" data-s="4"><pre class="term" data-dyn="skills"></pre></div>
+      <div class="v" data-s="5"><pre class="term" data-dyn="skills"></pre></div>
+      <div class="v" data-s="6"><pre class="term" data-dyn="eval"></pre></div>
+      <div class="v chat" data-s="7"><div class="vwrap"><video id="auditVid" src="video/jackbot-hashcat.mp4" width="840" height="1310" muted loop playsinline preload="metadata" aria-label="Jackbot asked to crack a password hash with hashcat: it identifies the type, extracts the rockyou wordlist and runs it on the GPU, then verifies the recovered password in Python, all on the local machine"></video><div class="scrub" id="auditScrub"><i></i><b></b></div></div></div>
+    </div>
+    <div class="txt">
+      <div class="scene" data-t="Stays on my PC">
+        <h2>An agent that stays on my PC</h2>
+        <p>A local AI agent for cybersecurity work. It runs its own open-weight model on a 16 GB graphics card, so the code it reviews never leaves the machine.</p>
+        <p class="note">Python, local LLMs. Code private, available on request.</p>
+      </div>
+      <div class="scene" data-t="Proof, not guesses">
+        <h2>Proof, not guesses</h2>
+        <p>A security finding only counts with a test or command that reproduces it, checked against the latest code and the project's own threat model.</p>
+      </div>
+      <div class="scene" data-t="40 tools">
+        <h2>Tools that run code</h2>
+        <p>cargo-fuzz, semgrep, cargo-deny and a debugger, so it runs code instead of only reading it. Forty tools in all, from files and processes to screenshots, documents and VirusTotal lookups.</p>
+        <p class="note">Sub-agents can split a job and message each other while they work.</p>
+      </div>
+      <div class="scene" data-t="Reading code for bugs">
+        <h2>Reading code for bugs</h2>
+        <ul class="skills">
+          <li data-id="owasp-audit"><b>Secure code audit (OWASP)</b><p>Checks source against the OWASP Top 10:2025, from broken access control and injection to supply-chain failures, keeping a ledger of what it covered and verifying each finding.</p></li>
+          <li data-id="native-code-review"><b>Native code review</b><p>Memory-safety bugs in C, C++ and Rust: out-of-bounds access, integer overflow that feeds a size, use-after-free, unsound unsafe code, secrets left in memory.</p></li>
+          <li data-id="crypto-audit"><b>Cryptography audit</b><p>Algorithm and key sizes, KDF parameters, nonce reuse, signature checks, randomness and TLS settings.</p></li>
+          <li data-id="secrets-audit"><b>Secrets audit</b><p>Keys and passwords leaked in code, Git history and build output, and how secrets are managed so it doesn't happen again.</p></li>
+          <li data-id="prompt-injection"><b>Prompt injection</b><p>AI apps and agents tested against instructions hidden in what they read: a web page, an email or a document that reaches an agent with tools.</p></li>
+        </ul>
+      </div>
+      <div class="scene" data-t="Proving and widening a bug">
+        <h2>Proving a bug, then finding its siblings</h2>
+        <ul class="skills">
+          <li data-id="threat-modeling"><b>Threat modelling</b><p>STRIDE, attack trees and data-flow diagrams before code is written: what could go wrong, and where.</p></li>
+          <li data-id="fuzzing-harness"><b>Fuzzing harnesses</b><p>Fuzzers and property tests for code that parses untrusted bytes, then crashes minimised, deduplicated and turned into findings with regression tests.</p></li>
+          <li data-id="variant-analysis"><b>Variant analysis</b><p>From one confirmed bug to its root cause as a query, run across the codebase, with the check kept in CI so the bug class stays fixed.</p></li>
+          <li data-id="dependency-audit"><b>Dependency audit</b><p>Dependencies, frameworks and tools checked for known CVEs and risky patterns.</p></li>
+          <li data-id="finding-triage"><b>Finding triage</b><p>One finding taken to a defensible verdict: calibrated severity and a fix plan, or a written reason it's a false positive or an accepted risk.</p></li>
+        </ul>
+      </div>
+      <div class="scene" data-t="When something is already wrong">
+        <h2>When something is already wrong</h2>
+        <ul class="skills">
+          <li data-id="malware-triage"><b>Malware triage</b><p>A suspicious file examined statically and safely: a verdict with evidence, defanged indicators, a YARA rule tested against clean files, and ATT&amp;CK-mapped capabilities.</p></li>
+          <li data-id="incident-triage"><b>Incident triage</b><p>The first hours of a live incident, following NIST SP 800-61: validate, contain, preserve evidence, scope and hand off.</p></li>
+          <li data-id="threat-hunting"><b>Threat hunting</b><p>Hypothesis-driven hunts through SIEM, EDR and logs for attackers who haven't set off an alert yet.</p></li>
+          <li data-id="siem-detection"><b>Detection rules</b><p>SIEM rules written and audited in Sigma, KQL or SPL, mapped to MITRE ATT&amp;CK and tuned against false positives.</p></li>
+        </ul>
+      </div>
+      <div class="scene" data-t="Measured">
+        <h2>Measured, not assumed</h2>
+        <p>An evaluation harness built from real bugs in my own code, with decoy findings it has to reject, so each change to a skill is scored.</p>
+        <p class="note">Same local 35B model on the lockDown bug tests: 3 of 10 with no skills, 5 with the first skills, 6 with the current ones.</p>
+      </div>
+      <div class="scene" data-t="Watch it work">
+        <h2>Watch it work</h2>
+        <p>Asked to crack a password hash with hashcat, it works out the hash type, pulls the full rockyou list into a scratch folder and runs it on the graphics card, then checks the recovered password in Python.</p>
+        <p>Because the model runs on my own PC, the whole job works offline: no internet connection, and nothing sent anywhere.</p><p class="note">Shown at 2× speed. Hover the video to see it larger, and drag the bar to skip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- the shelf: shown once the last project has closed -->
+<div id="shelf">
+  <h2>Try it yourself</h2>
+  <p>Pick up a disk to load a working demo. It runs in your browser; nothing is saved or sent anywhere.</p>
+  <div class="disks">
+    <button class="floppy" data-demo="demo/lockdown/index.html" data-frame="own" data-title="lockDown demo vault" aria-label="Open the lockDown demo vault">
+      <span class="shutter"><i></i></span><span class="notch"></span>
+      <span class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="#f2c94c" stroke="#9a7413"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#6b6b6b" stroke-width="2.2"/></svg><b>lockDown</b><small>demo vault, v0.6</small></span>
+    </button>
+
+  </div>
+</div>
+
+</div>
+</div>
+
+<div id="demoWin" hidden>
+  <div class="dwin" role="dialog" aria-modal="true" aria-labelledby="demoT">
+    <div class="dbar"><span id="demoT">lockDown demo vault</span><button id="demoClose" aria-label="Close the demo">×</button></div>
+    <iframe id="demoFrame" title="lockDown demo vault"></iframe>
+  </div>
+</div>
+
+  <h2 id="more">More projects</h2>
+  <div class="grid">
+    <article class="win" id="studi">
+      <div class="bar"><span class="t">Studi</span><button class="wb" data-act="min" aria-label="Roll up">_</button><button class="wb" data-act="max" aria-label="Maximise">□</button><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+      <div class="body">
+        <h3>Studi</h3>
+        <p>Upload course material (lecture notes, slides, homework, readings) and Studi builds a study plan, lessons and practice quizzes from it with the Claude API.</p>
+        <ul class="tags"><li>Node.js</li><li>Express</li><li>Claude API</li></ul>
+        <p class="status">Code private, available on request</p>
+      </div>
+    </article>
+
+    <article class="win" id="partsmith">
+      <div class="bar"><span class="t">Partsmith</span><button class="wb" data-act="min" aria-label="Roll up">_</button><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+      <div class="body">
+        <img src="img/partsmith.jpg" width="1100" height="825" alt="A rendered three-compartment desk organiser" loading="lazy" style="margin-bottom:12px">
+        <h3>Partsmith</h3>
+        <p>Describe a part in words. An AI writes it as Python CAD code, builds it, checks the renders and whether it prints on my Bambu Lab printer, then shows it in 3D with .3mf and .stl downloads.</p>
+        <ul class="tags"><li>Python</li><li>build123d</li><li>3D printing</li></ul>
+        <p class="status">In progress, not finished yet. Code private, available on request</p>
+      </div>
+    </article>
+
+    <article class="win">
+      <div class="bar"><span class="t">Wiring Coach</span><button class="wb" data-act="min" aria-label="Roll up">_</button><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+      <div class="body">
+        <h3>Wiring Coach</h3>
+        <p>Point a webcam down at an Arduino or Raspberry Pi. Claude maps the board and its wiring, and when you ask how to wire a part, it looks it up and draws the connections over the video.</p>
+        <ul class="tags"><li>Computer vision</li><li>Claude API</li><li>Electronics</li></ul>
+        <p class="status">In progress, not finished yet</p>
+      </div>
+    </article>
+  </div>
+
+  <h2 id="skills">Skills and coursework</h2>
+  <div class="grid">
+    <section class="win wide" aria-labelledby="skillsTitle">
+      <div class="bar"><span class="t" id="skillsTitle">System Properties</span><button class="wb x" data-act="min" aria-label="Roll up">×</button></div>
+      <div class="tabs" role="tablist" aria-label="Skills">
+        <button role="tab" id="t-lang" aria-controls="p-lang" aria-selected="true">Languages</button>
+        <button role="tab" id="t-tools" aria-controls="p-tools" aria-selected="false" tabindex="-1">Tools</button>
+        <button role="tab" id="t-sec" aria-controls="p-sec" aria-selected="false" tabindex="-1">Security</button>
+        <button role="tab" id="t-course" aria-controls="p-course" aria-selected="false" tabindex="-1">Coursework</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-lang" aria-labelledby="t-lang">
+        <ul class="chips"><li>Rust</li><li>C</li><li>C++</li><li>C#</li><li>Python</li><li>JavaScript</li><li>Kotlin</li><li>MIPS Assembly</li><li>OCaml</li><li>Verilog</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-tools" aria-labelledby="t-tools" hidden>
+        <ul class="chips"><li>Visual Studio 2022</li><li>VS Code</li><li>GitHub</li><li>Linux / Ubuntu</li><li>gdb</li><li>SFML</li><li>Tauri</li><li>Quartus Prime</li><li>Raspberry Pi</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-sec" aria-labelledby="t-sec" hidden>
+        <ul class="chips"><li>OWASP ZAP</li><li>Hashcat</li><li>Sqlmap</li><li>Parrot OS</li><li>Vulnerability scanning</li><li>Site mapping</li><li>Memory management</li><li>Applied cryptography</li></ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-course" aria-labelledby="t-course" hidden>
+        <ul>
+          <li><b>Programming:</b> procedural and object-oriented C and C++, data structures (lists, stacks, queues, trees, hash tables, graphs), sorting, searching and dynamic programming.</li>
+          <li><b>Systems and languages:</b> MIPS assembly with gdb, functional programming in OCaml, syntax, semantics and parsing.</li>
+          <li><b>Theory:</b> automata, grammars and computability, discrete mathematics, Markov chains for predictive text.</li>
+          <li><b>Hardware and logic:</b> digital logic, sequential circuits and Verilog, proofs by induction and contradiction.</li>
+          <li><b>Mathematics:</b> Calculus I–II, Discrete Structures I–II.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="sea" aria-hidden="true"></div><div id="depth" aria-hidden="true"></div>
+<footer><a class="btn toTop" href="#top"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 L13 9 H9 V12 H5 V9 H1 Z" fill="currentColor"/></svg>Back to top</a>Most of these repositories are private. Ask through <a href="https://github.com/sam400722">GitHub</a> and I can give you access to read the code.</footer>
+
+<svg id="dial" viewBox="0 0 84 340" aria-label="Pressure dial: jump to a section" role="navigation"><defs><linearGradient id="knobg" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="92" y2="0"><stop class="s0" offset="0"/><stop class="s1" offset=".3"/><stop class="s2" offset=".66"/><stop class="s3" offset="1"/></linearGradient></defs><circle class="rim" cx="320" cy="170" r="300"/><g id="notches"></g><text class="psi" id="psiVal" x="54" y="170" transform="rotate(-90 54 170)" text-anchor="middle">15 psi</text><path class="ptr" d="M2 170 l12 -7 v14z"/></svg>
+<div id="dialLab" aria-hidden="true"></div>
+
+<div class="task">
+  <a class="start" href="#top">Sam Geraskin</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a><a href="#flatline">flatline</a><a href="#lockdown">lockDown</a><a href="#jackbot">Jackbot</a><a href="#more">More projects</a><a href="#skills">Skills</a>
+  </nav>
+  <span class="tray" id="clock"></span>
+</div>
+
+<script>
+{
+  const clock = document.getElementById("clock");
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+  tick(); setInterval(tick, 30000);
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("anim");
+    // Each window opens as it scrolls in; windows in one row follow each other by 80 ms.
+    for (const g of document.querySelectorAll(".grid")) [...g.children].forEach((w, i) => { w.classList.add("rv"); w.style.setProperty("--d", `${(i % 3) * 80}ms`); });
+    const count = (el) => {
+      const to = +el.dataset.to, unit = el.dataset.unit, t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - (1 - k) ** 3)) + unit; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const seen = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        e.target.classList.add("in"); seen.unobserve(e.target);
+        if (e.target.dataset.to) count(e.target);
+      }
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".rv, .layers, .range, .v[data-to]").forEach((el) => seen.observe(el));
+  }
+
+  // The taskbar button of the section being read looks pressed, like the active window's: the last section whose
+  // top has passed 40% of the way down the screen (tall windows like lockDown's stay active all the way through).
+  const links = [...document.querySelectorAll(".task nav a")].map((a) => [a, document.querySelector(a.getAttribute("href"))]).filter((x) => x[1]);
+  let queued = false;
+  const spy = () => {
+    queued = false;
+    const line = innerHeight * 0.4;
+    let cur = null;
+    for (const [a, t] of links) if (!t.closest("#stack") && t.getBoundingClientRect().top <= line) cur = a;
+    const st = document.getElementById("stack"), sr = st.getBoundingClientRect();
+    if (sr.top <= line && sr.bottom > line) { const hit = links.find(([, t]) => t.id === st.dataset.cur); cur = hit ? hit[0] : cur; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = links[links.length - 1][0]; // at the very bottom
+    for (const [a] of links) a.classList.toggle("on", a === cur);
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener("resize", spy);
+  spy();
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
+    if (a.getAttribute("href") === "#top") { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); history.replaceState(null, "", location.pathname); return; }
+    const t = document.querySelector(a.getAttribute("href"));
+    if (t && t.closest("#stack") && window.stackGo) { e.preventDefault(); window.stackGo(t.id); }
+  });
+
+  // Title-bar buttons: _ and × roll a window up to its title bar (click again to roll it down); □ opens it large.
+  let scrim = null;
+  const unmax = () => { const w = document.querySelector(".win.max"); if (w) w.classList.remove("max"); if (scrim) { scrim.remove(); scrim = null; } document.body.style.overflow = ""; };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".wb"); if (!b) return;
+    const w = b.closest(".win");
+    if (b.dataset.act === "max") {
+      if (w.classList.contains("max")) { unmax(); return; }
+      unmax(); w.classList.remove("rolled");
+      scrim = document.createElement("div"); scrim.className = "scrim"; scrim.addEventListener("click", unmax); (w.closest("main") || document.body).append(scrim); // same stacking context as the window
+      w.classList.add("max"); document.body.style.overflow = "hidden";
+    } else {
+      if (w.classList.contains("max")) unmax();
+      w.classList.toggle("rolled");
+    }
+    for (const x of w.querySelectorAll(".wb[data-act=min]")) x.setAttribute("aria-label", w.classList.contains("rolled") ? "Roll down" : "Roll up");
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") unmax(); });
+
+  // The demo video: nothing downloads until someone presses play; then the player's own controls take over.
+  for (const box of document.querySelectorAll(".video")) {
+    const v = box.querySelector("video"), b = box.querySelector(".play");
+    b.addEventListener("click", () => { box.classList.add("on"); b.remove(); v.controls = true; v.play().catch(() => {}); });
+  }
+
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const pick = (tab) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    tab.focus();
+  };
+  for (const t of tabs) {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(t);
+      if (e.key === "ArrowRight") pick(tabs[(i + 1) % tabs.length]);
+      if (e.key === "ArrowLeft") pick(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  }
+}
+
+{
+  // Chat recording: grow on the page to fill the window height, until the mouse leaves.
+  for (const z of document.querySelectorAll(".zoom")) {
+    const media = () => z.querySelector("img:not([hidden]), video:not([hidden])");
+    const grow = () => {
+      const img = media();
+      z.style.transform = "";
+      const r = z.getBoundingClientRect(), pad = 16, task = 56;
+      const h = Math.min(img.naturalHeight || img.videoHeight || 1310, innerHeight - pad - task);
+      const s = Math.max(1, h / r.height), w = r.width * s;
+      const left = Math.max(pad, Math.min(r.right, innerWidth - pad) - w);
+      const top = pad + (innerHeight - pad - task - r.height * s) / 2;
+      z.style.transform = `translate(${left - r.left}px, ${top - r.top}px) scale(${s})`;
+      z.classList.add("on");
+      z.closest(".win").classList.add("lift");
+    };
+    const shrink = () => { z.classList.remove("on"); z.style.transform = ""; z.closest(".win").classList.remove("lift"); };
+    const toggle = () => (z.classList.contains("on") ? shrink() : grow());
+    z.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") grow(); });
+    z.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") shrink(); });
+    z.addEventListener("click", (e) => { if (e.pointerType !== "mouse") toggle(); });
+    z.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      if (e.key === "Escape") shrink();
+    });
+    addEventListener("scroll", () => { if (z.classList.contains("on") && !z.matches(":hover")) shrink(); }, { passive: true });
+    addEventListener("resize", () => { if (z.classList.contains("on")) grow(); });
+  }
+  // Recording switch in the Jackbot window.
+  for (const g of document.querySelectorAll(".clipTabs")) {
+    const fig = g.closest("figure"), vid = fig.querySelector("video"), gif = fig.querySelector(".zoom img"), cap = fig.querySelector("figcaption");
+    for (const b of g.querySelectorAll("button")) b.addEventListener("click", () => {
+      const c = b.dataset.c;
+      for (const o of g.querySelectorAll("button")) o.setAttribute("aria-pressed", String(o === b));
+      vid.hidden = c !== "0"; gif.hidden = c !== "1";
+      if (c === "0") vid.play().catch(() => {}); else vid.pause();
+      cap.textContent = cap.dataset[c];
+    });
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) for (const v of document.querySelectorAll("video[autoplay]")) { v.removeAttribute("autoplay"); v.controls = true; v.pause(); }
+  // Flame: pop out to full size.
+  for (const f of document.querySelectorAll("img.pop")) {
+    const big = (yes) => {
+      if (yes) f.style.setProperty("--z", Math.max(1.5, f.naturalWidth / f.clientWidth));
+      f.classList.toggle("big", yes);
+      f.closest(".win").classList.toggle("lift", yes);
+    };
+    f.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") big(true); });
+    f.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") big(false); });
+    f.addEventListener("click", (e) => { if (e.pointerType !== "mouse") big(!f.classList.contains("big")); });
+    f.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); big(!f.classList.contains("big")); }
+      if (e.key === "Escape") big(false);
+    });
+  }
+}
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (t) => t * t * (3 - 2 * t);
+const noise = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const live = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- tool list for the terminal ---- */
+const tools = "read_file write_file edit_file glob grep run_python run_powershell run_bash run_tests start_process check_process stop_process browser_check screenshot window_shot app_screenshot view_image web_search web_fetch download_file search_media download_media transcribe_media convert_media list_downloads show_media send_file read_document create_document canvas_write canvas_edit virustotal virustotal_upload todo_write load_skill save_memory delete_memory agent message_agent message_lead".split(" ");
+// pick the column count that lets all 40 names fit at the largest size; on tiny screens show what fits
+const toolsEl = $("#toolsTerm");
+const layoutTools = () => {
+  const box = toolsEl.parentElement, pad = 2 * parseFloat(getComputedStyle(toolsEl).paddingLeft) + 2;
+  const W = box.clientWidth - pad, H = box.clientHeight - pad, LH = 1.45, CW = 18, MAX = 17, MIN = 10;
+  let best = { f: 0 };
+  for (let cols = 2; cols <= 4; cols++) { const rows = Math.ceil(tools.length / cols); const f = Math.min(MAX, W / ((cols * CW - 2) * 0.62), H / ((rows + 3) * LH)); if (f > best.f) best = { f, cols, rows }; }
+  let { f, cols, rows } = best, shown = tools.length;
+  if (f < MIN) { f = MIN; cols = clamp(Math.floor(W / (CW * 0.62 * f) + 0.1), 1, 4); rows = Math.max(1, Math.floor(H / (f * LH)) - 4); shown = Math.min(tools.length, rows * cols); rows = Math.ceil(shown / cols); }
+  const list = tools.slice(0, shown); let out = "$ ls tools/\n";
+  for (let r = 0; r < rows; r++) { for (let c = 0; c < cols; c++) { const n = list[c * rows + r]; if (n) out += c < cols - 1 && list[(c + 1) * rows + r] ? n.padEnd(CW) : n; } out += "\n"; }
+  toolsEl.style.fontSize = Math.floor(f * 10) / 10 + "px";
+  toolsEl.textContent = out + (shown < tools.length ? "... and " + (tools.length - shown) + " more\n" : "") + "\n40 tools"; toolsEl._t = toolsEl.textContent;
+};
+layoutTools();
+
+/* ---- text effects ---- */
+const A = 65;
+const shiftCh = (ch, k) => {
+  const c = ch.charCodeAt(0);
+  if (c >= 65 && c <= 90) return String.fromCharCode(((c - 65 + k) % 26 + 26) % 26 + 65);
+  if (c >= 97 && c <= 122) return String.fromCharCode(((c - 97 + k) % 26 + 26) % 26 + 97);
+  return ch;
+};
+const isL = (ch) => /[a-z]/i.test(ch);
+const KEY = "LOCKDOWN";
+const PERM = "QWERTYUIOPASDFGHJKLZXCVBNM";
+let tick = 0;
+const fxEls = $$("[data-fx]");
+for (const el of fxEls) {
+  el._t = el.textContent;
+  if (el.closest(".txt")) { const s = document.createElement("span"); s.className = "sr"; s.textContent = el._t; el.after(s); el.setAttribute("aria-hidden", "true"); }
+}
+// letter ranking for the substitution scene
+const subText = $$('[data-fx="sub"]').map((e) => e._t).join(" ").toUpperCase();
+const freq = {}; for (const ch of subText) if (isL(ch)) freq[ch] = (freq[ch] || 0) + 1;
+const rank = Object.keys(freq).sort((a, b) => freq[b] - freq[a]);
+let solved = new Set();
+const fx = (el, u) => {
+  const a = +(el.dataset.a || 0), b = +(el.dataset.b || 0.55), p = clamp((u - a) / (b - a)), t = el._t, kind = el.dataset.fx;
+  if (el._p === p && kind !== "stream" && kind !== "sub") return; el._p = p;
+  if (kind === "type") { const n = Math.round(t.length * p); el.textContent = t.slice(0, n) + (n < t.length ? "▌" : ""); return; }
+  if (kind === "caesar") { const k = Math.round(+(el.dataset.k || 13) * (1 - ease(p))); el.textContent = [...t].map((c) => shiftCh(c, k)).join(""); return; }
+  if (kind === "stream") { const n = Math.floor(t.length * ease(p)); el.textContent = [...t].map((c, i) => (i < n || c === " ") ? c : "0123456789abcdef"[Math.floor(noise(i * 7 + tick) * 16)]).join(""); return; }
+  if (kind === "vig") { let j = 0; const nl = [...t].filter(isL).length, r = Math.floor(nl * ease(p)); el.innerHTML = [...t].map((c) => { if (!isL(c)) return esc(c); const out = j >= r ? '<span class="x">' + shiftCh(c, KEY.charCodeAt(j % 8) - A) + "</span>" : esc(c); j++; return out; }).join(""); return; }
+  if (kind === "sub") { el.innerHTML = [...t].map((c) => { if (!isL(c)) return esc(c); const U = c.toUpperCase(); if (solved.has(U)) return esc(c); const m = PERM[U.charCodeAt(0) - A]; return '<span class="x">' + (c === U ? m : m.toLowerCase()) + "</span>"; }).join(""); }
+};
+
+/* ---- flatline trace ---- */
+const Y = 170, beats = [0, 200, 400, 600];
+let d = "M0 " + Y;
+for (const x of beats) d += ` L${x + 40} ${Y} Q${x + 55} ${Y - 18} ${x + 70} ${Y} L${x + 85} ${Y} L${x + 90} ${Y + 10} L${x + 100} ${Y - 120} L${x + 110} ${Y + 36} L${x + 118} ${Y} L${x + 140} ${Y} Q${x + 160} ${Y - 30} ${x + 180} ${Y} L${x + 200} ${Y}`;
+d += ` L1000 ${Y}`;
+const trace = $("#trace"); trace.setAttribute("d", d);
+const yAt = new Float32Array(1001);
+{ const L = trace.getTotalLength(); for (let i = 0; i <= 2000; i++) { const pt = trace.getPointAtLength((L * i) / 2000); const xi = Math.round(pt.x); if (xi >= 0 && xi <= 1000) yAt[xi] = pt.y; } for (let i = 1; i <= 1000; i++) if (!yAt[i]) yAt[i] = yAt[i - 1] || Y; }
+const ecg = $(".ecg"), dot = $("#dot"), clipR = $("#clipR"), bpm = $("#bpm"), hz = $("#hz"), bigHeart = $("#bigHeart"), fl = $("#flatline");
+const hearts = $$(".hearts svg");
+const updFlatline = (c, k, u) => {
+  const x = Math.min(1000, c * 1000);
+  clipR.setAttribute("width", x);
+  dot.style.left = (x / 10) + "%"; dot.style.top = (yAt[Math.round(x)] / 300 * 100) + "%";
+  const near = beats.map((b) => b + 100).reduce((m, r) => Math.abs(r - x) < Math.abs(m - x) ? r : m, -999);
+  const pulse = x < 800 ? Math.exp(-(((x - near) / 16) ** 2)) : 0;
+  // squash and stretch: a small dip before each beat, a wide stretch on it, a slight settle after
+  const d = x < 800 ? (x - near) / 16 : 9, main = Math.exp(-(d * d)), pre = Math.exp(-(((d + 1.5) / 0.6) ** 2)), post = Math.exp(-(((d - 1.8) / 0.7) ** 2));
+  const sc = 1 + 0.22 * main - 0.06 * pre - 0.04 * post;
+  bigHeart.style.transform = `scale(${(sc * (1 + 0.05 * main)).toFixed(3)}, ${(sc * (1 - 0.03 * main + 0.03 * pre)).toFixed(3)})`;
+  const flat = x > 812; fl.classList.toggle("flat", flat);
+  let v = [74, 77, 75, 76][Math.min(3, Math.floor(x / 200))];
+  if (k === 2) v = u < 0.5 ? Math.round(34 + 73 * noise(Math.floor(c * 300))) : Math.round(72 + 8 * noise(Math.floor(c * 300)));
+  bpm.textContent = flat ? "0" : v;
+  hz.textContent = k === 1 && u < 0.45 ? "25×2" : "50";
+  if (k === 3) hearts.forEach((h, i) => h.style.setProperty("--s", 1 + 0.25 * Math.max(0, Math.sin(u * Math.PI * 10 + i * 1.6)) ** 6));
+};
+const vid = $("#flClip"), vbtns = $$(".vid button"), auditVid = $("#auditVid");
+const auditScrub = $("#auditScrub");
+if (auditScrub) {
+  const fill = auditScrub.querySelector("i"), knob = auditScrub.querySelector("b");
+  const upd = () => { const d = auditVid.duration; if (!d) return; const p = Math.min(100, (auditVid.currentTime / d) * 100); fill.style.width = p + "%"; knob.style.left = p + "%"; };
+  auditVid.addEventListener("timeupdate", upd); auditVid.addEventListener("loadedmetadata", upd);
+  const seek = (x) => { const r = auditScrub.getBoundingClientRect(), d = auditVid.duration; if (!d) return; auditVid.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * d; upd(); };
+  let scrubbing = false;
+  auditScrub.addEventListener("pointerdown", (e) => { scrubbing = true; auditScrub.setPointerCapture(e.pointerId); seek(e.clientX); e.stopPropagation(); e.preventDefault(); });
+  auditScrub.addEventListener("pointermove", (e) => { if (scrubbing) { seek(e.clientX); e.preventDefault(); } });
+  auditScrub.addEventListener("pointerup", () => { scrubbing = false; });
+  auditScrub.addEventListener("click", (e) => e.stopPropagation());
+}
+/* Hovering the hashcat clip lifts it out of the slide, larger, so it can be watched; leaving puts it back. */
+if (auditVid) {
+  const wrap = auditVid.parentElement, slide = wrap.parentElement, pop = document.createElement("div"), hold = document.createElement("div");
+  pop.id = "vpop"; pop.hidden = true; document.body.append(pop);
+  let state = 0, timer = 0, armed = true, liftY = 0; // state: 0 in the slide, 1 lifted, 2 going back. armed: the pointer has left since the last lift
+  const place = (r) => Object.assign(pop.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  const big = (r) => {
+    const vw = auditVid.videoWidth || 840, vh = auditVid.videoHeight || 1310;
+    let h = Math.min(innerHeight - 44 - 32, vh), w = h * vw / vh;
+    if (w > innerWidth - 32) { w = innerWidth - 32; h = w * vh / vw; }
+    if (h < r.height * 1.1) return null; // already about as big as the screen allows
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    return { left: Math.min(Math.max(16, cx - w / 2), innerWidth - 16 - w), top: Math.min(Math.max(16, cy - h / 2), innerHeight - 44 - 16 - h), width: w, height: h };
+  };
+  const keepPlaying = (was) => { if (was) auditVid.play().catch(() => {}); };
+  const lift = () => {
+    if (state) return;
+    const r = wrap.getBoundingClientRect(), to = big(r);
+    if (!to || !r.width) return;
+    const was = !auditVid.paused;
+    hold.style.cssText = `width:${r.width}px;height:${r.height}px;flex:none`;
+    wrap.replaceWith(hold); pop.append(wrap); place(r); pop.hidden = false; state = 1; liftY = scrollY;
+    keepPlaying(was);
+    void pop.offsetWidth; place(to);
+  };
+  const drop = () => {
+    if (state !== 1) return;
+    state = 2; armed = false;
+    const back = () => { const was = !auditVid.paused; hold.replaceWith(wrap); pop.hidden = true; state = 0; keepPlaying(was); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return back();
+    place(hold.getBoundingClientRect()); setTimeout(back, 300);
+  };
+  wrap.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse" || state || !armed) return; clearTimeout(timer); timer = setTimeout(lift, 120); });
+  wrap.addEventListener("pointerleave", () => { if (!state) clearTimeout(timer); });
+  // Moving the clip into the layer fires leave and enter events of its own, so the pointer is checked against the boxes instead.
+  const inside = (r, e) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  document.addEventListener("pointermove", (e) => {
+    if (state === 1 && !inside(pop.getBoundingClientRect(), e)) drop();
+    else if (state === 0 && !armed && !inside(wrap.getBoundingClientRect(), e)) armed = true;
+  }, { passive: true });
+  // Scrolling on to another slide puts it back; the stack easing into place doesn't.
+  addEventListener("scroll", () => { if (document.documentElement.classList.contains("live") ? !slide.classList.contains("on") : Math.abs(scrollY - liftY) > 200) drop(); }, { passive: true });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") drop(); });
+}
+const startVid = () => { vbtns.forEach((b) => b.remove()); vid.controls = true; vid.play(); };
+vbtns.forEach((b) => b.addEventListener("click", startVid));
+
+/* ---- Jackbot terminal and rain ---- */
+const rain = $("#rain"), rctx = rain.getContext("2d");
+const glyphs = "01アイウエオカキクケコサシスセソ<>/{}[]=+*#$%";
+const drawRain = (s) => {
+  const w = rain.clientWidth, h = rain.clientHeight; if (!w) return;
+  if (rain.width !== w || rain.height !== h) { rain.width = w; rain.height = h; }
+  rctx.clearRect(0, 0, w, h); rctx.font = "14px IBM Plex Mono, monospace";
+  const txt = $("#jackbot .txt"), stop = innerWidth > 760 ? txt.offsetLeft - 24 : w, cols = Math.ceil(Math.min(w, stop) / 18);
+  for (let i = 0; i < cols; i++) {
+    const sp = 0.25 + noise(i) * 0.6, head = ((s * sp + noise(i + 99) * h * 2) % (h + 260)) - 40;
+    for (let j = 0; j < 12; j++) {
+      const y = head - j * 18; if (y < -18 || y > h) continue;
+      rctx.fillStyle = j === 0 ? "rgba(140,255,170,.55)" : `rgba(40,150,70,${0.32 * (1 - j / 12)})`;
+      rctx.fillText(glyphs[Math.floor(noise(i * 31 + j * 7 + Math.floor((s + j * 40) / 60)) * glyphs.length)], i * 18, y);
+    }
+  }
+};
+const skillTerms = $$('[data-dyn="skills"]');
+const updSkills = (k, u) => {
+  const sc = $$("#jackbot .scene")[k], items = $$("li", sc), term = skillTerms[k - 3];
+  const on = Math.min(items.length - 1, Math.floor(u * items.length));
+  items.forEach((li, i) => li.classList.toggle("on", i === on));
+  term.innerHTML = items.slice(0, on + 1).map((li, i) => `&gt; load_skill ${esc(li.dataset.id)}\n` + (i === on ? `  <em>loaded</em>  ${esc(li.querySelector("b").textContent)}\n` : "  done\n")).join("");
+};
+const evalTerm = $('[data-dyn="eval"]');
+const updEval = (u) => {
+  const g = clamp(u / 0.6), row = (name, v) => `  ${name.padEnd(16)}${"█".repeat(Math.round(v * g))}${"░".repeat(10 - Math.round(v * g))}  ${Math.round(v * g)}/10\n`;
+  evalTerm.innerHTML = "$ eval lockdown-bugs\n  same local model, real bugs plus decoys\n\n" + row("no skills", 3) + row("first skills", 5) + row("current skills", 6).replace(/█+/, (m) => `<em>${m}</em>`);
+};
+
+/* ---- lockDown wheel, key and alphabet ---- */
+const ring = (id, r, size) => { const g = $("#" + id); g.innerHTML = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((ch, i) => { const a = (i / 26) * Math.PI * 2 - Math.PI / 2; return `<text x="${(Math.cos(a) * r).toFixed(1)}" y="${(Math.sin(a) * r).toFixed(1)}" fill="#f3f6ff" style="font-size:${size}px" transform="rotate(${(i / 26) * 360} ${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)})">${ch}</text>`; }).join(""); };
+ring("outer", 134, 16); ring("inner", 101, 15);
+const inner = $("#inner"), shiftNum = $("#shiftNum");
+{ // a drawn key whose teeth spell LOCKDOWN
+  const teeth = [...KEY].map((ch, i) => { const hgt = 14 + ((ch.charCodeAt(0) - A) % 5) * 9, x = 196 + i * 24; return `<rect x="${x}" y="92" width="16" height="${hgt}" fill="#f3f6ff"/><rect x="${x + 11}" y="92" width="5" height="${hgt}" fill="#c9d6ff"/><text x="${x + 8}" y="${108 + hgt}" fill="#f3f6ff" font-family="Space Mono" font-size="13" text-anchor="middle">${ch}</text>`; }).join("");
+  $("#keyG").innerHTML = `<ellipse cx="70" cy="140" rx="60" ry="8" fill="rgb(0 0 0/.18)"/><path fill-rule="evenodd" fill="#f3f6ff" d="M70 20a60 60 0 1 0 0.01 0zM70 58a22 22 0 1 1 -0.01 0z"/><path fill="#c9d6ff" d="M70 80m-60 0a60 60 0 0 0 120 0h-38a22 22 0 0 1 -44 0z"/><rect x="126" y="72" width="280" height="22" rx="4" fill="#f3f6ff"/><rect x="126" y="86" width="280" height="8" fill="#c9d6ff"/>${teeth}`;
+}
+const alpha = $("#alpha");
+alpha.innerHTML = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((ch, i) => `<div data-p="${ch}">${PERM[i]}<b>·</b></div>`).join("");
+const cells = $$("div", alpha);
+const updSub = (u) => {
+  const n = Math.round(rank.length * ease(clamp(u / +($("[data-fx=sub]").dataset.b || 0.55))));
+  solved = new Set(rank.slice(0, n));
+  cells.forEach((c) => { const ok = solved.has(c.dataset.p); c.classList.toggle("ok", ok); c.lastChild.textContent = ok ? c.dataset.p : "·"; });
+};
+const creds = $("#creds");
+creds.innerHTML = [["GitHub","octo-demo"],["Steam","pixel_pilot"],["Discord","pixel_pilot"],["PayPal","alex.demo"],["Chess.com","knightowl_demo"],["Example Bank","alex.demo"],["Real me","identity"],["Lucille Santiago","identity"],["Forum sign-up","draft"],["Wi-Fi at home","note"],["Recovery codes","note"],["Reddit","lucillesantiago"],["Spotify","pixel_pilot"],["Gmail","alex.demo"],["Twitch","pixel_pilot"],["Amazon","alex.demo"],["Passport","identity"],["Router admin","note"],["Netflix","alex.demo"],["Dropbox","octo-demo"],["Bandcamp","knightowl_demo"],["Proton Mail","alex.demo"],["Library card","note"],["Linear","octo-demo"]].map(([n, u]) => `<div class="cred"><b>${esc(n)}</b><span>${esc(u)}</span><br><span>••••••••</span></div>`).join("");
+const credEls = $$(".cred", creds);
+const updLock = (k, u) => {
+  if (k === 1) credEls.forEach((c, i) => c.classList.toggle("on", u > 0.7 + i * 0.011));
+  if (k === 0) { const s = 65 * (1 - ease(clamp(u / 0.55))); inner.setAttribute("transform", `rotate(${(-s * 360) / 26})`); shiftNum.textContent = Math.round(s) % 26; }
+  if (k === 3) updSub(u);
+};
+
+/* ---- scroll engine ---- */
+const root = document.documentElement, stack = $("#stack"), stage = $("#stage");
+const P = $$(".proj").map((el) => { const scenes = $$(".txt .scene", el), w = scenes.map((s) => +(s.dataset.w || 1)); let a = 0; const cum = w.map((x) => { const s = a; a += x; return s; }); return { el, n: scenes.length, scenes, w, cum, W: a, vis: $$(".vis .v", el), prog: $(".prog", el), k: -1 }; });
+const ku = (p, c) => { const x = c * p.W; let k = p.n - 1; for (let i = 0; i < p.n; i++) if (x < p.cum[i] + p.w[i]) { k = i; break; } return [k, c >= 1 ? 1 : clamp((x - p.cum[k]) / p.w[k])]; };
+const total = P.reduce((s, p) => s + p.n, 0);
+let vh = 0, full = 0, bar = 60, gap = 8, pad = 12, lens = [], starts = [], endS = 0;
+const shelf = document.getElementById("shelf");
+const IN = 0.07; // share of each project spent opening, and again closing
+const measure = () => {
+  vh = stage.clientHeight; const cs = getComputedStyle(root);
+  bar = parseFloat(cs.getPropertyValue("--bar")); gap = parseFloat(cs.getPropertyValue("--gap")); pad = parseFloat(cs.getPropertyValue("--pad"));
+  full = vh - pad * 2 - gap * 2 - bar * 3;
+  root.style.setProperty("--full", full + "px");
+  let acc = 0; lens = P.map((p) => (p.W * vh * 1.1) / (1 - IN * 2)); starts = lens.map((l) => { const s = acc; acc += l; return s; });
+  endS = acc; stack.style.height = acc + vh * 1.7 + "px";
+};
+const local = (i, s) => clamp((s - starts[i]) / lens[i]);
+const setScene = (p, k, u) => {
+  if (p.k !== k) { p.k = k; p.el.dataset.k = k; p.scenes.forEach((sc, i) => sc.classList.toggle("on", i === k)); p.vis.forEach((v) => v.classList.toggle("on", +v.dataset.s === k)); }
+  for (const el of p.scenes[k].querySelectorAll("[data-fx]")) fx(el, u);
+  for (const v of p.vis) if (+v.dataset.s === k) {
+    for (const el of v.querySelectorAll("[data-fx]")) fx(el, u);
+    for (const f of v.querySelectorAll("figure.f")) f.classList.toggle("on", u >= +f.dataset.a && u < +f.dataset.b);
+  }
+  p.el.style.setProperty("--g", clamp(u / 0.6).toFixed(3));
+};
+let pos = 0;
+const frame = () => {
+  const s = -stack.getBoundingClientRect().top; tick = Math.floor(Math.max(0, s) / 22);
+  let y = pad; pos = 0;
+  P.forEach((p, i) => {
+    const t = local(i, s);
+    const e = t <= 0 || t >= 1 ? 0 : ease(Math.min(1, t / IN, (1 - t) / IN));
+    const h = bar + full * e;
+    p.el.style.transform = `translateY(${y}px)`;
+    p.el.style.clipPath = `inset(0 0 ${(bar + full) - h}px 0 round 14px)`;
+    y += h + gap;
+    const c = clamp((t - IN) / (1 - IN * 2));
+    p.prog.parentNode.style.setProperty("--c", c);
+    const base = P.slice(0, i).reduce((a, q) => a + q.n, 0);
+    const [k, u] = ku(p, c);
+    if (t > 0) pos = base + clamp(k + u - 0.5, 0, p.n - 1);
+    // videos play only while their scene is open on screen
+    if (p.el.id === "flatline" && !(e > 0.5 && k === p.n - 1) && !vid.paused) vid.pause();
+    if (p.el.id === "jackbot") { const on = e > 0.5 && k === p.n - 1; if (on && auditVid.paused) auditVid.play().catch(() => {}); if (!on && !auditVid.paused) auditVid.pause(); }
+    if (e > 0) {
+      setScene(p, k, u);
+      if (p.el.id === "flatline") updFlatline(c, k, u);
+      if (p.el.id === "jackbot") { drawRain(s); if (k >= 3 && k <= 5) updSkills(k, u); if (k === 6) updEval(u); }
+      if (p.el.id === "lockdown") updLock(k, u);
+    }
+  });
+  stack.dataset.cur = (P.find((p, i) => { const t = local(i, s); return t > 0 && t < 1; }) || { el: { id: "" } }).el.id;
+  // the shelf fades up as the last project finishes closing
+  const sh = clamp((s - endS + vh * 0.12) / (vh * 0.3)); shelf.style.opacity = sh.toFixed(3); shelf.style.transform = `translateY(${((1 - sh) * 24).toFixed(1)}px)`; shelf.classList.toggle("on", sh > 0.6);
+  drawDial(s);
+};
+
+/* ---- the dial ---- */
+const dial = $("#dial"), lab = $("#dialLab"), notchG = $("#notches"), psiVal = document.getElementById("psiVal");
+window.setPsi = (d) => { if (psiVal) psiVal.textContent = Math.round((Math.max(0, d || 0) / 10 + 1) * 14.504).toLocaleString("en-US") + " psi"; };
+window.setPsi(0);
+
+const STEP = 8, CX = 320, CY = 170, R = 300;
+const marks = []; P.forEach((p, i) => p.scenes.forEach((sc, k) => marks.push({ i, k, first: k === 0, name: p.el.getAttribute("aria-label"), title: sc.dataset.t })));
+notchG.innerHTML = marks.map((m, j) => { const a = ((180 - j * STEP) * Math.PI) / 180, r0 = R - (m.first ? 28 : 14); const x1 = CX + Math.cos(a) * r0, y1 = CY + Math.sin(a) * r0, x2 = CX + Math.cos(a) * R, y2 = CY + Math.sin(a) * R;
+  return `<g class="n" tabindex="0" role="link" data-j="${j}" aria-label="${esc(m.name + ": " + m.title)}"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="m" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${m.first ? 'style="stroke:var(--ink);stroke-width:2.5"' : ""}/></g>`; }).join("");
+const targetOf = (j) => { const m = marks[j], p = P[m.i]; return (stack.getBoundingClientRect().top + scrollY) + starts[m.i] + lens[m.i] * (IN + (1 - IN * 2) * ((p.cum[m.k] + p.w[m.k] * (p.w[m.k] > 1 ? 0.3 : 0.62)) / p.W)); };
+const go = (j, smooth = true) => { j = clamp(j, 0, marks.length - 1); const y = sceneStop(j); if (smooth && live) glideTo({ j, n: 0, y }); else scrollTo(0, y); };
+let showLab = false;
+// the wheel follows the page on a light spring, so it overshoots a touch and settles on the notch
+let dShow = null, dVel = 0, dRaf = 0;
+function dialTick() {
+  const target = pos * STEP; if (dShow === null) dShow = target;
+  dVel = dVel * 0.74 + (target - dShow) * 0.11; dShow += dVel;
+  if (Math.abs(target - dShow) < 0.01 && Math.abs(dVel) < 0.01) { dShow = target; dRaf = 0; } else dRaf = requestAnimationFrame(dialTick);
+  notchG.setAttribute("transform", `rotate(${dShow.toFixed(3)} ${CX} ${CY})`);
+}
+const drawDial = (s) => {
+  if (dragY !== null) { dShow = pos * STEP; dVel = 0; notchG.setAttribute("transform", `rotate(${dShow} ${CX} ${CY})`); } else if (!dRaf) dRaf = requestAnimationFrame(dialTick);
+  dial.classList.toggle("show", s > -vh * 0.5 && s < starts.at(-1) + lens.at(-1));
+  const m = marks[Math.round(pos)]; lab.innerHTML = `<small>${esc(m.name)}</small>${esc(m.title)}`;
+  lab.classList.toggle("show", showLab && dial.classList.contains("show"));
+};
+// a click goes to exactly the notch clicked, small or large
+const pick = (j) => go(j);
+let downJ = null;
+notchG.addEventListener("keydown", (e) => { const g = e.target.closest(".n"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(+g.dataset.j); } });  // keys go exactly where asked
+let dragY = null, dragPos = 0, moved = false;
+dial.addEventListener("pointerenter", () => { showLab = true; frame(); });
+dial.addEventListener("pointerleave", () => { if (dragY === null) { showLab = false; frame(); } });
+dial.addEventListener("pointerdown", (e) => { stopGlide(); const g = e.target.closest(".n"); downJ = g ? +g.dataset.j : null; dragY = e.clientY; dragPos = pos; moved = false; dial.setPointerCapture(e.pointerId); dial.classList.add("drag"); showLab = true; });
+dial.addEventListener("pointermove", (e) => {
+  if (dragY === null) return; const dy = e.clientY - dragY; if (Math.abs(dy) > 4) moved = true; if (!moved) return;
+  const per = (R * STEP * Math.PI) / 180; // pixels of rim per notch
+  const j = clamp(dragPos - dy / per, 0, marks.length - 1);
+  scrollTo({ top: targetOf(Math.floor(j)) + (targetOf(Math.min(marks.length - 1, Math.floor(j) + 1)) - targetOf(Math.floor(j))) * (j % 1), behavior: "auto" });
+});
+const endDrag = () => { if (dragY === null) return; dragY = null; dial.classList.remove("drag"); if (moved) go(Math.round(pos)); else if (downJ !== null) pick(downJ); downJ = null; setTimeout(() => (moved = false), 0); };
+dial.addEventListener("pointerup", endDrag); dial.addEventListener("pointercancel", endDrag);
+P.forEach((p, i) => $(".head", p.el).addEventListener("click", () => go(marks.findIndex((m) => m.i === i))));
+
+window.stackGo = (id) => go(marks.findIndex((m) => P[m.i].el.id === id));
+
+/* ---- checkpoints: scrolling settles where a slide is fully shown; a click or tap steps to the next one ---- */
+// text in slides with several pictures must finish while the first picture is up
+P.forEach((p) => p.scenes.forEach((sc, k) => {
+  const v = p.vis.find((x) => +x.dataset.s === k), figs = v ? [...v.querySelectorAll("figure.f")] : [];
+  if (figs.length < 2) return; const lim = Math.min(...figs.map((fg) => +fg.dataset.b)) - 0.1;
+  for (const el of sc.querySelectorAll("[data-fx]")) if (+(el.dataset.b || 0.55) > lim) el.dataset.b = lim.toFixed(2);
+}));
+const fxEnd = (els, before = 9) => Math.max(0, ...[...els].filter((el) => +(el.dataset.a || 0) < before).map((el) => +(el.dataset.b || 0.55)));
+function stopsOf(i, k) {
+  const p = P[i], sc = p.scenes[k], v = p.vis.find((x) => +x.dataset.s === k);
+  const sk = sc.querySelectorAll(".skills li").length;
+  if (sk) return [0.93]; // the skills play through one by one on the way, then it stops on the last
+  const figs = v ? [...v.querySelectorAll("figure.f")] : [], textEnd = fxEnd(sc.querySelectorAll("[data-fx]"));
+  if (figs.length > 1) return figs.map((fg) => { const a = +fg.dataset.a, b = Math.min(1, +fg.dataset.b), done = Math.max(textEnd, fxEnd(fg.querySelectorAll("[data-fx]"), b)); return clamp(Math.max(a + (b - a) * 0.6, done + 0.04), a, b - 0.03); });
+  if (v && v.querySelector("#creds")) return [0.99];
+  return [clamp(Math.max(0.72, textEnd + 0.08, v ? fxEnd(v.querySelectorAll("[data-fx]")) + 0.08 : 0), 0, 0.97)];
+}
+function stopY(i, k, u) { const p = P[i]; return stack.getBoundingClientRect().top + scrollY + starts[i] + lens[i] * (IN + (1 - IN * 2) * ((p.cum[k] + p.w[k] * u) / p.W)); }
+function allStops() { const out = []; marks.forEach((m, j) => stopsOf(m.i, m.k).forEach((u, n) => out.push({ j, n, y: Math.round(stopY(m.i, m.k, u)) }))); out.push({ j: marks.length - 1, n: 99, y: Math.round(stack.getBoundingClientRect().top + scrollY + endS + vh * 0.35) }); return out; }
+function sceneStart(j) { const m = marks[j]; return Math.round(stopY(m.i, m.k, 0)) + 2; }
+// moving down into a new slide: get to where it begins quickly, then play its animation at reading speed
+function glideTo(to) {
+  const s0 = sceneStart(to.j);
+  const m = marks[to.j], sk = P[m.i].scenes[m.k].querySelectorAll(".skills li").length;
+  if (P[m.i].el.id === "flatline") return glide([[to.y, clamp(Math.abs(to.y - scrollY) / 1.4, 500, 1300), "io"]]);
+  if (to.n === 0 && scrollY < s0 - 4) glide([[s0, clamp((s0 - scrollY) / 2.2, 350, 900), "io"], [to.y, sk ? clamp(sk * 520, 1700, 3200) : 1700, "sine"]]);
+  else glide([[to.y, clamp(Math.abs(to.y - scrollY) / 1.4, 500, 1100), "io"]]);
+}
+function sceneStop(j) { const m = marks[j]; return Math.round(stopY(m.i, m.k, stopsOf(m.i, m.k)[0])); }
+let glideRaf = 0, gliding = false, settled = scrollY, glideEnd = 0;
+function stopGlide() { if (glideRaf) cancelAnimationFrame(glideRaf); glideRaf = 0; gliding = false; }
+const EASE = { io: (q) => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2), sine: (q) => -(Math.cos(Math.PI * q) - 1) / 2 };
+function glide(segs) {
+  stopGlide(); if (typeof segs === "number") segs = [[segs, clamp(Math.abs(segs - scrollY) / 1.4, 500, 1100), "io"]];
+  segs = segs.filter((s, i) => Math.abs(s[0] - (i ? segs[i - 1][0] : scrollY)) >= 2);
+  if (!segs.length) { settled = scrollY; return; }
+  gliding = true; glideEnd = segs.at(-1)[0]; let n = 0, y0 = scrollY, t0 = performance.now();
+  const tick = (now) => {
+    const [y, dur, ez] = segs[n], q = clamp((now - t0) / dur); if (now < t0) { glideRaf = requestAnimationFrame(tick); return; } scrollTo(0, y0 + (y - y0) * EASE[ez](q));
+    if (q < 1) { glideRaf = requestAnimationFrame(tick); return; }
+    if (++n < segs.length) { y0 = y; t0 = now + 140; glideRaf = requestAnimationFrame(tick); return; }
+    glideRaf = 0; gliding = false; settled = y;
+  };
+  glideRaf = requestAnimationFrame(tick);
+}
+for (const ev of ["wheel", "touchstart", "keydown"]) addEventListener(ev, () => { if (gliding) { stopGlide(); settled = scrollY; } }, { passive: true });
+let touching = false, settleT = 0;
+addEventListener("touchstart", () => { touching = true; }, { passive: true });
+addEventListener("touchend", () => { touching = false; queueSettle(); }, { passive: true });
+function queueSettle() { clearTimeout(settleT); settleT = setTimeout(settle, 160); }
+function settle() {
+  if (!live || gliding || touching || dragY !== null) return;
+  const y = scrollY, st = allStops(), dir = Math.sign(y - settled), top = stack.getBoundingClientRect().top + scrollY;
+  if (!st.length || Math.abs(y - settled) < 3) return;
+  const first = st[0].y, last = st.at(-1).y;
+  // let people leave the stack freely at either end
+  if ((y > last && dir > 0) || (y < first && dir < 0) || y < top || y > last + vh * 0.6) { settled = y; return; }
+  let to;
+  if (dir > 0) to = st.find((s) => s.y >= y - 2); else to = [...st].reverse().find((s) => s.y <= y + 2);
+  if (!to) to = st.reduce((a, s) => (Math.abs(s.y - y) < Math.abs(a.y - y) ? s : a));
+  glideTo(to);
+}
+addEventListener("scroll", () => { if (!gliding) queueSettle(); }, { passive: true });
+function step(dir) {
+  const y = scrollY, st = allStops();
+  const to = dir > 0 ? st.find((s) => s.y > y + 4) : [...st].reverse().find((s) => s.y < y - 4);
+  if (to) glideTo(to); else if (dir > 0) { const more = document.getElementById("more"); if (more) glide(more.getBoundingClientRect().top + scrollY - 16); }
+}
+stage.addEventListener("click", (e) => {
+  if (!live || e.defaultPrevented || e.button !== 0) return;
+  if (e.target.closest("a, button, video, input, select, textarea, label, .head, summary") || getSelection().toString()) return;
+  if (!e.target.closest(".proj")) return;
+  if (gliding) { stopGlide(); scrollTo(0, glideEnd); settled = glideEnd; return; } // impatient click: skip to the end of this slide
+  step(1);
+});
+window.stackStep = step; window.stackStops = allStops;
+/* ---- start ---- */
+if (live) {
+  root.classList.add("live");
+  measure(); layoutTools();
+  let raf = 0; const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", () => { layoutTools(); measure(); frame(); });
+  frame();
+} else {
+  // reduced motion: everything open and readable, in order
+  for (const el of fxEls) { el.textContent = el._t; }
+  auditVid.controls = true;
+  dial.remove(); lab.remove(); if (auditScrub) auditScrub.remove();
+}
+}
+</script>
+<script>
+/* the sea: page depth maps from 0 m under the hills to the Challenger Deep at the bottom */
+(() => {
+  const sea = document.getElementById("sea"), readout = document.getElementById("depth"), desk = document.querySelector(".desk");
+  const MAX = 10935, fmt = (d) => d.toLocaleString("en-US") + " m";
+  // outlines, drawn as simple strokes; class g = a glowing spot
+  const ART = {
+    jelly: [90, 90, '<path d="M12 40a33 28 0 0 1 66 0q0 6-6 6H18q-6 0-6-6z"/><path d="M22 46c0 10-4 20-8 30M34 46c-1 12-2 24-6 34M45 46v36M56 46c1 12 2 24 6 34M68 46c0 10 4 20 8 30"/>'],
+    hammer: [180, 70, '<path d="M62 35C82 23 132 23 160 31l12 4-12 4c-28 8-78 8-98-4z"/><path d="M62 35L42 22q-16-2-16 11 0 13 16 11z"/><path d="M42 24v24"/><circle cx="32" cy="28" r="1.6"/><circle cx="32" cy="44" r="1.6"/><path d="M98 21l8-13 6 14M152 44l-4 12"/>'],
+    hatchet: [80, 80, '<path d="M30 18c18-6 34-2 40 10 4 10-2 22-16 26l6 16-14-8-10 6 2-14c-12-6-16-22-8-32z"/><circle cx="58" cy="28" r="3"/><path d="M26 40q-12 2-18 8 8 3 18 0"/><path d="M38 60l-2 12M48 62v12M58 60l2 12"/>'],
+    barreleye: [110, 80, '<path d="M30 40c0-18 24-28 46-22 18 5 26 18 22 32-4 14-26 20-44 14-14-4-24-12-24-24z"/><path d="M78 40l22-12-4 14 4 12z"/><path d="M34 32a10 12 0 0 1 0 16M50 30a10 13 0 0 1 0 18"/><circle class="g" cx="40" cy="40" r="4"/><circle class="g" cx="56" cy="39" r="4"/>'],
+    viper: [170, 60, '<path d="M14 30c16-10 70-12 110-8 16 2 30 6 40 10-10 4-24 8-40 10-40 4-94 2-110-8z"/><path d="M14 30L4 22l3 8-3 8z"/><path d="M150 24l16-10M150 36l16 10"/><path d="M118 24l4 9M127 24l3 9M110 37l3-8M120 37l3-8"/><circle cx="96" cy="26" r="2"/><path d="M58 20q4-17 15-19"/><circle class="g" cx="73" cy="2" r="2.5"/>'],
+    frilled: [190, 50, '<path d="M10 25q42-14 92-8 50 6 84 11l-5 3q-42 7-88 5-46-2-83-11z"/><path d="M10 25L2 18l3 7-3 7z"/><path d="M62 18l2-6M92 16l2-6M142 20l2-6"/><circle cx="176" cy="25" r="1.4"/>'],
+    dragon: [170, 56, '<path d="M16 28c20-10 70-12 112-6 16 2 28 6 36 8-8 4-20 8-36 10-42 6-92 4-112-6z"/><path d="M16 28L4 20l4 8-4 8z"/><path d="M150 22q6-10 15-9M150 34l10 6"/><path d="M60 38q3 14 1 18"/><circle class="g" cx="61" cy="58" r="2"/><circle cx="150" cy="26" r="1.5"/>'],
+    siphon: [60, 120, '<path d="M30 6c-7 0-11 7-11 13s11 11 11 19-11 11-11 19 11 11 11 19-11 11-11 19 7 13 11 13"/><path d="M30 6c7 0 11 7 11 13s-11 11-11 19 11 11 11 19-11 11-11 19 11 11 11 19-7 13-11 13"/><circle class="g" cx="30" cy="22" r="2"/><circle class="g" cx="30" cy="60" r="2"/><circle class="g" cx="30" cy="98" r="2"/>'],
+    chimaera: [170, 70, '<path d="M20 36c6-16 30-24 54-20 30 5 60 14 82 24l-10 2c-24 6-70 10-110 6-14-2-22-10-16-18z"/><path d="M20 36L8 28l3 8-3 8z"/><path d="M70 18q10-10 24-8M58 54q8 11 22 11"/><circle cx="40" cy="30" r="2"/>'],
+    rattail: [180, 60, '<path d="M12 30c0-13 17-21 37-19 16 2 25 10 29 19-4 9-13 17-29 19-20 2-37-6-37-19z"/><path d="M78 28q48 1 92 2M78 32q48 1 92 4"/><circle cx="30" cy="26" r="2"/>'],
+    cusk: [160, 50, '<path d="M12 25c16-10 64-12 104-6 16 2 30 5 40 6-10 2-24 6-40 8-40 6-88 4-104-8z"/><path d="M12 25L4 18l3 7-3 7z"/><path d="M60 18q4 14 0 14"/>'],
+    brittle: [100, 100, '<circle cx="50" cy="50" r="9"/><path d="M50 41c-2-16-8-30-16-39M50 41c2-16 8-30 16-39M59 50c16-2 30-8 39-16M41 50c-16-2-30-8-39-16M50 59c-2 16-6 30-14 40"/>'],
+    crossota: [90, 80, '<path d="M14 36a31 26 0 0 1 62 0q0 5-5 5H19q-5 0-5-5z"/><path d="M20 41v26M28 41v30M36 41v26M45 41v32M53 41v28M61 41v30M69 41v24"/><circle class="g" cx="45" cy="25" r="3"/>'],
+    turtle: [120, 70, '<ellipse cx="58" cy="35" rx="28" ry="19"/><path d="M45 26l13-6 13 6v14l-13 6-13-6z"/><circle cx="95" cy="34" r="7"/><path d="M70 20q14-16 30-14-10 10-22 18M70 50q14 16 30 14-10-10-22-18M36 23q-12-10-22-6 8 8 18 10M36 47q-12 10-22 6 8-8 18-10"/>'],
+    dolphin: [160, 66, '<path d="M14 40C30 28 70 20 110 26c16 2 30 6 40 10l6 2-8 2c-12 2-24 6-38 8-30 4-60 2-80-2z"/><path d="M16 40Q6 30 2 26q6 12 0 28 6-6 14-14"/><path d="M80 23q6-15 16-17-4 10-2 19M100 47q-4 11-12 15 4-10 4-14"/><circle cx="132" cy="34" r="1.5"/>'],
+    swordfish: [160, 56, '<path d="M40 28c20-12 60-12 80-4l38 3-38 3c-20 8-60 10-80-2z"/><path d="M42 28L22 10q8 18 0 36z"/><path d="M80 20l8-16 8 17"/><circle cx="112" cy="26" r="1.6"/>'],
+    lantern: [90, 40, '<path d="M12 20C22 10 55 8 72 16l8 4-8 4c-17 8-50 6-60-4z"/><path d="M13 20L2 11l3 9-3 9z"/><circle cx="70" cy="18" r="3"/><circle class="g" cx="30" cy="25" r="1.4"/><circle class="g" cx="40" cy="26.5" r="1.4"/><circle class="g" cx="50" cy="26.5" r="1.4"/><circle class="g" cx="60" cy="25" r="1.4"/>'],
+    squid: [170, 60, '<path d="M10 30l30-12 40 4v16l-40 4z"/><path d="M10 30l12-16 8 6M10 30l12 16 8-6"/><path d="M80 22q8 2 12 8-4 6-12 8"/><circle cx="86" cy="28" r="2.2"/><path d="M92 26q28-6 48-2M92 30h53M92 34q28 6 48 2M92 28q38-18 74-12M92 32q38 18 74 12"/>'],
+    vampire: [90, 90, '<path d="M45 8c17 0 25 16 23 32l12 32-20-10-15 20-15-20-20 10 12-32C20 24 28 8 45 8z"/><path d="M28 18l-12-6 8 14M62 18l12-6-8 14"/><circle class="g" cx="37" cy="38" r="3.5"/><circle class="g" cx="53" cy="38" r="3.5"/>'],
+    sperm: [200, 70, '<path d="M10 30c0-16 30-20 80-18 40 2 70 10 86 20l20-8-6 12 8 12-20-8c-18 10-58 16-98 14-40-2-70-6-70-24z"/><path d="M14 44l46 2M66 52q-6 10-16 12"/><circle cx="56" cy="35" r="1.8"/>'],
+    angler: [110, 80, '<path d="M20 44c0-22 26-32 46-26 18 6 24 20 20 34-4 14-28 20-46 14-12-4-20-12-20-22z"/><path d="M86 44l18-14-4 16 4 14z"/><path d="M20 44q14 8 30 2M24 46l2 5M30 48l2 5M36 49l2 5M42 48l2 5M44 18Q38 2 20 7"/><circle class="g" cx="18" cy="8" r="4"/><circle cx="46" cy="31" r="2"/>'],
+    gulper: [170, 60, '<path d="M10 20q-4 20 10 26 20 4 36-12-16-4-26-16-10-6-20 2z"/><path d="M12 22q18 4 44 12M56 34q34 2 64-4 20-4 46 4M56 36q36 4 64-3"/><circle class="g" cx="167" cy="34" r="2.5"/><circle cx="16" cy="20" r="1.5"/>'],
+    isopod: [110, 60, '<path d="M15 32c0-16 25-22 45-22 22 0 40 8 42 22-2 14-20 20-42 20-20 0-45-4-45-20z"/><path d="M30 14q-2 18 0 36M42 12q-2 20 0 40M54 11q-2 21 0 41M66 11q-2 21 0 41M78 13q-2 19 0 38M90 18q-2 14 0 28M102 28q8-8 6-18M102 34q10 6 6 16M30 52l-3 6M45 53l-2 6M60 53v6M75 52l2 6"/>'],
+    beaked: [170, 56, '<path d="M14 32c20-12 66-16 106-12 20 2 36 6 44 10l4 1-6 3c-12 6-42 10-82 10-30 0-56-4-66-12z"/><path d="M14 32L2 22l4 10-4 10z"/><path d="M56 20q4-8 10-9-3 5-2 9"/><circle cx="148" cy="29" r="1.5"/>'],
+    tripod: [130, 84, '<path d="M20 30c10-8 50-10 76-4l14 2-14 4c-26 6-66 6-76-2z"/><path d="M22 30L6 20l4 10-4 10z"/><path d="M66 35l-6 45M72 35l4 45M8 32L4 80M88 28q12-18 32-22"/><circle cx="100" cy="28" r="1.6"/>'],
+    seapig: [110, 60, '<path d="M14 38c0-16 26-22 50-20 22 2 34 10 34 20s-12 10-38 10-46 0-46-10z"/><path d="M26 48l-2 8M38 48l-1 9M50 48v9M62 48l1 9M74 48l2 8M86 47l3 7M40 18q-4-12-10-14M50 17q0-13-4-17M60 18q4-12 10-14M14 40l-8 4M16 44l-6 8"/>'],
+    dumbo: [100, 80, '<path d="M50 10c20 0 30 16 28 32-2 10-8 16-16 20l8 12-14-8-6 10-6-10-14 8 8-12c-8-4-14-10-16-20-2-16 8-32 28-32z"/><path d="M26 26Q8 14 6 30q8 4 18 4M74 26q18-12 20 4-8 4-18 4"/><circle cx="40" cy="36" r="3"/><circle cx="60" cy="36" r="3"/>'],
+    snail: [120, 50, '<path d="M10 26c0-12 16-18 30-16 16 2 40 8 70 14l6 2-6 2c-30 6-54 12-70 12-14 2-30-2-30-14z"/><path d="M40 38q30 8 72-10M30 14q4 12 0 24"/><circle cx="22" cy="22" r="2"/>'],
+    amphipod: [110, 60, '<path d="M10 40c10-26 50-34 80-22 10 4 14 12 10 18-30-10-60-6-80 10z"/><path d="M28 26l6 14M40 18l6 16M54 14l4 16M68 13l2 15M82 15v13M30 42l-4 10M42 36l-2 12M56 32v12M70 30l2 12M84 30l4 10M98 22q10-12 6-20M100 26q12-4 10-14M14 42l-8 4M16 44l-6 10"/>']
+  };
+  const LIFE = [
+    [40, "jelly", "Moon jelly", "drifts near the surface"],
+    [110, "hammer", "Hammerhead shark", ""],
+    [420, "hatchet", "Hatchetfish", "mirror-sided, hard to see"],
+    [760, "barreleye", "Barreleye", "a see-through head, eyes looking up"],
+    [980, "viper", "Viperfish", "fangs and a glowing lure"],
+    [1150, "frilled", "Frilled shark", "a living fossil"],
+    [1700, "dragon", "Dragonfish", "makes red light others can't see"],
+    [2050, "siphon", "Siphonophore", "a colony that can top 40 m long"],
+    [2600, "chimaera", "Ghost shark", ""],
+    [3600, "rattail", "Grenadier", "one of the commonest fish down here"],
+    [4600, "cusk", "Faceless cusk-eel", "filmed again in 2017 after 140 years"],
+    [5600, "brittle", "Brittle star", "crawls across the abyssal floor"],
+    [5900, "crossota", "Crossota jelly", "a red jelly of the deep sea"],
+    [25, "turtle", "Green sea turtle", "feeds near the surface"],
+    [90, "dolphin", "Bottlenose dolphin", ""],
+    [250, "swordfish", "Swordfish", "hunts down to ~550 m"],
+    [450, "lantern", "Lanternfish", "rises to the surface at night"],
+    [650, "squid", "Giant squid", "~300 to 1,000 m"],
+    [850, "vampire", "Vampire squid", ""],
+    [1250, "sperm", "Sperm whale", "dives past 1,000 m to hunt squid"],
+    [1500, "angler", "Humpback anglerfish", ""],
+    [1900, "gulper", "Gulper eel", "~300 to 2,000 m"],
+    [2300, "isopod", "Giant isopod", "deepest seen ~2,500 m"],
+    [2992, "beaked", "Cuvier's beaked whale", "deepest mammal dive ever tracked"],
+    [4200, "tripod", "Tripod fish", "stands on the abyssal floor"],
+    [5000, "seapig", "Sea pig", "a sea cucumber that walks"],
+    [6957, "dumbo", "Dumbo octopus", "the deepest one ever seen"],
+    [8178, "snail", "Mariana snailfish", "deepest fish filmed in this trench"],
+    [10897, "amphipod", "Hirondellea gigas", "an amphipod living at the very bottom"]
+  ];
+  const ZONES = [[0, "Sunlight zone"], [200, "Twilight zone"], [1000, "Midnight zone"], [4000, "Abyss"], [6000, "Hadal zone: the trenches"]];
+  let top = 0, H = 1;
+  const zoneAt = (d) => ZONES.filter((z) => z[0] <= d).at(-1)[1];
+  const layout = () => {
+    const r = desk.getBoundingClientRect(); top = r.bottom + scrollY - 40;
+    // The seabed line sits just above the footer, so its caption clears the Back to top button.
+    const bottom = document.documentElement.scrollHeight, foot = document.querySelector("footer");
+    const end = (foot ? foot.getBoundingClientRect().top + scrollY : bottom - 140) - 36; H = Math.max(1000, end - top);
+    sea.style.top = top + "px"; sea.style.height = Math.max(H + 36, bottom - top) + "px";
+    const y = (d) => (d / MAX) * H, gut = (innerWidth - Math.min(1240, innerWidth)) / 2;
+    let h = "";
+    for (let d = 100; d < MAX; d += 100) h += `<div class="tick${d % 1000 ? "" : " k"}" style="top:${y(d).toFixed(1)}px"><span>${fmt(d)}</span></div>`;
+    for (const [d, name] of ZONES) h += `<div class="zone" style="top:${y(d).toFixed(1)}px">${name}</div>`;
+    h += `<div class="line" style="top:${y(8400).toFixed(1)}px">no fish has been found below ~8,400 m</div>`;
+    LIFE.forEach(([d, k, name, note], i) => {
+      const [w, hh, svg] = ART[k], left = true, side = 96; // hug the ruler, away from the content
+      h += `<div class="critter" style="--w:${w}px;top:${(y(d) - hh / 2 - 8).toFixed(1)}px;${left ? "left" : "right"}:${side}px"><svg viewBox="0 0 ${w} ${hh}">${svg}</svg>${name}<small>${fmt(d)}${note ? " · " + note : ""}</small></div>`;
+    });
+    h += `<div class="floor" style="top:${y(MAX).toFixed(1)}px">Challenger Deep, 10,935 m: the bottom of the Mariana Trench</div>`;
+    sea.innerHTML = h; show();
+  };
+  const show = () => {
+    const d = Math.round(((scrollY + innerHeight / 2 - top) / H) * MAX);
+    const ft = document.querySelector("footer"), atFoot = ft && ft.getBoundingClientRect().top < innerHeight - 60;
+    const on = d > 0 && !atFoot, dc = Math.max(0, Math.min(MAX, d)); readout.classList.toggle("show", on);
+    if (on) readout.innerHTML = `${fmt(dc)}<small>${zoneAt(dc)}</small>`;
+    if (window.setPsi) window.setPsi(dc);
+  };
+  addEventListener("scroll", show, { passive: true });
+  let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  addEventListener("load", layout);
+  layout();
+})();
+</script><script>
+/* floppy disks open a demo in a window */
+(() => {
+  const win = document.getElementById("demoWin"), frame = document.getElementById("demoFrame"), title = document.getElementById("demoT");
+  let opener = null, keepY = 0;
+  const open = (disk) => {
+    opener = disk; keepY = scrollY; const go = () => { title.textContent = disk.dataset.title; frame.title = disk.dataset.title; const own = disk.dataset.frame === "own"; frame.parentElement.classList.toggle("own", own); if (frame.dataset.src !== disk.dataset.demo) { frame.src = disk.dataset.demo; frame.dataset.src = disk.dataset.demo; } win.hidden = false; document.documentElement.style.overflow = "hidden"; (own ? frame : document.getElementById("demoClose")).focus(); disk.classList.remove("go"); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) go(); else { disk.classList.add("go"); setTimeout(go, 500); }
+  };
+  const hide = () => { win.hidden = true; document.documentElement.style.overflow = ""; opener?.focus({ preventScroll: true }); scrollTo({ top: keepY, behavior: "instant" }); };
+  const close = () => { delete frame.dataset.src; frame.parentElement.classList.remove("full"); win.hidden = true; frame.src = "about:blank"; document.documentElement.style.overflow = ""; opener?.focus({ preventScroll: true }); scrollTo({ top: keepY, behavior: "instant" }); };
+  document.querySelectorAll(".floppy[data-demo]").forEach((d) => d.addEventListener("click", () => open(d)));
+  document.getElementById("demoClose").addEventListener("click", close);
+  win.addEventListener("click", (e) => { if (e.target === win) close(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !win.hidden) close(); });
+  // A demo that draws its own window frame (the real lockDown app) works it with these: close, minimize (hidden, kept as it is), maximize.
+  addEventListener("message", (e) => {
+    if (e.source !== frame.contentWindow || win.hidden) return;
+    if (e.data === "close-demo") close(); else if (e.data === "min-demo") hide(); else if (e.data === "max-demo") frame.parentElement.classList.toggle("full");
+  });
+})();
+</script></body>
+</html>

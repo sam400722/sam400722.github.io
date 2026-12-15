@@ -1,0 +1,345 @@
+/* lockDown, in the style of a 2001 desktop. XP.css (vendor/xp.css) draws the controls: title bar, buttons, inputs,
+   checkboxes, sliders, progress and status bar. This file lays out the screens and swaps XP.css's pixel font for
+   Tahoma and Trebuchet MS. Spacing sits on a 4 px grid. */
+:root {
+  --face: #ece9d8;       /* window face */
+  --line: #aca899;       /* face shadow line */
+  --select: #316ac5;     /* selection */
+  --link: #215dc6;
+  --text: #000;
+  --muted: #5f5f5f;
+  --ui: Tahoma, "Segoe UI", Verdana, sans-serif;
+  --title: "Trebuchet MS", Tahoma, sans-serif;
+  --brand: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body, button, input, textarea, select, label, legend, .title-bar, .status-bar { font-family: var(--ui); font-size: 12px; color: var(--text); }
+.hidden { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ic { display: block; flex: none; }
+[data-icon] { display: inline-flex; flex: none; }
+
+/* ------------------------------------------------------------------ the window */
+.window.app { position: fixed; inset: 0; display: flex; flex-direction: column; margin: 0; border-radius: 8px 8px 0 0; }
+.app > .title-bar { flex: none; height: 30px; user-select: none; }
+.title-bar-text { font-family: var(--title); font-size: 13px; font-weight: bold; letter-spacing: 0; padding-left: 4px; }
+.screens { flex: 1; min-height: 0; position: relative; background: var(--face); margin: 0 3px 3px; display: flex; }
+.screens > section { flex: 1; min-width: 0; }
+body.mobile .title-bar-controls { display: none; }
+body.mobile .window.app { border-radius: 0; }
+
+/* ------------------------------------------------------------------ start-up */
+.boot { background: #000; color: #fff; display: grid; grid-template-rows: 1fr auto 1fr; place-items: center; cursor: default;
+  transition: opacity .4s ease-out; }
+.boot.out { opacity: 0; }
+.bootMark { align-self: end; display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+.wordmark { font-family: var(--brand); font-size: 44px; line-height: 1; color: #fff; letter-spacing: -0.5px; white-space: nowrap; }
+.wordmark b { font-weight: 700; }
+.bootBar { width: 168px; height: 20px; border: 2px solid #b2b2b2; border-radius: 4px; padding: 2px; overflow: hidden; position: relative; }
+.bootBar i { position: absolute; top: 2px; left: 0; width: 8px; height: 12px; border-radius: 2px;
+  background: linear-gradient(#a4bdf7, #2d5be3 50%, #1b3fb3); animation: slide 2s linear infinite; }
+.bootBar i:nth-child(2) { animation-delay: .12s; }
+.bootBar i:nth-child(3) { animation-delay: .24s; }
+@keyframes slide { from { transform: translateX(-30px); } to { transform: translateX(176px); } }
+.bootFoot { align-self: end; width: 100%; display: flex; justify-content: space-between; padding: 0 24px 20px; color: #9a9a9a; font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .bootBar i { animation-duration: 6s; } }
+
+/* ------------------------------------------------------------------ welcome (create / unlock) */
+.welcome { display: grid; grid-template-rows: 72px 1fr 88px; background: #5a7edc; color: #fff; }
+.wTop { background: #00309c; border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #00309c, #b8cbf5 30%, #b8cbf5 70%, #00309c) 1; }
+.wMid { display: grid; grid-template-columns: 1fr 2px 1fr; align-items: center; min-height: 0;
+  background: radial-gradient(ellipse 60% 70% at 12% 18%, #8fb0f2, #5a7edc 70%); }
+.wLeft { justify-self: end; text-align: right; padding: 0 40px; display: grid; justify-items: end; gap: 12px; }
+.wLeft p { margin: 0; max-width: 300px; font-size: 14px; line-height: 1.45; color: #fff; }
+.wDivider { align-self: stretch; margin: 40px 0; background: linear-gradient(transparent, #c4d3f7 30%, #c4d3f7 70%, transparent); }
+.wRight { padding: 0 40px; min-width: 0; }
+.tile { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 8px; max-width: 360px;
+  background: linear-gradient(90deg, #1e4cbb, rgba(30, 76, 187, 0)); }
+.tilePic { padding: 4px; border: 2px solid #fff; border-radius: 6px; background: #fdf3d1; }
+.tileBody { flex: 1; min-width: 0; display: grid; gap: 8px; position: relative; }
+.tileName { font-family: var(--title); font-size: 20px; color: #fff; }
+.tileLabel { color: #fff; font-size: 12px; }
+.tileRow { display: flex; gap: 8px; align-items: center; }
+.welcome input[type=password] { width: 100%; max-width: 220px; height: 26px; font-size: 14px; }
+#pw2Row { display: grid; gap: 4px; }
+button.go { min-width: 0; min-height: 0; padding: 0; border: none; background: none; box-shadow: none; cursor: pointer; border-radius: 6px; }
+button.go:hover { filter: brightness(1.12); }
+button.go:active { transform: translateY(1px); }
+button.go:disabled { opacity: .6; cursor: wait; }
+button.go:focus-visible { outline: 1px dotted #fff; outline-offset: 2px; }
+.kfRow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 280px; font-size: 11px; color: #fff; line-height: 1.4; }
+.kfRow #kfText { flex: 1 1 160px; min-width: 0; word-break: break-all; }
+.kfRow.missing #kfText { color: #ffe8a8; }
+.kfLinks { display: flex; gap: 12px; }
+.kfLinks a { color: #fff; }
+.kfLinks a:hover { color: #ffe8a8; }
+.strength { display: grid; gap: 4px; max-width: 220px; }
+.strength progress { width: 100%; height: 14px; }
+.strength span { font-size: 11px; color: #fff; }
+.forgot { display: block; margin: 14px 0 0 68px; font-size: 11px; color: #fff; }
+.forgot:hover { color: #ffe8a8; }
+.x11Warn { margin: 14px 0 0 68px; max-width: 300px; padding: 6px 8px; font-size: 11px; line-height: 1.4; color: #000;
+  background: #ffffe1; border: 1px solid #000; }
+.x11Warn .x11Hide { display: block; margin-top: 4px; color: #0645ad; }
+.x11Warn code { font-size: 10px; background: #f0f0d8; padding: 0 2px; }
+#injectWarn { background: #ffe1e1; border-color: #a00; }
+#baitWarn { background: #ffe1e1; border-color: #a00; }
+#baitWarn .baitLinks { display: flex; gap: 12px; margin-top: 4px; }
+#baitWarn .baitLinks a { color: #0645ad; }
+.dialog .bait ul { margin: 4px 0 8px; padding-left: 18px; }
+.dialog .bait li { margin-bottom: 6px; }
+.dialog .bait code { font-size: 11px; word-break: break-all; }
+.dialog .bait .baitAlert { border: 1px solid #a0a0a0; background: #fff; padding: 6px 8px; margin-bottom: 8px; }
+.dialog .bait .baitAlert.danger { border-color: #a00; background: #fff4f4; }
+.dialog .bait .baitAlert p { margin: 2px 0; }
+.dialog .bait .baitAlert .row { display: flex; gap: 8px; margin-top: 6px; }
+.dialog .bait .outside { color: #a00; font-weight: bold; }
+.dialog .bait .history { max-height: 220px; overflow-y: auto; }
+.lockWarns { max-height: 200px; overflow-y: auto; }
+.lockWarns .x11Warn { margin-top: 8px; }
+.dialog .resetWord { width: 100%; margin-top: 8px; font-family: monospace; letter-spacing: 1px; }
+.dialog .resetErr { color: #a00; font-size: 11px; min-height: 14px; margin: 4px 0 0; }
+.unlocking { font-family: var(--brand); font-size: 48px; font-style: italic; color: #fff; padding-left: 12px; }
+
+/* the balloon tip: errors on the welcome screen */
+.balloon { position: relative; margin: 8px 0 0; padding: 8px 12px; max-width: 280px; background: #ffffe1; color: #000;
+  border: 1px solid #000; border-radius: 8px; font-size: 11px; line-height: 1.4; box-shadow: 2px 2px 3px rgba(0, 0, 0, .25); }
+.balloon::before { content: ""; position: absolute; top: -11px; left: 24px; border-style: solid; border-width: 0 0 10px 10px;
+  border-color: transparent transparent #000 transparent; }
+.balloon::after { content: ""; position: absolute; top: -9px; left: 25px; border-style: solid; border-width: 0 0 9px 9px;
+  border-color: transparent transparent #ffffe1 transparent; }
+.balloon:empty { display: none; }
+
+.wBottom { background: #00309c; display: flex; justify-content: space-between; align-items: center; padding: 0 32px;
+  border-top: 2px solid transparent; border-image: linear-gradient(90deg, #00309c, #f99736 30%, #f99736 70%, #00309c) 1; }
+.wBottom p { margin: 0; font-size: 11px; line-height: 1.5; color: #fff; text-align: right; }
+button.turnOff { display: flex; align-items: center; gap: 8px; background: none; border: none; box-shadow: none; color: #fff;
+  font-size: 13px; padding: 4px; min-width: 0; cursor: pointer; }
+button.turnOff:hover { text-decoration: underline; }
+button.turnOff:focus-visible { outline: 1px dotted #fff; }
+
+/* ------------------------------------------------------------------ the vault: toolbar */
+.vault { display: flex; flex-direction: column; min-height: 0; }
+.toolbar { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 8px; background: linear-gradient(#fbfbf8, #ecebe2);
+  border-bottom: 1px solid var(--line); }
+button.tb { display: inline-flex; align-items: center; gap: 4px; min-width: 0; min-height: 0; height: 32px; padding: 0 8px;
+  background: none; border: 1px solid transparent; border-radius: 3px; box-shadow: none; }
+button.tb:hover { background: linear-gradient(#fff, #ecebe2); border-color: #c4c1b0; }
+button.tb:active { background: #e2dfd0; border-color: #9d9a88; }
+.tbSep { width: 1px; height: 24px; background: #c4c1b0; margin: 0 4px; }
+.tbSearch { display: flex; align-items: center; gap: 4px; flex: 0 1 280px; }
+.tbSearch input { flex: 1; min-width: 0; height: 22px; }
+.toolbar #settingsBtn { margin-left: auto; }
+
+/* ------------------------------------------------------------------ the vault: task pane, list, detail */
+.explorer { flex: 1; min-height: 0; display: grid; grid-template-columns: 208px 1fr; }
+/* Rows are max-content: the panels clip their rounded corners (overflow: hidden), which would otherwise let the grid
+   squeeze the last one when the window is short, cutting its bottom link off. Now the pane scrolls instead. */
+.taskpane { overflow-y: auto; padding: 10px 12px; display: grid; align-content: start; grid-auto-rows: max-content; gap: 10px;
+  background: linear-gradient(#7ba2e7, #6375d6); }
+.tp { border-radius: 3px 3px 0 0; overflow: hidden; }
+.tpHead { padding: 4px 12px; height: 24px; display: flex; align-items: center; font-weight: bold; color: #215dc6;
+  background: linear-gradient(90deg, #fff, #c6d3f7); }
+.tpBody { display: grid; gap: 2px; padding: 8px 12px; background: #d6dff7; border: 1px solid #fff; border-top: 0; }
+.tpBody a { display: flex; align-items: center; gap: 8px; color: var(--link); text-decoration: none; padding: 2px 0; min-height: 20px; }
+.tpBody a:hover { text-decoration: underline; color: #428eff; }
+.tpBody a.on { font-weight: bold; color: #0c2f80; }
+
+.panes { min-height: 0; display: grid; grid-template-columns: minmax(220px, 300px) 1fr; background: #fff; }
+.list { list-style: none; margin: 0; padding: 4px; overflow-y: auto; border-right: 1px solid var(--line); }
+.list li { display: flex; gap: 8px; align-items: center; padding: 4px 8px; min-height: 44px; cursor: default; border: 1px solid transparent; }
+.list li:hover { border-color: #d8e4f8; }
+.list li.sel { background: var(--select); color: #fff; }
+.list li.sel .s { color: #dfe8f7; }
+.list .txt { min-width: 0; }
+.list .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .s { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .fav { color: #b07a00; margin-left: 4px; }
+.list li.sel .fav { color: #ffe27a; }
+/* A new item left unsaved: "(draft)" in red, and its delete button at the right, centred. */
+.list li.draft .txt { flex: 1; }
+.list .draftTag { color: #c4161c; font-weight: bold; margin-left: 6px; }
+.list li.draft .draftX { flex: none; margin-left: auto; }
+.list .empty { color: var(--muted); padding: 16px 8px; min-height: 0; }
+
+.detail { overflow-y: auto; padding: 16px 20px; }
+.detail .empty { color: var(--muted); margin-top: 64px; text-align: center; }
+.dHead { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #d5d2c2; margin-bottom: 8px; }
+.dHead h2 { margin: 0; font-family: var(--title); font-size: 18px; font-weight: normal; color: #0c2f80; word-break: break-word; }
+.dHead .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.field { padding: 8px 0; border-bottom: 1px solid #f0efe8; }
+.field .name { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.field .row { display: flex; gap: 4px; align-items: center; }
+.field .val { flex: 1; min-width: 0; word-break: break-all; white-space: pre-wrap; font-size: 13px; line-height: 1.4; }
+.field .val.secret { font-family: Consolas, "Lucida Console", monospace; letter-spacing: .5px; }
+button.small { min-width: 0; min-height: 0; width: 26px; height: 24px; padding: 0; display: inline-grid; place-items: center; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.back { display: none; margin-bottom: 12px; align-items: center; gap: 4px; }
+
+/* edit form */
+.edit h2 { margin: 0 0 12px; font-family: var(--title); font-size: 18px; font-weight: normal; color: #0c2f80; }
+.edit fieldset { margin: 0 0 12px; padding: 8px 12px 12px; }
+.edit .titleRow { display: grid; gap: 4px; margin-bottom: 12px; }
+.edit .titleRow input { height: 24px; font-size: 13px; }
+/* Above the fields: "Make up an identity" (identities) or "Fill from identity [list]" (logins). */
+.edit .fillBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.edit .fillBar button { display: inline-flex; align-items: center; gap: 6px; width: auto; height: 26px; padding: 0 12px; }
+.edit .fillBar select { height: 24px; min-width: 200px; max-width: 100%; font-size: 13px; }
+.efield { display: grid; grid-template-columns: 12px 136px 1fr auto; gap: 8px; align-items: start; padding: 4px 0; }
+/* The drag handle: two columns of dots, like a grip. */
+.efield .grip { width: 12px; height: 22px; cursor: grab; touch-action: none; border-radius: 2px;
+  background: radial-gradient(circle, #8a93a3 1.2px, transparent 1.6px) 0 3px / 6px 5px repeat; }
+.efield .grip:hover { background-color: #e3e8f1; }
+.efield .grip:focus-visible { outline: 1px dotted #000; }
+.efield.dragging { opacity: .7; background: #eef3fb; outline: 1px dashed #7f9db9; }
+.efield.dragging .grip { cursor: grabbing; }
+.efield .nm { height: 22px; color: var(--muted); }
+.efield input:not(.nm), .efield textarea { width: 100%; font-size: 13px; }
+.efield input:not(.nm) { height: 22px; }
+.efield textarea { min-height: 64px; resize: vertical; }
+.efield .tools { display: flex; gap: 4px; }
+.efield .secretCell { min-width: 0; }
+.efield .secretCell input { width: 100%; height: 22px; font-size: 13px; }
+.efield .peek { min-height: 22px; display: flex; align-items: center; cursor: pointer; }
+.secretImg { display: block; }
+.genOut .secretImg { margin: 0 auto; }
+.efield .nm.label { line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Under the fields: Add: [Username] [Email] ... [Other field] */
+.edit .addBar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+.edit .addBar .lbl { color: var(--muted); margin-right: 2px; }
+.edit .addBar button.small { width: auto; height: 24px; padding: 0 10px; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ dialogs and balloons */
+.modalBack { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; z-index: 10; background: rgba(0, 0, 0, .12); }
+.dialog { width: min(420px, 100%); max-height: 90vh; display: flex; flex-direction: column; box-shadow: 4px 4px 12px rgba(0, 0, 0, .35); }
+.dialog .window-body { overflow-y: auto; margin: 8px; padding: 4px 8px 8px; }
+.dialog p { margin: 0 0 12px; line-height: 1.45; }
+.dialog p.note { color: var(--muted); font-size: 11px; }
+.dialog .stack { display: grid; gap: 8px; }
+.dialog .stack input[type=password], .dialog .stack input[type=text] { width: 100%; height: 24px; }
+.dialog .menu { display: grid; gap: 4px; margin-bottom: 8px; }
+.dialog .menu button { display: flex; align-items: center; gap: 12px; text-align: left; height: 44px; padding: 0 12px; }
+.dialog .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.dialog .ask { display: flex; gap: 12px; align-items: flex-start; }
+.dialog .ask p { margin: 4px 0 0; }
+/* Recovery words: Rust's pictures of them, numbered, three to a row like a sheet of paper. */
+.dialog .wordGrid { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 6px 16px;
+  margin: 0 0 12px; padding: 10px 12px; background: #fff; border: 1px solid #7f9db9; color: #000; }
+@media (max-width: 440px) { .dialog .wordGrid { grid-template-columns: repeat(2, max-content); } }
+.dialog .wordsBox { width: 100%; height: 24px; margin-bottom: 6px; }
+.dialog .wordsStatus { color: var(--muted); font-size: 11px; min-height: 16px; }
+.dialog .err { color: #c0301c; min-height: 16px; margin: 0; }
+.dialog .genOut { font-family: Consolas, "Lucida Console", monospace; font-size: 14px; word-break: break-all; padding: 8px;
+  background: #fff; border: 1px solid #7f9db9; min-height: 40px; }
+/* Analyze connections: the web of accounts, a legend, and what links the one picked. */
+.dialog.wide { width: min(780px, 100%); }
+.webRoot .web { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #7f9db9; touch-action: none; }
+.webRoot .web .node { cursor: grab; }
+.webRoot .web .node:focus-visible { outline: none; }
+.webRoot .web .node:focus-visible .label { text-decoration: underline; }
+.webRoot .web .label { font-size: 11px; fill: #1d2b45; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.webRoot .web .hit { cursor: pointer; }
+.webRoot .web .dim { opacity: .15; }
+.webRoot .webLegend { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 8px; font-size: 11px; color: var(--muted); }
+.webRoot .webLegend span { display: inline-flex; align-items: center; gap: 5px; }
+.webRoot .webDetails { min-height: 60px; max-height: 150px; overflow-y: auto; overflow-x: hidden; padding-right: 8px; overflow-wrap: anywhere; }
+.webRoot .webView { position: relative; border: 1px solid #7f9db9; background: #fff; }
+.webRoot .webMini { position: absolute; top: 6px; right: 6px; width: 160px; height: 100px; background: rgba(255,255,255,.92);
+  border: 1px solid #7f9db9; box-shadow: 0 1px 3px rgba(0,0,0,.2); cursor: crosshair; }
+.webRoot .webView .web { border: 0; height: clamp(240px, calc(100vh - 470px), 460px); cursor: grab; user-select: none; }
+.webRoot .webView .web.panning { cursor: grabbing; }
+.webRoot .webZoom { display: inline-flex; gap: 2px; }
+.webRoot .webZoom button { min-width: 30px; }
+.webRoot .web .hubLabel { font-size: 10.5px; fill: #1d2b45; }
+.webRoot .web .hub { cursor: grab; }
+.webRoot .web .aloneHead { font-size: 13px; font-weight: 600; fill: #5c6878; }
+.webRoot .web .aloneRule { stroke: #c9d1dc; stroke-width: 1; }
+.webRoot .web .node.alone circle:first-child { fill: #f3f5f8; }
+.webRoot .webAccts div { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; border-bottom: 1px solid #eee; }
+.webRoot .webTools { display: flex; gap: 8px; margin-bottom: 6px; }
+.webRoot .webTools select { flex: 1; }
+.webRoot .webHintsToggle { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--text, #1d2b45); }
+.webRoot .webDetails ul { margin: 2px 0 6px; padding-left: 18px; }
+.webRoot .webHead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.webRoot .webHead button.small { width: auto; padding: 0 10px; height: 22px; }
+.webRoot .webLink { border-left: 4px solid #8e99ab; padding: 2px 0 2px 8px; margin-bottom: 6px; }
+.webRoot .webLink.linked { border-left-color: #c4161c; }
+.webRoot .webLink.likely { border-left-color: #e07b00; }
+.webRoot .webGroup { border-left: 4px solid; padding: 2px 8px; margin-bottom: 4px; background: #f6f8fc; }
+.dialog .note { font-size: 11px; color: var(--muted); line-height: 1.45; margin: 12px 0 0; }
+
+.toast { position: fixed; right: 16px; bottom: 36px; z-index: 20; max-width: min(320px, 90vw); display: flex; gap: 8px; align-items: flex-start;
+  padding: 8px 12px; background: #ffffe1; border: 1px solid #000; border-radius: 8px; box-shadow: 2px 2px 4px rgba(0, 0, 0, .3); font-size: 11px; line-height: 1.4; }
+.toast b { display: block; margin-bottom: 2px; }
+.toast::before { content: ""; position: absolute; bottom: -11px; right: 40px; border-style: solid; border-width: 0 10px 10px 0; border-color: transparent #000 transparent transparent; }
+.toast::after { content: ""; position: absolute; bottom: -9px; right: 41px; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent #ffffe1 transparent transparent; }
+
+/* ------------------------------------------------------------------ narrow windows and phones: one pane at a time */
+@media (max-width: 760px) {
+  .explorer { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .taskpane { padding: 4px 8px; display: block; overflow-x: auto; white-space: nowrap; }
+  .tp { display: none; }
+  .tp:has(#tabs) { display: block; background: none; }
+  .tp:has(#tabs) .tpHead { display: none; }
+  #tabs { display: flex; gap: 16px; background: none; border: 0; padding: 4px; }
+  #tabs a { color: #fff; }
+  #tabs a.on { color: #fff; text-decoration: underline; }
+  .panes { grid-template-columns: 1fr; }
+  .list { border-right: none; }
+  .panes .detail { display: none; }
+  .panes.showDetail .list { display: none; }
+  .panes.showDetail .detail { display: block; }
+  .back { display: inline-flex; }
+  .welcome { grid-template-rows: 48px 1fr 72px; }
+  .wMid { grid-template-columns: 1fr; align-content: center; gap: 24px; }
+  .wLeft { justify-self: start; text-align: left; justify-items: start; padding: 0 24px; }
+  .wDivider { display: none; }
+  .wRight { padding: 0 16px; }
+  .wordmark { font-size: 36px; }
+  .efield { grid-template-columns: 12px 1fr auto; }
+  .efield .grip { grid-row: span 2; height: 100%; min-height: 44px; }
+  .efield .nm { grid-column: 2 / -1; }
+  .toolbar button.tb { padding: 0 4px; }
+  .wBottom { padding: 0 16px; }
+}
+@media (max-width: 480px) {
+  .tbLabel { display: none; }
+}
+
+/* Import from Proton Pass: numbered steps */
+.protonStep { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+.protonStep p { margin: 2px 0 6px; }
+.stepNo { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #3b78d8; color: #fff; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+
+/* The connections window (connections.html, desktop): the web fills the window, details down the right side. */
+.webWindow { flex: 1; min-height: 0; background: var(--face); display: flex; flex-direction: column; padding: 8px; box-sizing: border-box; gap: 6px; }
+.webWindow .webPane { flex: 1; display: flex; gap: 8px; min-height: 0; }
+.webWindow .webView { flex: 1; min-width: 0; }
+.webWindow .webView .web { position: absolute; inset: 0; width: 100%; height: 100%; }
+.webWindow .webSide { width: 330px; flex: none; overflow-y: auto; background: #fff; border: 1px solid #7f9db9; padding: 6px 8px; box-sizing: border-box; }
+.webWindow .webSide .webLegend { margin-top: 0; }
+.webWindow .webDetails { max-height: none; overflow: visible; }
+.webWindow .webTools .refresh { flex: none; }
+.webWindow > .note { margin: 0; }
+.webWindow .empty { margin: auto; text-align: center; }
+
+/* Connections: the zoomed-out overview (a patch per set of linked accounts over the faded web), the rings view, and
+   the "fix these first" list. */
+.webRoot .web .bubbles { display: none; }
+.webRoot .web.overview .bubbles { display: inline; }
+.webRoot .web.overview .edges, .webRoot .web.overview .nodes, .webRoot .web.overview .aloneHead, .webRoot .web.overview .aloneRule { opacity: .15; pointer-events: none; }
+.webRoot .web .bubble { cursor: zoom-in; }
+.webRoot .web .bubble:hover rect { fill-opacity: .24; }
+.webRoot .web .bubbleCount { font-size: 1.6em; font-weight: 700; fill: #1d2b45; }
+.webRoot .web .bubbleCaption { font-size: 1em; fill: #3a4658; }
+.webRoot .web .ringGuide { stroke: #d5dbe5; stroke-width: 1; stroke-dasharray: 4 6; }
+.webRoot .web .ringCentre { fill: #fff6d0; stroke: #d8a400; stroke-width: 2; }
+.webRoot .webSub { margin: 0 0 4px; }
+.webRoot .webFix { border-left: 4px solid #c4161c; background: #fff6f6; padding: 4px 8px; margin-bottom: 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
+.webRoot .webFix > div:first-child { overflow-wrap: anywhere; }
+.webRoot .webFix .note { grid-column: 1; margin: 0; }
+.webRoot .webFix button { grid-column: 2; grid-row: 1 / span 2; width: auto; padding: 0 10px; }
+.webRoot .webTools .ringsBtn { flex: none; }
