@@ -249,7 +249,7 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 .live .scene.on>:nth-child(2){transition-delay:.07s}.live .scene.on>:nth-child(3){transition-delay:.14s}.live .scene.on>:nth-child(4){transition-delay:.21s}.live .scene.on>:nth-child(n+5){transition-delay:.28s}
 .live .scene{display:flex;flex-direction:column;justify-content:center}
 @media(max-width:760px){
-  :root{--bar:52px;--side:52px}
+  :root{--bar:52px;--side:52px;--pad:28px}/* a 44px strip on the left keeps the depth ruler and fish in view */
   .head b{font-size:18px}.head span{font-size:13px}
   .pbody{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
   .live .pbody{grid-template-rows:36% minmax(0,1fr)}
@@ -452,7 +452,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
 #depth.show{opacity:1}#depth small{display:block;opacity:.7;font-size:10px}
 @media print{#sea,#depth{display:none}}
 /* phones: the readout would sit on slide text (the depth marks on the left still show it), and the cue shrinks to a corner */
-@media(max-width:760px){#depth{display:none}.scrollCue{left:auto;right:10px;bottom:54px;transform:none;flex-direction:row;gap:6px;font-size:13px;padding:6px 10px;max-width:none;border-radius:999px}.scrollCue svg{width:13px;height:17px}}</style>
+@media(max-width:760px){#depth{display:none}#sea .tick:not(.k) span,#sea .zone,#sea .critter small{display:none}#sea .tick.k span{left:2px;top:4px;font-size:10px}#sea .critter{font-size:9px;line-height:1.15;text-align:left}#sea .critter{width:42px}#sea .critter svg{width:var(--w);margin:0 0 2px}.scrollCue{left:auto;right:10px;bottom:54px;transform:none;flex-direction:row;gap:6px;font-size:13px;padding:6px 10px;max-width:none;border-radius:999px}.scrollCue svg{width:13px;height:17px}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chivo+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
@@ -1482,14 +1482,15 @@ if (live) {
     const bottom = document.documentElement.scrollHeight, foot = document.querySelector("footer");
     const end = (foot ? foot.getBoundingClientRect().top + scrollY : bottom - 140) - 36; H = Math.max(1000, end - top);
     sea.style.top = top + "px"; sea.style.height = Math.max(H + 36, bottom - top) + "px";
-    const y = (d) => (d / MAX) * H, gut = (innerWidth - Math.min(1240, innerWidth)) / 2;
+    const phone = matchMedia("(max-width:760px)").matches, y = (d) => (d / MAX) * H, gut = (innerWidth - Math.min(1240, innerWidth)) / 2;
     let h = "";
-    for (let d = 100; d < MAX; d += 100) h += `<div class="tick${d % 1000 ? "" : " k"}" style="top:${y(d).toFixed(1)}px"><span>${fmt(d)}</span></div>`;
+    for (let d = 100; d < MAX; d += 100) h += `<div class="tick${d % 1000 ? "" : " k"}" style="top:${y(d).toFixed(1)}px"><span>${phone ? d / 1000 + " km" : fmt(d)}</span></div>`;
     for (const [d, name] of ZONES) h += `<div class="zone" style="top:${y(d).toFixed(1)}px">${name}</div>`;
     h += `<div class="line" style="top:${y(8400).toFixed(1)}px">no fish has been found below ~8,400 m</div>`;
     LIFE.forEach(([d, k, name, note], i) => {
-      const [w, hh, svg] = ART[k], left = true, side = 96; // hug the ruler, away from the content
-      h += `<div class="critter" style="--w:${w}px;top:${(y(d) - hh / 2 - 8).toFixed(1)}px;${left ? "left" : "right"}:${side}px"><svg viewBox="0 0 ${w} ${hh}">${svg}</svg>${name}<small>${fmt(d)}${note ? " · " + note : ""}</small></div>`;
+      const [w0, hh0, svg] = ART[k], left = true, side = phone ? 2 : 96; // hug the ruler, away from the content
+      const f = phone ? Math.min(0.3, 40 / w0) : 1, w = w0 * f, hh = hh0 * f; // phones: small enough for the left strip
+      h += `<div class="critter" style="--w:${w.toFixed(1)}px;top:${(y(d) - hh / 2 - 8).toFixed(1)}px;${left ? "left" : "right"}:${side}px"><svg viewBox="0 0 ${w0} ${hh0}">${svg}</svg>${name}<small>${fmt(d)}${note ? " · " + note : ""}</small></div>`;
     });
     h += `<div class="floor" style="top:${y(MAX).toFixed(1)}px">Challenger Deep, 10,935 m: the bottom of the Mariana Trench</div>`;
     sea.innerHTML = h; show();
