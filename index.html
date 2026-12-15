@@ -432,6 +432,8 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 .dwin iframe{flex:1;border:0;width:100%;background:#ece9d8}
 .dwin.own{border:0;background:transparent}.dwin.own .dbar{display:none}.dwin.full{width:100%;height:100%}
 @media(max-width:760px){#demoWin{padding:0 0 44px}.dwin{height:100%;border-radius:0}}
+/* an open demo has the screen: the dial and the scroll cue would sit on it */
+html:has(#demoWin:not([hidden])) :is(#dial,#dialLab,.scrollCue){display:none}
 @media(prefers-reduced-motion:reduce){.floppy,.dwin{transition:none;animation:none}}
 .live #shelf{position:absolute}
 html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40px 0;color:inherit}/* ---------- the sea below the hills: a Mariana Trench depth gauge ---------- */
@@ -450,6 +452,32 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
 #sea .line{position:absolute;left:40px;right:40px;border-top:1px dashed rgb(160 205 255/.3);text-align:right;padding-top:4px;color:rgb(160 205 255/.6);font:11px/1.3 "Chivo Mono",monospace}
 #depth{position:fixed;left:12px;bottom:56px;z-index:21;font:12px/1.3 "Chivo Mono",ui-monospace,monospace;color:#e6f1ff;background:rgb(2 10 30/.6);border:1px solid rgb(255 255 255/.18);border-radius:6px;padding:5px 9px;opacity:0;transition:opacity .3s;pointer-events:none}
 #depth.show{opacity:1}#depth small{display:block;opacity:.7;font-size:10px}
+/* phones: lockDown's slides carry the most text, so its pictures get a shorter row and its words a size down; the
+   terminal font shrinks so Jackbot's lines stop wrapping. Anything still too long scrolls inside the slide. */
+@media(max-width:760px){
+  .ld .shift{display:none}
+  .live .ld .pbody{grid-template-rows:28% minmax(0,1fr)}
+  .cstack{height:100%}.layer{padding:6px 8px;border-radius:10px;gap:4px}.layer>span{font-size:11px}.layer .core{padding:6px;gap:6px;font-size:12px}.cred{padding:4px 6px;font-size:11px}
+  .kdf{gap:4px;margin-top:0;font-size:13px}.kdf .kbar{height:7px}
+  .ld .scene h2{font-size:21px}.ld .scene p{font-size:14px;line-height:1.4}.ld .scene p.why{font-size:12.5px;line-height:1.35}
+  .live .ld .scene,.live .jb .scene{overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent);padding-bottom:14px}
+  .jb .term{font-size:10.5px;line-height:1.4;padding:8px 10px}
+}
+/* phones: a slide's picture or clip opens full size in a box coloured like its panel; X closes it */
+#lbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:12px;background:rgb(0 0 0/.72)}
+#lbox[hidden]{display:none}
+#lbox .lbx{position:relative;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:58px 12px 12px;border-radius:14px;box-shadow:0 20px 60px rgb(0 0 0/.6)}
+#lbox .lbm img,#lbox .lbm video{display:block;max-width:calc(100vw - 48px);max-height:calc(100vh - 128px);max-height:calc(100svh - 128px);width:auto;height:auto;object-fit:contain;border-radius:10px}
+#lbox .lbm .vwrap{position:relative;display:block}
+#lbox .lbc{margin:0;font-size:14px;text-align:center;opacity:.85}#lbox .lbc:empty{display:none}
+#lbox .lbX{position:absolute;top:9px;right:9px;width:40px;height:40px;display:grid;place-items:center;padding:0;font:700 18px/1 system-ui,sans-serif;color:inherit;background:transparent;border:2px solid currentColor;border-radius:10px;cursor:pointer}
+#lbox .fl{background-image:linear-gradient(#efb3aa 1px,transparent 1px),linear-gradient(90deg,#efb3aa 1px,transparent 1px);background-size:20px 20px}#lbox .fl .lbX{color:#c8102e;background:#fbe3df}
+#lbox .jb{border:1px solid #1e4a2a;border-radius:8px}#lbox .jb .lbX{color:#3cff6e;border-radius:4px;border-width:1px}
+#lbox .ld .lbX{background:#0f2f8f}
+#lbox .lbX:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px),(hover:none){.vis .f img,.chat .vwrap,.term.boot img{cursor:zoom-in}
+  .chat .vwrap::after,.f figcaption::after{content:"";position:absolute;width:30px;height:30px;border-radius:8px;background:rgb(0 0 0/.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+  .chat .vwrap::after{top:8px;right:8px}.f figcaption::after{position:static;display:inline-block;vertical-align:-5px;width:22px;height:22px;margin-left:6px;border-radius:5px;background-size:14px}}
 @media print{#sea,#depth{display:none}}
 /* phones: the readout would sit on slide text (the depth marks on the left still show it), and the cue shrinks to a corner */
 @media(max-width:760px){#depth{display:none}#sea .tick:not(.k) span,#sea .zone,#sea .critter small{display:none}#sea .tick.k span{left:2px;top:4px;font-size:10px}#sea .critter{font-size:9px;line-height:1.15;text-align:left}#sea .critter{width:42px}#sea .critter svg{width:var(--w);margin:0 0 2px}.scrollCue{left:auto;right:10px;bottom:54px;transform:none;flex-direction:row;gap:6px;font-size:13px;padding:6px 10px;max-width:none;border-radius:999px}.scrollCue svg{width:13px;height:17px}}</style>
@@ -1528,5 +1556,39 @@ if (live) {
     if (e.data === "close-demo") close(); else if (e.data === "min-demo") hide(); else if (e.data === "max-demo") frame.parentElement.classList.toggle("full");
   });
 })();
-</script></body>
+</script><script>
+/* phones: tap a slide's picture or clip to see it full size, in its panel's colours; the X, a tap outside or Esc closes it */
+(() => {
+  const small = matchMedia("(max-width:760px), (hover:none)");
+  const box = document.createElement("div"); box.id = "lbox"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<div class="lbx"><button class="lbX" type="button" aria-label="Close">\u2715</button><div class="lbm"></div><p class="lbc"></p></div>';
+  document.body.append(box);
+  const panel = box.firstChild, media = panel.querySelector(".lbm"), cap = panel.querySelector(".lbc");
+  let moved = null, hold = null, opener = null;
+  const close = () => {
+    if (box.hidden) return;
+    if (moved) { const v = moved.querySelector("video"), was = v && !v.paused; hold.replaceWith(moved); if (was) v.play().catch(() => {}); moved = null; }
+    media.textContent = ""; box.hidden = true; document.documentElement.style.overflow = "";
+  };
+  const open = (el, e) => {
+    if (!small.matches || !box.hidden) return;
+    e.preventDefault(); e.stopPropagation(); opener = el;
+    const proj = el.closest(".proj"); panel.className = "lbx " + [...proj.classList].filter((c) => c !== "proj").join(" ");
+    const fig = el.closest("figure"); cap.textContent = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : "";
+    if (el.tagName === "IMG") { const im = new Image(); im.src = el.currentSrc || el.src; im.alt = el.alt; media.append(im); }
+    else {
+      const wrap = el.closest(".vwrap"), v = wrap.querySelector("video"), r = wrap.getBoundingClientRect();
+      hold = document.createElement("div"); hold.style.cssText = `width:${r.width}px;height:${r.height}px;flex:none`;
+      wrap.replaceWith(hold); media.append(wrap); moved = wrap; v.play().catch(() => {});
+    }
+    box.hidden = false; document.documentElement.style.overflow = "hidden"; panel.querySelector(".lbX").focus({ preventScroll: true });
+  };
+  for (const im of document.querySelectorAll("#stack .vis .f img, #stack .term.boot img")) im.addEventListener("click", (e) => open(im, e));
+  for (const w of document.querySelectorAll("#stack .chat .vwrap")) w.addEventListener("click", (e) => { if (!e.target.closest(".scrub") && w.parentElement !== media) open(w, e); });
+  panel.querySelector(".lbX").addEventListener("click", (e) => { e.stopPropagation(); close(); });
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+})();
+</script>
+</body>
 </html>

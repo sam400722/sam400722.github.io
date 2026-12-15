@@ -303,6 +303,11 @@ button.small { min-width: 0; min-height: 0; width: 26px; height: 24px; padding: 
   .efield .nm { grid-column: 2 / -1; }
   .toolbar button.tb { padding: 0 4px; }
   .wBottom { padding: 0 16px; }
+  /* Analyze connections on a phone: the tools wrap under the account picker instead of widening the dialog */
+  .webRoot .webTools { flex-wrap: wrap; }
+  .webRoot .webTools select { flex: 1 1 100%; min-width: 0; }
+  .webRoot, .webRoot .webPane, .webRoot .webView { min-width: 0; }
+  .webRoot .webMini { width: 104px; height: 66px; }
 }
 @media (max-width: 480px) {
   .tbLabel { display: none; }

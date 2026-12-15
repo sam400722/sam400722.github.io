@@ -417,7 +417,8 @@
     return { id: i.id, title: i.title, kind: i.kind, website: (plain.find((f) => f.name.toLowerCase() === "website") || {}).value || "", fields: plain.map((f) => [f.name, f.value]) };
   });
   const C = {
-    status: () => ({ exists: true, version: 3, unlocked: vault.unlocked, mobile: false, captureGuard: true, x11: false, injected: false, ptraceOpen: false,
+    status: () => ({ exists: true, version: 3, unlocked: vault.unlocked, mobile: matchMedia("(max-width: 760px)").matches, // a phone-sized screen gets the Android layout
+      captureGuard: true, x11: false, injected: false, ptraceOpen: false,
       keyFile: "E:\\lockDown.ldkey", testKeyDir: null }),
     unlock: ({ passwordSlot }) => { need(passwordSlot); vault.unlocked = true; return null; },
     create_vault: () => { throw NOT_HERE("Making a new vault"); },

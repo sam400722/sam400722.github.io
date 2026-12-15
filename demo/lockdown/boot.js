@@ -8,6 +8,10 @@
     if (first) {
       first = false;
       st = await invoke("status");
+      document.body.classList.toggle("mobile", st.mobile); // what the real lock screen does first
+      // A phone has no window buttons, but this demo fills the portfolio page: keep Close, so it can be left.
+      if (st.mobile) document.head.append(Object.assign(document.createElement("style"), {
+        textContent: "body.mobile .title-bar-controls:has(#winClose){display:flex}body.mobile #winMin,body.mobile #winMax{display:none}" }));
       mode = "unlock"; keyFilePath = st.keyFile;
       return showVault();
     }
