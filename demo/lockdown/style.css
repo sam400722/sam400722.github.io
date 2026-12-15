@@ -26,7 +26,8 @@ body, button, input, textarea, select, label, legend, .title-bar, .status-bar { 
 .title-bar-text { font-family: var(--title); font-size: 13px; font-weight: bold; letter-spacing: 0; padding-left: 4px; }
 .screens { flex: 1; min-height: 0; position: relative; background: var(--face); margin: 0 3px 3px; display: flex; }
 .screens > section { flex: 1; min-width: 0; }
-body.mobile .title-bar-controls { display: none; }
+/* a phone has no window buttons, but its dialogs keep their Close */
+body.mobile .app > .title-bar .title-bar-controls { display: none; }
 body.mobile .window.app { border-radius: 0; }
 
 /* ------------------------------------------------------------------ start-up */
@@ -310,7 +311,9 @@ button.small { min-width: 0; min-height: 0; width: 26px; height: 24px; padding: 
   .webRoot .webMini { width: 104px; height: 66px; }
 }
 @media (max-width: 480px) {
-  .tbLabel { display: none; }
+  /* narrow screens: each label goes under its icon instead of being dropped, so New, Tools and Lock can still be read */
+  .toolbar button.tb { flex-direction: column; justify-content: center; gap: 1px; height: 42px; padding: 0 6px; }
+  .tbLabel { font-size: 10px; line-height: 1; }
 }
 
 /* Import from Proton Pass: numbered steps */

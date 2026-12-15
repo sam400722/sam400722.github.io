@@ -266,7 +266,7 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
   .ecg{height:44%}.scene .note{display:none}.scene p{font-size:15px;line-height:1.45}.jb .scene h2{font-size:20px}
   .live .pbody{grid-template-rows:34% minmax(0,1fr)}.read div:nth-child(2){display:none}.read b{font-size:28px}
   .scene h2{font-size:22px}.term{font-size:11px}
-  .live .scene{overflow-y:auto;overscroll-behavior:contain}
+  .live .scene{overflow-y:auto}
 }
 
 /* ---------- flatline: ECG paper ---------- */
@@ -324,7 +324,7 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 @media(max-height:820px) and (min-width:761px){.term.boot{flex-direction:row;flex-wrap:wrap;align-content:safe center;gap:16px 28px}.term.boot img{width:min(250px,40%,30vh)}.term.boot span{flex:0 0 auto;width:auto;white-space:pre}}
 @media(max-width:760px){.term.boot{flex-direction:row;flex-wrap:nowrap;gap:12px}.term.boot span{white-space:pre-wrap;width:auto;min-height:0;flex:1 1 0}.term.boot img{width:min(96px,25%,14vh)}.term.boot span{min-width:0}.read{padding:2px 0}}
 @media(max-height:700px) and (min-width:761px){.skills{grid-template-columns:1fr 1fr;column-gap:12px}.skills li.on{grid-column:1/-1}.scene:has(.skills) h2{font-size:22px;margin-bottom:6px}.scene:has(.skills)>p{font-size:14px;margin-bottom:4px}.ld .scene p.why{font-size:13px}}
-@media(max-height:600px){.live .scene{overflow-y:auto;overscroll-behavior:contain;justify-content:safe center}}
+@media(max-height:600px){.live .scene{overflow-y:auto;justify-content:safe center}}
 @media(max-height:700px){.skills li{padding:2px 10px}.skills b{font-size:14px}.skills p{font-size:13px}.keyart{display:none}.scene h2{font-size:clamp(22px,2.6vw,32px)}.scene .note{display:none}.scene p{font-size:15px;margin-bottom:8px}.scene p.why{font-size:14px}}
 @media(max-width:760px){.skills li:not(.on) p{display:none}.skills li{padding:4px 10px}.term{font-size:12px;padding:12px}}
 .chat{height:100%;display:flex;justify-content:center;align-items:center}
@@ -457,10 +457,12 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
 @media(max-width:760px){
   .ld .shift{display:none}
   .live .ld .pbody{grid-template-rows:28% minmax(0,1fr)}
-  .cstack{height:100%}.layer{padding:6px 8px;border-radius:10px;gap:4px}.layer>span{font-size:11px}.layer .core{padding:6px;gap:6px;font-size:12px}.cred{padding:4px 6px;font-size:11px}
+  .live .ld[data-k="1"] .pbody{grid-template-rows:42% minmax(0,1fr)}/* the four layers need room for the vault in the middle; this slide's text is short */
+  .cstack{height:100%}.layer{padding:4px 6px 6px;border-radius:10px;gap:3px}.layer>span{font-size:10.5px;line-height:1.3}.layer .core{padding:6px;gap:5px;font-size:12px;min-height:70px}
+  .creds{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}.cred{padding:3px 6px;font-size:10.5px}
   .kdf{gap:4px;margin-top:0;font-size:13px}.kdf .kbar{height:7px}
   .ld .scene h2{font-size:21px}.ld .scene p{font-size:14px;line-height:1.4}.ld .scene p.why{font-size:12.5px;line-height:1.35}
-  .live .ld .scene,.live .jb .scene{overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent);padding-bottom:14px}
+  .live .ld .scene,.live .jb .scene{overflow-y:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent);padding-bottom:14px}
   .jb .term{font-size:10.5px;line-height:1.4;padding:8px 10px}
 }
 /* phones: a slide's picture or clip opens full size in a box coloured like its panel; X closes it */
@@ -1391,8 +1393,11 @@ let touching = false, settleT = 0;
 addEventListener("touchstart", () => { touching = true; }, { passive: true });
 addEventListener("touchend", () => { touching = false; queueSettle(); }, { passive: true });
 function queueSettle() { clearTimeout(settleT); settleT = setTimeout(settle, 160); }
+// On a touch screen the page isn't pulled to a slide when the finger lifts: that fights the phone's own momentum,
+// and people scroll back and forth to reread. A tap still steps on to the next slide.
+const freeScroll = matchMedia("(hover: none) and (pointer: coarse)");
 function settle() {
-  if (!live || gliding || touching || dragY !== null) return;
+  if (!live || gliding || touching || dragY !== null || freeScroll.matches) return;
   const y = scrollY, st = allStops(), dir = Math.sign(y - settled), top = stack.getBoundingClientRect().top + scrollY;
   if (!st.length || Math.abs(y - settled) < 3) return;
   const first = st[0].y, last = st.at(-1).y;
