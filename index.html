@@ -299,7 +299,7 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 .vid .bigplay:hover{transform:scale(1.06)}.vid .bigplay:active{transform:scale(.96)}
 .vid .bigplay svg{width:34px;height:34px;fill:#b3122e;margin-left:4px}
 .vid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.vid #flPlay,.vid .vplay{position:absolute;inset:auto auto 12px 12px;font:500 15px Archivo,sans-serif;padding:10px 16px;border-radius:10px;border:0;background:#fbe3df;color:#2a0b10;cursor:pointer;min-height:44px}
+.vid #flPlay{position:absolute;inset:auto auto 12px 12px;font:500 15px Archivo,sans-serif;padding:10px 16px;border-radius:10px;border:0;background:#fbe3df;color:#2a0b10;cursor:pointer;min-height:44px}
 
 /* ---------- Jackbot: terminal at night ---------- */
 .jb{background:#050a06;color:#b8f5c4;font-family:"IBM Plex Mono",ui-monospace,monospace}
@@ -321,13 +321,13 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 .term.boot{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:20px}
 .term.boot img{width:min(340px,80%,40vh);height:auto;margin:0;border-radius:8px}
 .term.boot span{flex:none;white-space:pre;width:min(38ch,100%);min-height:9.6em}
+@media(min-height:821px) and (min-width:761px){.live .jb .term.boot img{width:min(340px,80%,40vh,(var(--full,100vh) - 21.5vh - 120px) * .786)}}/* .786: the logo is 250x318 */
 @media(max-height:820px) and (min-width:761px){.term.boot{flex-direction:row;flex-wrap:wrap;align-content:safe center;gap:16px 28px}.term.boot img{width:min(250px,40%,30vh)}.term.boot span{flex:0 0 auto;width:auto;white-space:pre}}
 @media(max-width:760px){.term.boot{flex-direction:row;flex-wrap:nowrap;gap:12px}.term.boot span{white-space:pre-wrap;width:auto;min-height:0;flex:1 1 0}.term.boot img{width:min(96px,25%,14vh)}.term.boot span{min-width:0}.read{padding:2px 0}}
 @media(max-height:700px) and (min-width:761px){.skills{grid-template-columns:1fr 1fr;column-gap:12px}.skills li.on{grid-column:1/-1}.scene:has(.skills) h2{font-size:22px;margin-bottom:6px}.scene:has(.skills)>p{font-size:14px;margin-bottom:4px}.ld .scene p.why{font-size:13px}}
 @media(max-height:600px){.live .scene{overflow-y:auto;justify-content:safe center}}
 @media(max-height:700px){.skills li{padding:2px 10px}.skills b{font-size:14px}.skills p{font-size:13px}.keyart{display:none}.scene h2{font-size:clamp(22px,2.6vw,32px)}.scene .note{display:none}.scene p{font-size:15px;margin-bottom:8px}.scene p.why{font-size:14px}}
 @media(max-width:760px){.skills li:not(.on) p{display:none}.skills li{padding:4px 10px}.term{font-size:12px;padding:12px}}
-.jb .vid{width:100%;max-height:100%;margin:0;background:#020a05;border:1px solid #1e4a2a;flex:none}.jb .vid video{object-fit:contain}.jb .vid .bigplay{background:rgb(10 30 18/.9);box-shadow:0 0 0 1px #2ee6a6,0 6px 18px rgb(0 0 0/.4)}.jb .vid .bigplay svg{fill:#5ff0c0}.jb .vid .vplay{background:#0c2416;color:#5ff0c0;border:1px solid #2ee6a6;font-family:inherit}@media(max-width:760px){.jb .vid .vplay{display:none}}
 .chat{height:100%;display:flex;justify-content:center;align-items:center}
 .jb .v:not(.chat){display:flex;flex-direction:column;justify-content:safe center}
 .jb .term{height:min(100%,28em);flex:none}.jb .term.boot{height:auto;max-height:100%}.jb #toolsTerm{height:auto;max-height:100%;line-height:1.45;white-space:pre;overflow:hidden}
@@ -337,11 +337,11 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 .chat .vwrap video{display:block}
 .vwrap .scrub{position:absolute;left:10px;right:10px;bottom:10px;height:12px;border-radius:7px;background:rgb(8 16 28/.6);border:1px solid rgb(120 200 160/.4);cursor:pointer;opacity:0;transition:opacity .2s;touch-action:none;z-index:2}
 .vwrap:hover .scrub,.vwrap .scrub.live{opacity:1}
-#vpop{position:fixed;z-index:35;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0/.65);background:#050a06}
-#vpop[hidden]{display:none}
-#vpop .vwrap{position:relative;display:block;width:100%;height:100%}
-#vpop video{display:block;width:100%;height:100%;object-fit:contain;border:1px solid #1e4a2a;border-radius:10px;background:#050a06}
-@media(prefers-reduced-motion:no-preference){#vpop{transition:left .3s var(--ease),top .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}}
+.vpop{position:fixed;z-index:35;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0/.65);background:#050a06}
+.vpop[hidden]{display:none}
+.vpop .vwrap{position:relative;display:block;width:100%;height:100%}
+.vpop video{display:block;width:100%;height:100%;object-fit:contain;border:1px solid #1e4a2a;border-radius:10px;background:#050a06}
+@media(prefers-reduced-motion:no-preference){.vpop{transition:left .3s var(--ease),top .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}}
 .vwrap .scrub i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1e9e6a,#5ff0c0);border-radius:7px;pointer-events:none}
 .vwrap .scrub b{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#eafff6;box-shadow:0 0 6px #2ee6a6,0 1px 2px #000;pointer-events:none}
 
@@ -370,10 +370,12 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 .why{opacity:.95}.why b{font-weight:600}
 .ld .why{border-left:2px solid #ff8a6b;padding-left:12px}
 @media (max-height:820px),(max-width:760px){.ld .scene p.why{font-size:13px;line-height:1.38;margin-bottom:5px}.ld .scene h2{margin-bottom:5px}.ld .scene p{margin-bottom:6px}}
-.alpha{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;font:15px "Space Mono",monospace;text-align:center}
+.alpha{display:grid;grid-template-columns:repeat(var(--cols,11),minmax(0,1fr));gap:6px;font:15px "Space Mono",monospace;text-align:center}
 .alpha div{border-radius:8px;background:rgb(255 255 255/.06);padding:6px 0;line-height:1.3}
 .alpha div b{display:block;font-weight:400;color:#ff8a6b}
 .alpha div.ok b{color:#f3f6ff}
+.alpha div i{display:block;font-style:normal;font-size:11px;opacity:.6}
+@media(max-width:760px){.alpha div i{display:none}.alpha div{padding:4px 0}}
 .f{margin:0}
 .live .f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transform:scale(.97);transition:opacity .2s ease-in,transform .2s ease-in}
 .live .f.on{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
@@ -408,14 +410,24 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
   .crt .pwr{display:flex;align-items:center;gap:10px}
   .crt .pwr .led{width:8px;height:8px;border-radius:50%;background:#46ff7a;box-shadow:0 0 6px 1px #46ff7a}
   .crt .pwr b{width:34px;height:18px;border-radius:4px;background:linear-gradient(#e7e1d1,#c7bea6);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 2px rgb(0 0 0/.35)}
+  /* the tube: dark until flatline opens, then it warms up from a white line across the middle, and goes back to one at the end */
+  .crt .tube{position:absolute;z-index:2;left:var(--cx);right:var(--cx);top:var(--ct);bottom:var(--cb);border-radius:18px;overflow:hidden;pointer-events:none}
+  .crt .tube i{position:absolute;left:0;right:0;height:50.5%;background:#0b0e12;transition:transform .26s cubic-bezier(.6,0,.9,.4)}
+  .crt .tube .top{top:0}.crt .tube .bot{bottom:0}
+  .crt .tube.on .top{transform:translateY(-101%);transition:transform .5s cubic-bezier(.2,.75,.25,1) .17s}
+  .crt .tube.on .bot{transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.75,.25,1) .17s}
+  .crt .tube .beam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 10px 2px rgb(205 232 255/.9),0 0 30px 6px rgb(150 200 255/.35);opacity:0}
+  .crt .tube.on .beam{animation:beamOn .8s ease-out forwards}
+  .crt .tube.off .beam{animation:beamOff .75s ease-in forwards}
   /* the sea gives way to a dim room the monitor glows in */
   html #sea{background:linear-gradient(transparent,light-dark(#3b4766,#1d2436) 1.2%,light-dark(#2a3248,#151a27) 6%,#11151f 30%,#0c0f16 70%)}
   html #sea>*,html #depth{display:none}
-  html #dial .psi{font:700 13px/1 Tahoma,sans-serif;font-style:normal;letter-spacing:.12em}
 }
 @media(min-width:1100px) and (min-height:900px){:root{--cx:50px;--ct:14px;--cb:46px;--pad:12px}.crt .glass,.crt .glare{border-radius:24px}}
 @media(min-width:1100px) and (max-height:800px){:root{--bar:50px;--cx:26px;--ct:8px;--cb:32px;--pad:8px}.crt .brand{font-size:13px}.crt .chin{gap:16px}}
-@media(prefers-reduced-motion:reduce){.crt .pwr .led{box-shadow:none}}
+@keyframes beamOn{0%{opacity:1;transform:scale(0,1)}22%{opacity:1;transform:scale(1,1)}50%{opacity:.85;transform:scale(1,40)}100%{opacity:0;transform:scale(1,140)}}
+@keyframes beamOff{0%{opacity:0;transform:scale(1,60)}32%{opacity:1;transform:scale(1,1)}72%{opacity:1;transform:scale(.012,1.6)}100%{opacity:0;transform:scale(0,1)}}
+@media(prefers-reduced-motion:reduce){.crt .pwr .led{box-shadow:none}.crt .tube i{transition:none!important}.crt .tube .beam{animation:none!important}}
 
 /* ---------- the dial ---------- */
 #dial{position:fixed;right:var(--dr);top:calc(50% - 22px);width:84px;height:340px;margin-top:-170px;z-index:20;opacity:0;pointer-events:none;transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .35s ease;filter:drop-shadow(-4px 2px 6px rgba(0,0,0,.42));touch-action:none;cursor:grab}
@@ -427,8 +439,18 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 #dial .s1{stop-color:light-dark(#e8e3da,#363636)}
 #dial .s2{stop-color:light-dark(#cbc5ba,#262626)}
 #dial .s3{stop-color:light-dark(#ada798,#171717)}
-#dial .psi{fill:light-dark(#5f5950,#9a948a);font:italic 700 14px/1 Georgia,"Times New Roman",serif;letter-spacing:.4px;opacity:.74;pointer-events:none}
-#dial .n line.m{stroke:var(--soft);stroke-width:1.5}
+#dial .psi{fill:light-dark(#5f5950,#9a948a);font:700 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;pointer-events:none}
+/* each project turns the wheel into its own instrument: a blood-pressure gauge, a safe's combination dial, a CVSS severity gauge */
+#dial .fc{opacity:0;transition:opacity .35s ease}#dial .fc.on{opacity:1}
+#dial .fc text{font:700 10px/1 "IBM Plex Mono",ui-monospace,monospace;text-anchor:middle;dominant-baseline:central}
+#dial .fc .t{stroke-linecap:butt}
+#dial[data-p="flatline"] .psi{fill:#1f2a17}#dial[data-p="flatline"] .ptr{fill:#1f2a17}
+#dial[data-p="flatline"] .n line.m{stroke:#1f2a17}
+#dial[data-p="lockdown"] .psi{fill:#f1f1ee}#dial[data-p="lockdown"] .ptr{fill:#e23b2e}
+#dial[data-p="lockdown"] .n line.m{stroke:#f1f1ee}
+#dial[data-p="jackbot"] .ptr{fill:#5ff0c0}#dial[data-p="jackbot"] .n line.m{stroke:#5ff0c0}
+#dial .n line.m.f{stroke-width:2.5}
+#dial .n line.m{stroke:var(--soft);stroke-width:1.5;transition:stroke .35s}
 #dial .n line.hit{stroke:transparent;stroke-width:16;cursor:pointer}
 #dial .n:focus-visible line.m{stroke:var(--ink);stroke-width:3}
 #dial .n:focus{outline:none}
@@ -602,7 +624,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
   <p class="stackHint">Scroll, or click or tap a project to step to its next slide. Each project opens, tells its story and closes; the dial on the right jumps between sections.</p>
 <div id="stack">
 <div id="stage">
-<div class="crt" aria-hidden="true"><div class="case"></div><div class="glass"></div><div class="glare"></div>
+<div class="crt" aria-hidden="true"><div class="case"></div><div class="glass"></div><div class="tube" id="tube"><i class="top"></i><i class="bot"></i><b class="beam"></b></div><div class="glare"></div>
   <div class="chin"><span class="brand">GERASKIN<small>SG-17 VGA</small></span><span class="drive">3½″<i></i></span><span class="knobs"><i></i><i></i></span><span class="pwr"><i class="led"></i><b></b></span></div></div>
 
 <!-- ================= flatline ================= -->
@@ -672,7 +694,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
           <div>HMAC-SHA3-512 over the whole file</div>
         </div><span class="shift">Vigenère cipher on the text, key LOCKDOWN</span></div>
       <div class="v" data-s="3">
-        <figure class="f" data-a="0" data-b=".5"><div class="alpha" id="alpha" aria-hidden="true"></div><figcaption>Substitution cipher, solved most-common letter first</figcaption></figure>
+        <figure class="f" data-a="0" data-b=".5"><div class="alpha" id="alpha" aria-hidden="true"></div><figcaption>Substitution cipher, cracked by counting letters: the most common first</figcaption></figure>
         <figure class="f" data-a=".5" data-b="1.01"><img src="img/ld-decoy.jpg" width="1000" height="700" alt="The Decoy password dialog explaining the second vault" loading="lazy"><figcaption>Setting a decoy password</figcaption></figure>
       </div>
       <div class="v" data-s="4">
@@ -763,7 +785,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
       <div class="v" data-s="5"><pre class="term" data-dyn="skills"></pre></div>
       <div class="v" data-s="6"><pre class="term" data-dyn="eval"></pre></div>
       <div class="v chat" data-s="7"><div class="vwrap"><video id="auditVid" src="video/jackbot-hashcat.mp4" width="840" height="1310" muted loop playsinline preload="metadata" aria-label="Jackbot asked to crack a password hash with hashcat: it identifies the type, extracts the rockyou wordlist and runs it on the GPU, then verifies the recovered password in Python, all on the local machine"></video><div class="scrub" id="auditScrub"><i></i><b></b></div></div></div>
-      <div class="v" data-s="8"><div class="vid"><video id="jbAudit" poster="img/jackbot-audit.jpg" preload="none" playsinline width="1280" height="720" aria-label="Jackbot's full security audit of a test program with planted vulnerabilities, at real speed"><source src="video/jackbot-audit.webm" type='video/webm; codecs="av01.0.05M.08"'><source src="video/jackbot-audit.mp4" type="video/mp4"></video><button type="button" class="bigplay" aria-label="Play the full audit video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><button type="button" class="vplay">Watch the full audit</button></div></div>
+      <div class="v chat" data-s="8"><div class="vwrap"><video id="jbAudit" poster="img/jackbot-audit.jpg" width="1280" height="720" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Jackbot's full security audit of a test program with 14 planted vulnerabilities, shown at 2x speed"><source src="video/jackbot-audit.webm" type='video/webm; codecs="av01.0.05M.08"'><source src="video/jackbot-audit.mp4" type="video/mp4"></video><div class="scrub"><i></i><b></b></div></div></div>
     </div>
     <div class="txt">
       <div class="scene" data-t="Stays on my PC">
@@ -822,7 +844,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
       <div class="scene" data-t="A full audit">
         <h2>A full audit, start to finish</h2>
         <p>I planted 14 vulnerabilities in a small C program and asked Jackbot to audit it. It found 10, each proved on the running program: a crash, an injected command, leaked memory addresses.</p>
-        <p class="note">It also found a bug I hadn't planted, showed one of mine couldn't happen, and missed three. Real speed; use full screen to read it.</p>
+        <p class="note">It also found a bug I hadn't planted, showed one of mine couldn't happen, and missed three. Shown at 2× speed. Hover the video to see it larger, and drag the bar to skip.</p>
       </div>
     </div>
   </div>
@@ -920,7 +942,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
 <div id="sea" aria-hidden="true"></div><div id="depth" aria-hidden="true"></div>
 <footer><a class="btn toTop" href="#top"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 L13 9 H9 V12 H5 V9 H1 Z" fill="currentColor"/></svg>Back to top</a>Most of these repositories are private. Ask through <a href="https://github.com/sam400722">GitHub</a> and I can give you access to read the code.</footer>
 
-<svg id="dial" viewBox="0 0 84 340" aria-label="Pressure dial: jump to a section" role="navigation"><defs><linearGradient id="knobg" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="92" y2="0"><stop class="s0" offset="0"/><stop class="s1" offset=".3"/><stop class="s2" offset=".66"/><stop class="s3" offset="1"/></linearGradient></defs><circle class="rim" cx="320" cy="170" r="300"/><g id="notches"></g><text class="psi" id="psiVal" x="54" y="170" transform="rotate(-90 54 170)" text-anchor="middle">15 psi</text><path class="ptr" d="M2 170 l12 -7 v14z"/></svg>
+<svg id="dial" viewBox="0 0 84 340" aria-label="Dial: jump to a section" role="navigation"><defs><linearGradient id="knobg" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="92" y2="0"><stop class="s0" offset="0"/><stop class="s1" offset=".3"/><stop class="s2" offset=".66"/><stop class="s3" offset="1"/></linearGradient></defs><circle class="rim" cx="320" cy="170" r="300"/><g id="faces"></g><g id="notches"></g><text class="psi" id="psiVal" x="73" y="170" transform="rotate(-90 73 170)" text-anchor="middle" dominant-baseline="central"></text><path class="ptr" d="M2 170 l12 -7 v14z"/></svg>
 <div id="dialLab" aria-hidden="true"></div>
 
 <div class="task">
@@ -1119,7 +1141,7 @@ const shiftCh = (ch, k) => {
 };
 const isL = (ch) => /[a-z]/i.test(ch);
 const KEY = "LOCKDOWN";
-const PERM = "QWERTYUIOPASDFGHJKLZXCVBNM";
+const PERM = "XJUZGTFMYANOBSWCHERKVQIPDL"; // a scrambled alphabet: no letter stands for itself
 let tick = 0;
 const fxEls = $$("[data-fx]");
 for (const el of fxEls) {
@@ -1170,37 +1192,38 @@ const updFlatline = (c, k, u) => {
 };
 const vid = $("#flClip"), vbtns = $$(".vid button"), auditVid = $("#auditVid"), jbAudit = $("#jbAudit");
 const auditScrub = $("#auditScrub");
-if (auditScrub) {
-  const fill = auditScrub.querySelector("i"), knob = auditScrub.querySelector("b");
-  const upd = () => { const d = auditVid.duration; if (!d) return; const p = Math.min(100, (auditVid.currentTime / d) * 100); fill.style.width = p + "%"; knob.style.left = p + "%"; };
-  auditVid.addEventListener("timeupdate", upd); auditVid.addEventListener("loadedmetadata", upd);
-  const seek = (x) => { const r = auditScrub.getBoundingClientRect(), d = auditVid.duration; if (!d) return; auditVid.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * d; upd(); };
+/* Each Jackbot clip has its own bar to skip back and forth. */
+const scrubBar = (v, bar) => {
+  const fill = bar.querySelector("i"), knob = bar.querySelector("b");
+  const upd = () => { const d = v.duration; if (!d) return; const p = Math.min(100, (v.currentTime / d) * 100); fill.style.width = p + "%"; knob.style.left = p + "%"; };
+  v.addEventListener("timeupdate", upd); v.addEventListener("loadedmetadata", upd);
+  const seek = (x) => { const r = bar.getBoundingClientRect(), d = v.duration; if (!d) return; v.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * d; upd(); };
   let scrubbing = false;
-  auditScrub.addEventListener("pointerdown", (e) => { scrubbing = true; auditScrub.setPointerCapture(e.pointerId); seek(e.clientX); e.stopPropagation(); e.preventDefault(); });
-  auditScrub.addEventListener("pointermove", (e) => { if (scrubbing) { seek(e.clientX); e.preventDefault(); } });
-  auditScrub.addEventListener("pointerup", () => { scrubbing = false; });
-  auditScrub.addEventListener("click", (e) => e.stopPropagation());
-}
-/* Hovering the hashcat clip lifts it out of the slide, larger, so it can be watched; leaving puts it back. */
-if (auditVid) {
-  const wrap = auditVid.parentElement, slide = wrap.parentElement, pop = document.createElement("div"), hold = document.createElement("div");
-  pop.id = "vpop"; pop.hidden = true; document.body.append(pop);
+  bar.addEventListener("pointerdown", (e) => { scrubbing = true; bar.setPointerCapture(e.pointerId); seek(e.clientX); e.stopPropagation(); e.preventDefault(); });
+  bar.addEventListener("pointermove", (e) => { if (scrubbing) { seek(e.clientX); e.preventDefault(); } });
+  bar.addEventListener("pointerup", () => { scrubbing = false; });
+  bar.addEventListener("click", (e) => e.stopPropagation());
+};
+/* Hovering a Jackbot clip lifts it out of the slide, larger (never past its own size), so it can be watched; leaving puts it back. */
+const hoverLift = (v) => {
+  const wrap = v.parentElement, slide = wrap.parentElement, pop = document.createElement("div"), hold = document.createElement("div");
+  pop.className = "vpop"; pop.hidden = true; document.body.append(pop);
   let state = 0, timer = 0, armed = true, liftY = 0; // state: 0 in the slide, 1 lifted, 2 going back. armed: the pointer has left since the last lift
   const place = (r) => Object.assign(pop.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
   const big = (r) => {
-    const vw = auditVid.videoWidth || 840, vh = auditVid.videoHeight || 1310;
+    const vw = v.videoWidth || v.width, vh = v.videoHeight || v.height;
     let h = Math.min(innerHeight - 44 - 32, vh), w = h * vw / vh;
     if (w > innerWidth - 32) { w = innerWidth - 32; h = w * vh / vw; }
     if (h < r.height * 1.1) return null; // already about as big as the screen allows
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     return { left: Math.min(Math.max(16, cx - w / 2), innerWidth - 16 - w), top: Math.min(Math.max(16, cy - h / 2), innerHeight - 44 - 16 - h), width: w, height: h };
   };
-  const keepPlaying = (was) => { if (was) auditVid.play().catch(() => {}); };
+  const keepPlaying = (was) => { if (was) v.play().catch(() => {}); };
   const lift = () => {
     if (state) return;
     const r = wrap.getBoundingClientRect(), to = big(r);
     if (!to || !r.width) return;
-    const was = !auditVid.paused;
+    const was = !v.paused;
     hold.style.cssText = `width:${r.width}px;height:${r.height}px;flex:none`;
     wrap.replaceWith(hold); pop.append(wrap); place(r); pop.hidden = false; state = 1; liftY = scrollY;
     keepPlaying(was);
@@ -1209,7 +1232,7 @@ if (auditVid) {
   const drop = () => {
     if (state !== 1) return;
     state = 2; armed = false;
-    const back = () => { const was = !auditVid.paused; hold.replaceWith(wrap); pop.hidden = true; state = 0; keepPlaying(was); };
+    const back = () => { const was = !v.paused; hold.replaceWith(wrap); pop.hidden = true; state = 0; keepPlaying(was); };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return back();
     place(hold.getBoundingClientRect()); setTimeout(back, 300);
   };
@@ -1224,8 +1247,11 @@ if (auditVid) {
   // Scrolling on to another slide puts it back; the stack easing into place doesn't.
   addEventListener("scroll", () => { if (document.documentElement.classList.contains("live") ? !slide.classList.contains("on") : Math.abs(scrollY - liftY) > 200) drop(); }, { passive: true });
   addEventListener("keydown", (e) => { if (e.key === "Escape") drop(); });
-}
-const startVid = (e) => { const box = e.currentTarget.closest(".vid"), v = box.querySelector("video"); box.querySelectorAll("button").forEach((b) => b.remove()); v.controls = true; v.play(); };
+};
+for (const v of [auditVid, jbAudit]) if (v) { const bar = v.parentElement.querySelector(".scrub"); if (bar) scrubBar(v, bar); hoverLift(v); }
+// The audit clip is a screen recording too soft to be shown full screen, so it never is.
+document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement === jbAudit) document.exitFullscreen().catch(() => {}); });
+const startVid = () => { vbtns.forEach((b) => b.remove()); vid.controls = true; vid.play(); };
 vbtns.forEach((b) => b.addEventListener("click", startVid));
 
 /* ---- Jackbot terminal and rain ---- */
@@ -1267,12 +1293,14 @@ const inner = $("#inner"), shiftNum = $("#shiftNum");
   $("#keyG").innerHTML = `<ellipse cx="70" cy="140" rx="60" ry="8" fill="rgb(0 0 0/.18)"/><path fill-rule="evenodd" fill="#f3f6ff" d="M70 20a60 60 0 1 0 0.01 0zM70 58a22 22 0 1 1 -0.01 0z"/><path fill="#c9d6ff" d="M70 80m-60 0a60 60 0 0 0 120 0h-38a22 22 0 0 1 -44 0z"/><rect x="126" y="72" width="280" height="22" rx="4" fill="#f3f6ff"/><rect x="126" y="86" width="280" height="8" fill="#c9d6ff"/>${teeth}`;
 }
 const alpha = $("#alpha");
-alpha.innerHTML = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((ch, i) => `<div data-p="${ch}">${PERM[i]}<b>·</b></div>`).join("");
+// one box per letter in the text, most common first: the scrambled letter, how often it appears, and what it stands for once cracked
+alpha.style.setProperty("--cols", Math.ceil(rank.length / 2));
+alpha.innerHTML = rank.map((ch) => `<div data-p="${ch}">${PERM[ch.charCodeAt(0) - A]}<b>·</b><i>×${freq[ch]}</i></div>`).join("");
 const cells = $$("div", alpha);
 const updSub = (u) => {
   const n = Math.round(rank.length * ease(clamp(u / +($("[data-fx=sub]").dataset.b || 0.55))));
   solved = new Set(rank.slice(0, n));
-  cells.forEach((c) => { const ok = solved.has(c.dataset.p); c.classList.toggle("ok", ok); c.lastChild.textContent = ok ? c.dataset.p : "·"; });
+  cells.forEach((c) => { const ok = solved.has(c.dataset.p); c.classList.toggle("ok", ok); c.querySelector("b").textContent = ok ? c.dataset.p : "·"; });
 };
 const creds = $("#creds");
 creds.innerHTML = [["GitHub","octo-demo"],["Steam","pixel_pilot"],["Discord","pixel_pilot"],["PayPal","alex.demo"],["Chess.com","knightowl_demo"],["Example Bank","alex.demo"],["Real me","identity"],["Lucille Santiago","identity"],["Forum sign-up","draft"],["Wi-Fi at home","note"],["Recovery codes","note"],["Reddit","lucillesantiago"],["Spotify","pixel_pilot"],["Gmail","alex.demo"],["Twitch","pixel_pilot"],["Amazon","alex.demo"],["Passport","identity"],["Router admin","note"],["Netflix","alex.demo"],["Dropbox","octo-demo"],["Bandcamp","knightowl_demo"],["Proton Mail","alex.demo"],["Library card","note"],["Linear","octo-demo"]].map(([n, u]) => `<div class="cred"><b>${esc(n)}</b><span>${esc(u)}</span><br><span>••••••••</span></div>`).join("");
@@ -1310,9 +1338,13 @@ const setScene = (p, k, u) => {
   }
   p.el.style.setProperty("--g", clamp(u / 0.6).toFixed(3));
 };
-let pos = 0;
+let pos = 0, tubeOn = false;
+const tube = document.getElementById("tube");
 const frame = () => {
   const s = -stack.getBoundingClientRect().top; tick = Math.floor(Math.max(0, s) / 22);
+  // the monitor comes on as flatline starts to open, and goes off as it scrolls away after the shelf
+  const on = s > 0 && s < endS + vh * 0.7 - 24;
+  if (tube && on !== tubeOn) { tubeOn = on; tube.classList.toggle("on", on); tube.classList.toggle("off", !on); }
   let y = pad + ct; pos = 0;
   P.forEach((p, i) => {
     const t = local(i, s);
@@ -1330,7 +1362,7 @@ const frame = () => {
     if (p.el.id === "flatline" && !(e > 0.5 && k === p.n - 1) && !vid.paused) vid.pause();
     if (p.el.id === "jackbot") {
       const on = e > 0.5 && k === 7; if (on && auditVid.paused) auditVid.play().catch(() => {}); if (!on && !auditVid.paused) auditVid.pause();
-      if (!(e > 0.5 && k === 8) && !jbAudit.paused) jbAudit.pause();
+      const on2 = e > 0.5 && k === 8; if (on2 && jbAudit.paused) jbAudit.play().catch(() => {}); if (!on2 && !jbAudit.paused) jbAudit.pause();
     }
     if (e > 0) {
       setScene(p, k, u);
@@ -1347,14 +1379,49 @@ const frame = () => {
 
 /* ---- the dial ---- */
 const dial = $("#dial"), lab = $("#dialLab"), notchG = $("#notches"), psiVal = document.getElementById("psiVal");
-const crtMQ = matchMedia("(min-width:1100px)");
-window.setPsi = (d) => { if (psiVal && !crtMQ.matches) psiVal.textContent = Math.round((Math.max(0, d || 0) / 10 + 1) * 14.504).toLocaleString("en-US") + " psi"; };
-window.setPsi(0);
+window.setPsi = () => {}; // the reading is now the instrument of the project on screen
 
 const STEP = 8, CX = 320, CY = 170, R = 300;
 const marks = []; P.forEach((p, i) => p.scenes.forEach((sc, k) => marks.push({ i, k, first: k === 0, name: p.el.getAttribute("aria-label"), title: sc.dataset.t })));
-notchG.innerHTML = marks.map((m, j) => { const a = ((180 - j * STEP) * Math.PI) / 180, r0 = R - (m.first ? 28 : 14); const x1 = CX + Math.cos(a) * r0, y1 = CY + Math.sin(a) * r0, x2 = CX + Math.cos(a) * R, y2 = CY + Math.sin(a) * R;
-  return `<g class="n" tabindex="0" role="link" data-j="${j}" aria-label="${esc(m.name + ": " + m.title)}"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="m" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${m.first ? 'style="stroke:var(--ink);stroke-width:2.5"' : ""}/></g>`; }).join("");
+/* The faces. A slide stops on a round value: v0 at a project's first slide, dv more on each one after. */
+const FACES = {
+  flatline: { v0: 60, dv: 20, lo: 0, hi: 300, minor: 2, mid: 10, major: 20, ink: "#1f2a17", bg: ["#f7fae9", "#ebf2d4", "#d4e0b6", "#aebb8d"],
+    bands: [[140, 300, "#d8322b"]], read: (v) => Math.round(v) + " mmHg" },
+  lockdown: { v0: 20, dv: 10, wrap: 100, minor: 1, mid: 5, major: 10, ink: "#f1f1ee", bg: ["#5a6069", "#363b43", "#1f2228", "#0d0f12"],
+    read: (v) => String(Math.round(v) % 100).padStart(2, "0") },
+  jackbot: { v0: 2, dv: 1, lo: 0, hi: 10, minor: 0.25, mid: 0.5, major: 1, ink: "#7df5c8", bg: ["#16261b", "#0d1811", "#08100b", "#030604"],
+    bands: [[0, 0.1, "#6b7280"], [0.1, 4, "#3fb950"], [4, 7, "#e3b341"], [7, 9, "#f0883e"], [9, 10, "#f85149"]],
+    read: (v) => v.toFixed(1) + " " + (v >= 9 ? "CRIT" : v >= 7 ? "HIGH" : v >= 4 ? "MED" : v > 0 ? "LOW" : "NONE"),
+    tint: (v) => (v >= 9 ? "#ff7b72" : v >= 7 ? "#f0a35e" : v >= 4 ? "#e3c55f" : v > 0 ? "#6fdc8c" : "#9aa1ab") },
+};
+const pt = (deg, r) => { const a = (deg * Math.PI) / 180; return [(CX + Math.cos(a) * r).toFixed(2), (CY + Math.sin(a) * r).toFixed(2)]; };
+const faceParts = (id, f, j0, n) => {
+  const ang = (v) => 180 - (j0 + (v - f.v0) / f.dv) * STEP, from = f.v0 - 6 * f.dv, to = f.v0 + (n + 5) * f.dv;
+  const ok = (v) => f.wrap || (v >= f.lo - 1e-9 && v <= f.hi + 1e-9), near = (v, q) => Math.abs(v / q - Math.round(v / q)) < 1e-6;
+  let out = "";
+  for (const [a, b, col] of f.bands || []) { // the coloured scale bands, just inside the rim
+    const lo = Math.max(a, from), hi = Math.min(b, to); if (hi <= lo) continue;
+    const [x1, y1] = pt(ang(lo), R - 4), [x2, y2] = pt(ang(hi), R - 4);
+    out += `<path d="M${x1} ${y1}A${R - 4} ${R - 4} 0 0 0 ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="7" opacity=".85"/>`;
+  }
+  for (let v = Math.ceil(from / f.minor) * f.minor; v <= to + 1e-9; v += f.minor) {
+    if (!ok(v)) continue;
+    const big = near(v, f.major), mid = near(v, f.mid), d = ang(v), [x1, y1] = pt(d, R - (big ? 16 : mid ? 10 : 6)), [x2, y2] = pt(d, R);
+    out += `<line class="t" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${f.ink}" stroke-width="${big ? 1.6 : 1}" opacity="${big ? 1 : 0.7}"/>`;
+    if (big) { const [tx, ty] = pt(d, R - 31), lbl = f.wrap ? ((Math.round(v) % f.wrap) + f.wrap) % f.wrap : +v.toFixed(2);
+      out += `<text x="${tx}" y="${ty}" fill="${f.tint ? f.tint(v) : f.ink}" transform="rotate(${(d + 90).toFixed(2)} ${tx} ${ty})">${lbl}</text>`; }
+  }
+  return `<g class="fc" data-f="${id}">${out}</g>`;
+};
+const faceIds = P.map((p) => p.el.id).filter((id) => FACES[id]);
+const faceStart = (id) => marks.findIndex((m) => P[m.i].el.id === id);
+// the faces' fills stay still (they're round); their scales turn with the notches
+$("#faces").innerHTML = faceIds.map((id) => `<circle class="fc" data-f="${id}" cx="${CX}" cy="${CY}" r="${R}" fill="url(#face-${id})" stroke="${FACES[id].ink}" stroke-opacity=".35"/>`).join("");
+dial.querySelector("defs").insertAdjacentHTML("beforeend", faceIds.map((id) => `<linearGradient id="face-${id}" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="92" y2="0">${FACES[id].bg.map((c, i) => `<stop offset="${[0, 0.3, 0.66, 1][i]}" stop-color="${c}"/>`).join("")}</linearGradient>`).join(""));
+notchG.innerHTML = faceIds.map((id) => faceParts(id, FACES[id], faceStart(id), P.find((p) => p.el.id === id).n)).join("") + marks.map((m, j) => { const a = ((180 - j * STEP) * Math.PI) / 180, r0 = R - (m.first ? 22 : 14); const x1 = CX + Math.cos(a) * r0, y1 = CY + Math.sin(a) * r0, x2 = CX + Math.cos(a) * R, y2 = CY + Math.sin(a) * R;
+  return `<g class="n" tabindex="0" role="link" data-j="${j}" aria-label="${esc(m.name + ": " + m.title)}"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="m${m.first ? " f" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/></g>`; }).join("");
+const faceEls = [...dial.querySelectorAll(".fc")];
+let faceOn = "";
 const targetOf = (j) => { const m = marks[j], p = P[m.i]; return (stack.getBoundingClientRect().top + scrollY) + starts[m.i] + lens[m.i] * (IN + (1 - IN * 2) * ((p.cum[m.k] + p.w[m.k] * (p.w[m.k] > 1 ? 0.3 : 0.62)) / p.W)); };
 const go = (j, smooth = true) => { j = clamp(j, 0, marks.length - 1); const y = sceneStop(j); if (smooth && live) glideTo({ j, n: 0, y }); else scrollTo(0, y); };
 let showLab = false;
@@ -1369,8 +1436,10 @@ function dialTick() {
 const drawDial = (s) => {
   if (dragY !== null) { dShow = pos * STEP; dVel = 0; notchG.setAttribute("transform", `rotate(${dShow} ${CX} ${CY})`); } else if (!dRaf) dRaf = requestAnimationFrame(dialTick);
   dial.classList.toggle("show", s > -vh * 0.5 && s < starts.at(-1) + lens.at(-1));
-  if (crtMQ.matches && psiVal) psiVal.textContent = "CH " + String(Math.round(pos) + 1).padStart(2, "0");
-  const m = marks[Math.round(pos)]; lab.innerHTML = `<small>${esc(m.name)}</small>${esc(m.title)}`;
+  const m = marks[Math.round(pos)], id = P[m.i].el.id, f = FACES[id];
+  if (id !== faceOn) { faceOn = id; dial.dataset.p = id; faceEls.forEach((el) => el.classList.toggle("on", el.dataset.f === id)); }
+  if (f && psiVal) { const v = f.v0 + (pos - faceStart(id)) * f.dv, val = f.wrap ? ((v % f.wrap) + f.wrap) % f.wrap : clamp(v, f.lo, f.hi);
+    psiVal.textContent = f.read(val); psiVal.style.fill = f.tint ? f.tint(val) : ""; } lab.innerHTML = `<small>${esc(m.name)}</small>${esc(m.title)}`;
   lab.classList.toggle("show", showLab && dial.classList.contains("show"));
 };
 // a click goes to exactly the notch clicked, small or large
@@ -1483,8 +1552,8 @@ if (live) {
 } else {
   // reduced motion: everything open and readable, in order
   for (const el of fxEls) { el.textContent = el._t; }
-  auditVid.controls = true;
-  dial.remove(); lab.remove(); if (auditScrub) auditScrub.remove();
+  auditVid.controls = true; jbAudit.controls = true; jbAudit.controlsList = "nofullscreen noremoteplayback";
+  dial.remove(); lab.remove(); for (const bar of document.querySelectorAll("#stack .scrub")) bar.remove();
 }
 }
 </script>
