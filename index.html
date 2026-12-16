@@ -431,6 +431,16 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 @keyframes beamOff{0%,44%{opacity:0;transform:scale(1,3)}56%{opacity:1;transform:scale(1,1)}84%{opacity:1;transform:scale(.006,2)}100%{opacity:0;transform:scale(0,2)}}
 @keyframes scrOff{0%{transform:none;filter:none}70%{transform:scale(1,.004);filter:brightness(4) saturate(.3);opacity:1}100%{transform:scale(1,.004);filter:brightness(4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.crt .pwr .led{box-shadow:none}.crt .tube .beam,.live #stage #scr{animation:none!important}}
+/* phones: no monitor case, only its glass (scanlines, sheen, vignette) laid over the stage, in a dim room. Nothing here takes height */
+@media(max-width:760px){
+  .live #stage{border-radius:14px;box-shadow:inset 0 0 0 2px rgb(0 0 0/.45),inset 0 2px 14px rgb(0 0 0/.6)}
+  .live #stage>.crt{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
+  .crt .case,.crt .glass,.crt .chin,.crt .tube{display:none}
+  .crt .glare{display:block;position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    background:linear-gradient(160deg,rgb(255 255 255/.06),transparent 30%),radial-gradient(ellipse at center,transparent 72%,rgb(0 0 0/.3)),repeating-linear-gradient(rgb(0 0 0/.06) 0 1px,transparent 1px 3px)}
+  html #sea{background:linear-gradient(transparent,light-dark(#3b4766,#1d2436) 1.2%,light-dark(#2a3248,#151a27) 6%,#11151f 30%,#0c0f16 70%)}
+  html #sea>*,html #depth{display:none}
+}
 
 /* ---------- the dial ---------- */
 #dial{position:fixed;right:var(--dr);top:calc(50% - 22px);width:84px;height:340px;margin-top:-170px;z-index:20;opacity:0;pointer-events:none;transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .35s ease;filter:drop-shadow(-4px 2px 6px rgba(0,0,0,.42));touch-action:none;cursor:grab}
