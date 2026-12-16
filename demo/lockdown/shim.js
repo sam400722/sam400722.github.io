@@ -340,7 +340,7 @@
     L("Linear", "octo.demo", "https://linear.app", "octo.demo@proton.me");
     L("Proton Mail", "octo.demo@proton.me", "https://proton.me", "", [["Notes", "Second inbox, for work and code."]]);
     L("Reddit", "lucillesantiago", "https://reddit.com", "lucille.santiago@example.org");
-    L("Your company", "good candidate", "", "", [["Notes", "Hire me."]]);
+    L("Your company", "good candidate", "", "", [["Full name", "Sam Geraskin"], ["Notes", "Hire me."]]);
     L("Duolingo", "vortexquill", "https://duolingo.com", own("duolingo"));
     add("identity", "Real me", [["Full name", "Alex Kowalczyk"], ["Username", "alexk1996"], ["Email", "alex.demo@gmail.com"], ["Phone", "+1 617 555 0142"],
       ["Address", "41 Maple Avenue\nSpringfield, MA 01103"], ["Date of birth", "1996-03-14"], ["ID / passport number", ""], ["Notes", ""]]);

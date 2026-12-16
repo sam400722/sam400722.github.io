@@ -387,6 +387,7 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
 /* ---------- wide screens: the projects play on an old beige CRT monitor ---------- */
 :root{--cx:0px;--ct:0px;--cb:0px}
 #stage>.crt{display:none}
+#scr{display:contents}
 @media(min-width:1100px){
   :root{--mw:min(1340px,calc(100vw - 112px));--cx:36px;--ct:12px;--cb:40px;--pad:10px}
   .live #stage{width:var(--mw);margin-left:min(50% - var(--mw) / 2,50vw + 50% - var(--mw) - 96px)}/* centred in the window, but always leave the knob 96px on the right */
@@ -412,22 +413,24 @@ footer .btn.toTop{display:flex;width:max-content;gap:8px;margin:8px auto 20px;co
   .crt .pwr b{width:34px;height:18px;border-radius:4px;background:linear-gradient(#e7e1d1,#c7bea6);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 2px rgb(0 0 0/.35)}
   /* the tube: dark until flatline opens, then it warms up from a white line across the middle, and goes back to one at the end */
   .crt .tube{position:absolute;z-index:2;left:var(--cx);right:var(--cx);top:var(--ct);bottom:var(--cb);border-radius:18px;overflow:hidden;pointer-events:none}
-  .crt .tube i{position:absolute;left:0;right:0;height:50.5%;background:#0b0e12;transition:transform .26s cubic-bezier(.6,0,.9,.4)}
-  .crt .tube .top{top:0}.crt .tube .bot{bottom:0}
-  .crt .tube.on .top{transform:translateY(-101%);transition:transform .5s cubic-bezier(.2,.75,.25,1) .17s}
-  .crt .tube.on .bot{transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.75,.25,1) .17s}
-  .crt .tube .beam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 10px 2px rgb(205 232 255/.9),0 0 30px 6px rgb(150 200 255/.35);opacity:0}
-  .crt .tube.on .beam{animation:beamOn .8s ease-out forwards}
-  .crt .tube.off .beam{animation:beamOff .75s ease-in forwards}
+  .live #scr{display:block;position:absolute;inset:0;z-index:1;transform-origin:50% calc((100% + var(--ct) - var(--cb)) / 2)}
+  .live #stage:not(.pon) #scr{opacity:0}
+  .live #stage.pon #scr{animation:scrOn .75s cubic-bezier(.25,.7,.3,1)}
+  .live #stage.poff #scr{animation:scrOff .5s cubic-bezier(.6,0,.85,.4) both}
+  .crt .tube .beam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 8px 2px rgb(215 235 255/.95),0 0 26px 5px rgb(150 200 255/.4);opacity:0}
+  #stage.pon .tube .beam{animation:beamOn .75s ease-out}
+  #stage.poff .tube .beam{animation:beamOff .85s linear both}
   /* the sea gives way to a dim room the monitor glows in */
   html #sea{background:linear-gradient(transparent,light-dark(#3b4766,#1d2436) 1.2%,light-dark(#2a3248,#151a27) 6%,#11151f 30%,#0c0f16 70%)}
   html #sea>*,html #depth{display:none}
 }
 @media(min-width:1100px) and (min-height:900px){:root{--cx:50px;--ct:14px;--cb:46px;--pad:12px}.crt .glass,.crt .glare{border-radius:24px}}
 @media(min-width:1100px) and (max-height:800px){:root{--bar:50px;--cx:26px;--ct:8px;--cb:32px;--pad:8px}.crt .brand{font-size:13px}.crt .chin{gap:16px}}
-@keyframes beamOn{0%{opacity:1;transform:scale(0,1)}22%{opacity:1;transform:scale(1,1)}50%{opacity:.85;transform:scale(1,40)}100%{opacity:0;transform:scale(1,140)}}
-@keyframes beamOff{0%{opacity:0;transform:scale(1,60)}32%{opacity:1;transform:scale(1,1)}72%{opacity:1;transform:scale(.012,1.6)}100%{opacity:0;transform:scale(0,1)}}
-@media(prefers-reduced-motion:reduce){.crt .pwr .led{box-shadow:none}.crt .tube i{transition:none!important}.crt .tube .beam{animation:none!important}}
+@keyframes beamOn{0%{opacity:1;transform:scale(0,1)}22%{opacity:1;transform:scale(1,1)}30%{opacity:1;transform:scale(1,1.5)}60%{opacity:0;transform:scale(1,6)}100%{opacity:0}}
+@keyframes scrOn{0%,22%{transform:scale(1,.004);filter:brightness(4) saturate(.3)}55%{transform:scale(1,1.015);filter:brightness(1.6) saturate(.8)}100%{transform:none;filter:none}}
+@keyframes beamOff{0%,44%{opacity:0;transform:scale(1,3)}56%{opacity:1;transform:scale(1,1)}84%{opacity:1;transform:scale(.006,2)}100%{opacity:0;transform:scale(0,2)}}
+@keyframes scrOff{0%{transform:none;filter:none}70%{transform:scale(1,.004);filter:brightness(4) saturate(.3);opacity:1}100%{transform:scale(1,.004);filter:brightness(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.crt .pwr .led{box-shadow:none}.crt .tube .beam,.live #stage #scr{animation:none!important}}
 
 /* ---------- the dial ---------- */
 #dial{position:fixed;right:var(--dr);top:calc(50% - 22px);width:84px;height:340px;margin-top:-170px;z-index:20;opacity:0;pointer-events:none;transform:translateX(120%);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .35s ease;filter:drop-shadow(-4px 2px 6px rgba(0,0,0,.42));touch-action:none;cursor:grab}
@@ -624,9 +627,10 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
   <p class="stackHint">Scroll, or click or tap a project to step to its next slide. Each project opens, tells its story and closes; the dial on the right jumps between sections.</p>
 <div id="stack">
 <div id="stage">
-<div class="crt" aria-hidden="true"><div class="case"></div><div class="glass"></div><div class="tube" id="tube"><i class="top"></i><i class="bot"></i><b class="beam"></b></div><div class="glare"></div>
+<div class="crt" aria-hidden="true"><div class="case"></div><div class="glass"></div><div class="tube" id="tube"><b class="beam"></b></div><div class="glare"></div>
   <div class="chin"><span class="brand">GERASKIN<small>SG-17 VGA</small></span><span class="drive">3½″<i></i></span><span class="knobs"><i></i><i></i></span><span class="pwr"><i class="led"></i><b></b></span></div></div>
 
+<div class="scr" id="scr">
 <!-- ================= flatline ================= -->
 <section class="proj fl" id="flatline" data-n="5" aria-label="flatline">
   <button class="head" type="button"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5h.1c.8-1.3 2.2-2.5 4.4-2.5 3.8 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg><b>flatline</b><span>Grand Prize, HackUMass XIV</span><i class="prog"></i></button>
@@ -861,6 +865,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
     </button>
 
   </div>
+</div>
 </div>
 
 </div>
@@ -1316,7 +1321,7 @@ const root = document.documentElement, stack = $("#stack"), stage = $("#stage");
 const P = $$(".proj").map((el) => { const scenes = $$(".txt .scene", el), w = scenes.map((s) => +(s.dataset.w || 1)); let a = 0; const cum = w.map((x) => { const s = a; a += x; return s; }); return { el, n: scenes.length, scenes, w, cum, W: a, vis: $$(".vis .v", el), prog: $(".prog", el), k: -1 }; });
 const ku = (p, c) => { const x = c * p.W; let k = p.n - 1; for (let i = 0; i < p.n; i++) if (x < p.cum[i] + p.w[i]) { k = i; break; } return [k, c >= 1 ? 1 : clamp((x - p.cum[k]) / p.w[k])]; };
 const total = P.reduce((s, p) => s + p.n, 0);
-let vh = 0, full = 0, bar = 60, gap = 8, pad = 12, ct = 0, cb = 0, lens = [], starts = [], endS = 0;
+let vh = 0, full = 0, bar = 60, gap = 8, pad = 12, ct = 0, cb = 0, lead = 0, lens = [], starts = [], endS = 0;
 const shelf = document.getElementById("shelf");
 const IN = 0.07; // share of each project spent opening, and again closing
 const measure = () => {
@@ -1325,7 +1330,9 @@ const measure = () => {
   ct = parseFloat(cs.getPropertyValue("--ct")) || 0; cb = parseFloat(cs.getPropertyValue("--cb")) || 0; // the monitor's bezel, on wide screens
   full = vh - pad * 2 - ct - cb - gap * 2 - bar * 3;
   root.style.setProperty("--full", full + "px");
-  let acc = 0; lens = P.map((p) => (p.W * vh * 1.1) / (1 - IN * 2)); starts = lens.map((l) => { const s = acc; acc += l; return s; });
+  // on the monitor, the screen first comes on with every project closed, and the scroll rests there before flatline opens
+  lead = ct > 0 ? vh * 0.6 : 0;
+  let acc = lead; lens = P.map((p) => (p.W * vh * 1.1) / (1 - IN * 2)); starts = lens.map((l) => { const s = acc; acc += l; return s; });
   endS = acc; stack.style.height = acc + vh * 1.7 + "px";
 };
 const local = (i, s) => clamp((s - starts[i]) / lens[i]);
@@ -1339,12 +1346,12 @@ const setScene = (p, k, u) => {
   p.el.style.setProperty("--g", clamp(u / 0.6).toFixed(3));
 };
 let pos = 0, tubeOn = false;
-const tube = document.getElementById("tube");
+const tube = document.getElementById("tube") && stage;
 const frame = () => {
   const s = -stack.getBoundingClientRect().top; tick = Math.floor(Math.max(0, s) / 22);
   // the monitor comes on as flatline starts to open, and goes off as it scrolls away after the shelf
   const on = s > 0 && s < endS + vh * 0.7 - 24;
-  if (tube && on !== tubeOn) { tubeOn = on; tube.classList.toggle("on", on); tube.classList.toggle("off", !on); }
+  if (tube && on !== tubeOn) { tubeOn = on; tube.classList.toggle("pon", on); tube.classList.toggle("poff", !on); }
   let y = pad + ct; pos = 0;
   P.forEach((p, i) => {
     const t = local(i, s);
@@ -1480,7 +1487,7 @@ function stopsOf(i, k) {
   return [clamp(Math.max(0.72, textEnd + 0.08, v ? fxEnd(v.querySelectorAll("[data-fx]")) + 0.08 : 0), 0, 0.97)];
 }
 function stopY(i, k, u) { const p = P[i]; return stack.getBoundingClientRect().top + scrollY + starts[i] + lens[i] * (IN + (1 - IN * 2) * ((p.cum[k] + p.w[k] * u) / p.W)); }
-function allStops() { const out = []; marks.forEach((m, j) => stopsOf(m.i, m.k).forEach((u, n) => out.push({ j, n, y: Math.round(stopY(m.i, m.k, u)) }))); out.push({ j: marks.length - 1, n: 99, y: Math.round(stack.getBoundingClientRect().top + scrollY + endS + vh * 0.35) }); return out; }
+function allStops() { const out = lead ? [{ j: 0, n: -1, y: Math.round(stack.getBoundingClientRect().top + scrollY + lead * 0.5) }] : []; marks.forEach((m, j) => stopsOf(m.i, m.k).forEach((u, n) => out.push({ j, n, y: Math.round(stopY(m.i, m.k, u)) }))); out.push({ j: marks.length - 1, n: 99, y: Math.round(stack.getBoundingClientRect().top + scrollY + endS + vh * 0.35) }); return out; }
 function sceneStart(j) { const m = marks[j]; return Math.round(stopY(m.i, m.k, 0)) + 2; }
 // moving down into a new slide: get to where it begins quickly, then play its animation at reading speed
 function glideTo(to) {
