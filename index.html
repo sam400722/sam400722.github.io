@@ -801,7 +801,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
       <div class="v" data-s="5"><pre class="term" data-dyn="skills"></pre></div>
       <div class="v" data-s="6"><pre class="term" data-dyn="eval"></pre></div>
       <div class="v chat" data-s="7"><div class="vwrap"><video id="auditVid" src="video/jackbot-hashcat.mp4" width="840" height="1310" muted loop playsinline preload="metadata" aria-label="Jackbot asked to crack a password hash with hashcat: it identifies the type, extracts the rockyou wordlist and runs it on the GPU, then verifies the recovered password in Python, all on the local machine"></video><div class="scrub" id="auditScrub"><i></i><b></b></div></div></div>
-      <div class="v chat" data-s="8"><div class="vwrap"><video id="jbAudit" poster="img/jackbot-audit.jpg" width="1280" height="720" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Jackbot's full security audit of a test C program with 14 planted vulnerabilities: it finds 10 and recovers the program's hidden master key, shown at 2x speed"><source src="video/jackbot-audit.mp4" type="video/mp4"></video><div class="scrub"><i></i><b></b></div></div></div>
+      <div class="v chat" data-s="8"><div class="vwrap"><video id="jbAudit" poster="img/jackbot-audit.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Jackbot's full security audit of a test C program with 14 planted vulnerabilities: it finds 10 and recovers the program's hidden master key, in about a minute, shown in real time"><source src="video/jackbot-audit.mp4" type="video/mp4"></video><div class="scrub"><i></i><b></b></div></div></div>
     </div>
     <div class="txt">
       <div class="scene" data-t="Stays on my PC">
@@ -860,7 +860,7 @@ html:not(.live) #shelf{position:static;opacity:1;pointer-events:auto;padding:40p
       <div class="scene" data-t="A full audit">
         <h2>A full audit, start to finish</h2>
         <p>I planted 14 vulnerabilities in a small C program and asked Jackbot to audit it. It found 10 and recovered the program's hidden master key, proving the serious ones on the running program: a crash, an injected command, leaked memory addresses.</p>
-        <p class="note">It also flagged a bug I hadn't planted, and missed three. Shown at 2× speed. Hover the video to see it larger, and drag the bar to skip.</p>
+        <p class="note">It also flagged a bug I hadn't planted, and missed three. Shown in real time: the whole audit takes about a minute. Hover the video to see it larger, and drag the bar to skip.</p>
       </div>
     </div>
   </div>
